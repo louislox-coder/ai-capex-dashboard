@@ -1,0 +1,38 @@
+name: Daily Live Ledger Update
+
+on:
+  schedule:
+    # Mon-Fri 22:15 UTC (after US market close)
+    - cron: "15 22 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-ledger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run SEC EDGAR + Market Data Update
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python scripts/update_data.py
+
+      - name: Commit updated live_ledger.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/live_ledger.json
+          git diff --cached --quiet || git commit -m "chore: update live_ledger.json ($(date -u +%Y-%m-%d))"
+          git push
