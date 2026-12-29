@@ -1,0 +1,117 @@
+{
+  "updated_utc": "2026-12-29 11:59 UTC",
+  "overrides_as_of": "2026-09-30",
+  "new_filing_alerts": [],
+  "companies": {
+    "MSFT": {
+      "mktCap": 3443.8,
+      "spotPrice": 463.73,
+      "eq26": 470.5,
+      "debt26": 31.1,
+      "spotPB": 7.32,
+      "gaapNI": 142.6,
+      "coreNI": 135.1,
+      "ttmROE": 34.2,
+      "coreEndROE": 28.7,
+      "ttmCapex": 135.9,
+      "divRate": 0.2,
+      "unstartedLeases": 364.6,
+      "filingEnd": "2026-09-30",
+      "needsOverrideReview": false,
+      "adjustmentNote": "Excl. +$7.58B after-tax Q2 FY26 OpenAI recapitalization gain",
+      "capexShare": 0.3335
+    },
+    "GOOGL": {
+      "mktCap": 3567.2,
+      "spotPrice": 290.16,
+      "eq26": 677.5,
+      "debt26": 125.1,
+      "spotPB": 5.26,
+      "gaapNI": 235.7,
+      "coreNI": 130.9,
+      "ttmROE": 44.3,
+      "coreEndROE": 19.3,
+      "ttmCapex": 159.8,
+      "divRate": 0.08,
+      "unstartedLeases": 130.5,
+      "filingEnd": "2026-09-30",
+      "needsOverrideReview": false,
+      "adjustmentNote": "TTM EBIT x (1 - 18.2% ETR) + net interest; strips SpaceX/PE markups",
+      "capexShare": 0.3921
+    },
+    "AMZN": {
+      "mktCap": 2963.2,
+      "spotPrice": 274.04,
+      "eq26": 613.6,
+      "debt26": 173.1,
+      "spotPB": 4.83,
+      "gaapNI": 134.8,
+      "coreNI": 85.1,
+      "ttmROE": 27.4,
+      "coreEndROE": 13.9,
+      "ttmCapex": 7.4,
+      "divRate": 0.0,
+      "unstartedLeases": 164.9,
+      "filingEnd": "2026-09-30",
+      "needsOverrideReview": false,
+      "adjustmentNote": "TTM EBIT x (1 - 18.5% ETR); strips Anthropic fair-value markups",
+      "capexShare": 0.0182
+    },
+    "META": {
+      "mktCap": 1863.8,
+      "spotPrice": 729.11,
+      "eq26": 272.4,
+      "debt26": 80.9,
+      "spotPB": 6.84,
+      "gaapNI": 75.2,
+      "coreNI": 84.4,
+      "ttmROE": 32.3,
+      "coreEndROE": 31.0,
+      "ttmCapex": 104.4,
+      "divRate": 0.07,
+      "unstartedLeases": 355.7,
+      "filingEnd": "2026-09-30",
+      "needsOverrideReview": false,
+      "adjustmentNote": "Adds back -$9.17B after-tax ($9.89B pre-tax) Q3 2026 AG litigation settlement",
+      "capexShare": 0.2562
+    }
+  },
+  "rpo_providers": [
+    {
+      "name": "Microsoft",
+      "val": 677.0,
+      "col": "#38bdf8",
+      "period": "Q1 FY27 (Sep 30, 2026)"
+    },
+    {
+      "name": "Oracle",
+      "val": 638.0,
+      "col": "#f59e0b",
+      "period": "Q2 FY27 (Nov 30, 2026)"
+    },
+    {
+      "name": "Amazon",
+      "val": 578.0,
+      "col": "#2dd4bf",
+      "period": "Q3 2026 (Sep 30, 2026)"
+    },
+    {
+      "name": "Alphabet",
+      "val": 567.7,
+      "col": "#34d399",
+      "period": "Q3 2026 (Sep 30, 2026)"
+    },
+    {
+      "name": "CoreWeave",
+      "val": 132.5,
+      "col": "#a78bfa",
+      "period": "Q3 2026 (Sep 30, 2026)"
+    },
+    {
+      "name": "Nebius",
+      "val": 46.4,
+      "col": "#fb7185",
+      "period": "2026 Announced Backlog"
+    }
+  ]
+}
