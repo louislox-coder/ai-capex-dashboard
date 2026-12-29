@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Infrastructure Capex &amp; Hyperscaler Valuation (2026–2030)</title>
+  <style>
+    :root {
+      --bg: #0b101d;
+      --card: #0c1221;
+      --elev: #111827;
+      --border: #1e293b;
+      --border-hi: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --cyan: #22d3ee;
+      --sky: #38bdf8;
+      --teal: #2dd4bf;
+      --emerald: #34d399;
+      --yellow: #facc15;
+      --amber: #f59e0b;
+      --violet: #a78bfa;
+      --rose: #fb7185;
+      --indigo: #818cf8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+    }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+    /* Global Error Diagnostic Banner */
+    #global-err-banner {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10000;
+      background: #450a0a;
+      border-bottom: 2px solid #ef4444;
+      color: #fecaca;
+      padding: 10px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    #global-err-banner button {
+      background: #7f1d1d;
+      color: #fee2e2;
+      border: 1px solid #ef4444;
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+
+    /* Sticky Header */
+    .dash-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(11, 16, 29, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .dash-header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+    .dash-title-wrap h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #f8fafc;
+    }
+    .dash-title-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .dash-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .dash-nav a {
+      text-decoration: none;
+      color: #cbd5e1;
+      background: var(--elev);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+    .dash-nav a:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.08);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .section-block {
+      scroll-margin-top: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 2px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .section-desc {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .subcard {
+      background: rgba(17, 24, 39, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 15px;
+    }
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #f1f5f9;
+      letter-spacing: 0.01em;
+    }
+    .card-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Inline section error box */
+    .sec-err {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(127, 29, 29, 0.35);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+
+    /* Shared Tooltip */
+    #dash-tooltip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      display: none;
+      background: rgba(9, 14, 26, 0.96);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 9px 12px;
+      color: #f1f5f9;
+      font-size: 11.5px;
+      line-height: 1.45;
+      max-width: 300px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(6px);
+    }
+    #dash-tooltip strong { color: #fff; }
+
+    /* Pills & Tabs */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border-hi);
+      background: rgba(17, 24, 39, 0.85);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill:hover { border-color: #64748b; color: #f8fafc; }
+    .pill.is-active {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.10);
+      color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.22);
+    }
+    .pill-sm { padding: 5px 10px; font-size: 11px; border-radius: 7px; }
+    .pill.is-off { opacity: 0.36; filter: grayscale(0.5); }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--elev);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .tab-btn:hover { color: #f1f5f9; border-color: var(--border-hi); }
+    .tab-btn.is-active {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.10);
+    }
+    .tab-panel { display: none; flex-direction: column; gap: 14px; }
+    .tab-panel.is-active { display: flex; }
+
+    /* Responsive Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .s3-slider-layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; }
+
+    @media (max-width: 1120px) {
+      .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .s3-slider-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+      .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Sliders */
+    .slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: rgba(12, 18, 33, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .slider-label { color: #e2e8f0; font-weight: 600; }
+    .slider-val { color: var(--cyan); font-weight: 700; white-space: nowrap; }
+    .slider-tag { font-size: 10px; color: var(--muted); }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #22d3ee;
+      cursor: pointer;
+      height: 5px;
+      margin: 2px 0;
+    }
+
+    /* Scope-Grouped Control Panels (Section 3 Upgrade 2) */
+    .scope-card {
+      background: rgba(17, 24, 39, 0.75);
+      border: 1px solid var(--border-hi);
+      border-radius: 11px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .scope-card--model { border-top: 2px solid var(--indigo); }
+    .scope-card--company { border-top: 2px solid var(--amber); }
+    .scope-card--visual { border-top: 2px solid var(--emerald); }
+    .scope-card--ops { border-top: 2px solid var(--sky); }
+    .scope-card--gordon { border-top: 2px solid var(--violet); }
+    .scope-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .scope-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f1f5f9;
+    }
+    .scope-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid;
+      white-space: nowrap;
+    }
+    .badge-model { color: var(--indigo); border-color: rgba(129, 140, 248, 0.45); background: rgba(129, 140, 248, 0.12); }
+    .badge-company { color: var(--amber); border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.12); }
+    .badge-visual { color: var(--emerald); border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.12); }
+    .badge-ops { color: var(--sky); border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.12); }
+    .badge-gordon { color: var(--violet); border-color: rgba(167, 139, 250, 0.45); background: rgba(167, 139, 250, 0.12); }
+    .badge-sync { color: var(--teal); border-color: rgba(45, 212, 191, 0.4); background: rgba(45, 212, 191, 0.10); }
+    .badge-warn { color: #fca5a5; border-color: rgba(248, 113, 113, 0.5); background: rgba(239, 68, 68, 0.18); }
+
+    .scope-hint {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: -6px;
+      line-height: 1.35;
+    }
+    .ctrl-sublbl {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* KPI tiles */
+    .kpi {
+      background: rgba(17, 24, 39, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .kpi-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 19px; font-weight: 800; color: #f8fafc; margin-top: 2px; }
+    .kpi-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(9, 14, 26, 0.55);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      min-width: 720px;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.85);
+      text-align: right;
+      vertical-align: middle;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    thead th {
+      background: #111827;
+      color: #cbd5e1;
+      font-size: 10.2px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    tbody tr:hover { background: rgba(30, 41, 59, 0.35); }
+    tfoot td {
+      background: rgba(17, 24, 39, 0.95);
+      font-weight: 700;
+      color: #f8fafc;
+      border-top: 1px solid var(--border-hi);
+      border-bottom: none;
+    }
+    .pos { color: var(--emerald); }
+    .neg { color: var(--rose); }
+    .warn-txt { color: var(--amber); }
+
+    /* Section 1 Tie-Out Bar */
+    .sec1-tieout {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      font-size: 12px;
+    }
+    .sec1-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+    .sec1-badge.is-fail {
+      border-color: rgba(248, 113, 113, 0.5);
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
+    }
+    .sec1-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; flex: 1 1 auto; }
+    .sec1-to-item { display: inline-flex; flex-direction: column; gap: 1px; line-height: 1.25; }
+    .sec1-to-top { color: #f8fafc; font-weight: 700; font-size: 11.5px; }
+    .sec1-to-sub { color: var(--muted); font-size: 10px; white-space: nowrap; }
+    .sec1-to-eq { color: #475569; font-weight: 700; }
+    .sec1-to-meta { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 11px; border-left: 1px solid var(--border); padding-left: 12px; white-space: nowrap; }
+    .sec1-to-meta b { color: #f1f5f9; }
+
+    /* Legend toggles */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-bottom: 8px;
+    }
+    .legend-item {
+      appearance: none;
+      background: rgba(17, 24, 39, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 10px;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .legend-item.is-off { opacity: 0.35; text-decoration: line-through; }
+
+    .svg-resp { width: 100%; height: auto; display: block; user-select: none; }
+    .eq-card {
+      background: rgba(17, 24, 39, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .eq-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; }
+    .eq-body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #f1f5f9; }
+    .eq-foot { font-size: 10px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <!-- Script 0: Global Diagnostic Error Banner -->
+  <div id="global-err-banner" role="alert">
+    <span id="global-err-msg">Error detected</span>
+    <button type="button" onclick="this.parentElement.style.display='none'">Dismiss</button>
+  </div>
+
+  <!-- Shared Viewport-Clamped Tooltip -->
+  <div id="dash-tooltip" role="status"></div>
+
+  <!-- Sticky Top Header -->
+  <header class="dash-header">
+    <div class="dash-header-inner">
+      <div class="dash-title-wrap">
+        <h1>AI Infrastructure Capex &amp; Hyperscaler Valuation (2026–2030)</h1>
+        <div class="dash-title-sub">Self-contained zero-CDN inline SVG research model &middot; 5 isolated script modules</div>
+      </div>
+      <nav class="dash-nav" aria-label="Jump to section">
+        <a href="#sec1">Sec 1</a>
+        <a href="#sec2">Sec 2</a>
+        <a href="#sec3">Sec 3</a>
+        <a href="#sec4">Sec 4</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================================================================
+         SECTION 1: $905B CAPITAL FLOW SANKEY + LIVE TIE-OUT CHECK
+         ================================================================ -->
+    <section id="sec1" class="section-block" aria-label="Section 1: AI Infrastructure Capital Flow">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Section 1 &middot; 2026 Global AI Infrastructure Flow</div>
+          <h2>$905B Capital Flow Sankey &amp; Tie-Out Reconciliation</h2>
+          <p class="section-desc">4-column proportional flow from capital sources through consolidated Big 4+ deployers, 65/35 asset mix, and ecosystem recipients.</p>
+        </div>
+      </div>
+
+      <div class="pill-row" id="sec1-filter-pills" role="tablist" aria-label="Capital source filter">
+        <button type="button" class="pill is-active" data-source="ALL" role="tab" aria-selected="true">All Sources</button>
+        <button type="button" class="pill" data-source="1A" role="tab" aria-selected="false">1A: AI OCF</button>
+        <button type="button" class="pill" data-source="1B" role="tab" aria-selected="false">1B: Legacy CF</button>
+        <button type="button" class="pill" data-source="1C" role="tab" aria-selected="false">1C: Capital Markets</button>
+      </div>
+
+      <div class="card">
+        <svg id="sec1-sankey-svg" class="svg-resp" viewBox="0 0 1160 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="4-column $905B AI infrastructure capital flow Sankey"></svg>
+        <div id="sec1-tieout-bar" class="sec1-tieout" aria-live="polite"></div>
+        <div id="sec1-err" class="sec-err"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2: RESTORED computeUnifiedPortfolio() 3-TAB ROIC ENGINE
+         ================================================================ -->
+    <section id="sec2" class="section-block" aria-label="Section 2: Multi-Horizon AI Portfolio and ROIC Engine">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Section 2 &middot; computeUnifiedPortfolio() (2026–2030)</div>
+          <h2>Multi-Horizon AI Portfolio &amp; In-Service ROIC Engine</h2>
+          <p class="section-desc">Starts from $650B initial 2026 In-Service Gross AI PP&amp;E &middot; 18% effective cash tax rate &middot; Benchmarked exclusively vs. 15.0% Hurdle Rate.</p>
+        </div>
+        <div class="pill-row" id="sec2-presets" role="group" aria-label="Macro presets">
+          <button type="button" class="pill is-active" data-preset="slowdown">Macro / Permitting Slowdown</button>
+          <button type="button" class="pill" data-preset="consensus">Unconstrained Consensus</button>
+          <button type="button" class="pill" data-preset="bull">Bull Monetization</button>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+        <!-- 5 Shared Interactive Sliders -->
+        <div class="grid-5">
+          <div class="slider-item">
+            <div class="slider-top"><span class="slider-label">Revenue Monetization Scale</span><span class="slider-val" id="sec2-v-rev">1.00x</span></div>
+            <input type="range" id="sec2-s-rev" min="0.60" max="1.60" step="0.02" value="1.00" />
+            <span class="slider-tag">Scales 2026–2030 AI revenue path</span>
+          </div>
+          <div class="slider-item">
+            <div class="slider-top"><span class="slider-label">Capex Trajectory Scale</span><span class="slider-val" id="sec2-v-capex">1.00x</span></div>
+            <input type="range" id="sec2-s-capex" min="0.60" max="1.40" step="0.02" value="1.00" />
+            <span class="slider-tag">Scales annual AI capex buildout</span>
+          </div>
+          <div class="slider-item">
+            <div class="slider-top"><span class="slider-label">Cash EBITDA Margin</span><span class="slider-val" id="sec2-v-ebitda">56.0%</span></div>
+            <input type="range" id="sec2-s-ebitda" min="35" max="75" step="0.5" value="56" />
+            <span class="slider-tag">Default 56% cash margin</span>
+          </div>
+          <div class="slider-item">
+            <div class="slider-top"><span class="slider-label">Blended Depreciation Rate</span><span class="slider-val" id="sec2-v-depr">13.9%</span></div>
+            <input type="range" id="sec2-s-depr" min="9.0" max="20.0" step="0.1" value="13.9" />
+            <span class="slider-tag">Applied to In-Service Gross PP&amp;E</span>
+          </div>
+          <div class="slider-item">
+            <div class="slider-top"><span class="slider-label">Energization Lag</span><span class="slider-val" id="sec2-v-lag">15 mo</span></div>
+            <input type="range" id="sec2-s-lag" min="6" max="24" step="1" value="15" />
+            <span class="slider-tag">Determines CIP vs. In-Service share</span>
+          </div>
+        </div>
+
+        <!-- 3 Synchronized Tabs -->
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn is-active" data-tab="A" role="tab">Tab A &middot; Cumulative Portfolio &amp; US GDP Ceiling</button>
+          <button type="button" class="tab-btn" data-tab="B" role="tab">Tab B &middot; In-Service ROIC (Ex-CIP) vs. 15% Hurdle</button>
+          <button type="button" class="tab-btn" data-tab="C" role="tab">Tab C &middot; Same-Year Steady-State Calculator &amp; Waterfall</button>
+        </div>
+
+        <!-- TAB A -->
+        <div id="sec2-tab-A" class="tab-panel is-active">
+          <div class="grid-2">
+            <div class="subcard">
+              <div class="card-title-row">
+                <span class="card-title">Annual Capex, Revenue, EBITDA, D&amp;A &amp; FCF ($B)</span>
+                <span class="card-note">Grouped bars + FCF line</span>
+              </div>
+              <svg id="sec2-svg-portfolio" class="svg-resp" viewBox="0 0 640 290"></svg>
+            </div>
+            <div class="subcard">
+              <div class="card-title-row">
+                <span class="card-title">Global AI Capex % of Nominal US GDP Ceiling</span>
+                <span class="card-note">vs. 3.0% stress &amp; 2.0% mature marks</span>
+              </div>
+              <svg id="sec2-svg-gdp" class="svg-resp" viewBox="0 0 640 290"></svg>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Year</th><th>AI Capex ($B)</th><th>AI Revenue ($B)</th><th>Cash EBITDA ($B)</th>
+                  <th>In-Service Depr ($B)</th><th>NOPAT ($B)</th><th>AI FCF ($B)</th><th>Capex % US GDP</th>
+                </tr>
+              </thead>
+              <tbody id="sec2-tbl-a"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB B -->
+        <div id="sec2-tab-B" class="tab-panel">
+          <div class="subcard" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <span class="card-title">Formula Card:</span>
+              <span class="mono" style="color:var(--cyan);margin-left:8px;font-size:12px;">In-Service ROIC (Ex-CIP) = NOPAT / (Avg Net Invested Capital &minus; CIP)</span>
+            </div>
+            <span class="card-note">Effective cash tax rate: 18% &middot; Hurdle line: 15.0%</span>
+          </div>
+          <div class="grid-3" id="sec2-roic-kpis"></div>
+          <div class="subcard">
+            <div class="card-title-row">
+              <span class="card-title">Multi-Horizon ROIC Trajectory vs. 15.0% Hurdle Rate (2026–2030)</span>
+              <span class="card-note">Ex-CIP isolates earning PP&amp;E during energization lag</span>
+            </div>
+            <svg id="sec2-svg-roic" class="svg-resp" viewBox="0 0 1120 310"></svg>
+          </div>
+        </div>
+
+        <!-- TAB C -->
+        <div id="sec2-tab-C" class="tab-panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div class="pill-row" id="sec2-wf-basis">
+              <button type="button" class="pill pill-sm is-active" data-basis="accounting">Accounting Basis</button>
+              <button type="button" class="pill pill-sm" data-basis="cashflow">Cash Flow Only</button>
+            </div>
+            <div class="pill-row" id="sec2-wf-preset">
+              <button type="button" class="pill pill-sm" data-yr="0">2026 Spot</button>
+              <button type="button" class="pill pill-sm" data-yr="2">2028 Peak Depr</button>
+              <button type="button" class="pill pill-sm is-active" data-yr="4">2030 Steady State</button>
+            </div>
+          </div>
+          <div class="grid-3" id="sec2-wf-kpis"></div>
+          <div class="subcard">
+            <div class="card-title-row">
+              <span class="card-title" id="sec2-wf-title">Same-Year Steady-State Bridge Waterfall ($B)</span>
+              <span class="card-note" id="sec2-wf-recon"></span>
+            </div>
+            <svg id="sec2-svg-waterfall" class="svg-resp" viewBox="0 0 1120 300"></svg>
+          </div>
+        </div>
+
+        <div id="sec2-err" class="sec-err"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: ECONOMETRICS, SCATTER, chartValBand & CONSOLIDATED TABLE
+         ================================================================ -->
+    <section id="sec3" class="section-block" aria-label="Section 3: Hyperscaler Econometrics and End-of-2029 Valuation">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Section 3 &middot; P/B vs. ROE Econometrics &amp; End-of-2029 (3-Yr) Valuation</div>
+          <h2>Contemporaneous Regression, Fair P/B Range &amp; Valuation Matrix</h2>
+          <p class="section-desc">Live OLS, FE Panel / True Pooled OLS, Gordon Floor, and 3-year balance-sheet roll-forward from Q3/Dec 2026 anchors.</p>
+        </div>
+        <div class="pill-row">
+          <span id="sec3-sync-badge" class="scope-badge badge-sync">Synced from Sec 2: Macro / Permitting Slowdown</span>
+          <button type="button" class="pill pill-sm" id="sec3-reset-btn">Reset Section 3 Defaults</button>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+
+        <!-- UPGRADE 2: Scope-Grouped Control Bar ABOVE Scatter Plot (3 Distinct Cards) -->
+        <div class="grid-3">
+          <!-- Card 1: MODEL SPECIFICATION -->
+          <div class="scope-card scope-card--model">
+            <div class="scope-head">
+              <span class="scope-title">Model Specification</span>
+              <span class="scope-badge badge-model">GLOBAL FIT</span>
+            </div>
+            <div class="scope-hint">Changes econometric estimator &amp; sample period for all firms</div>
+            <div>
+              <div class="ctrl-sublbl"><span>Sample Frequency</span><span id="sec3-n-badge" class="mono" style="color:var(--indigo);">N=34</span></div>
+              <div class="pill-row">
+                <button type="button" class="pill pill-sm is-active" id="sec3-freq-ann" data-freq="annual">Annual (FY16–25, N=34)</button>
+                <button type="button" class="pill pill-sm" id="sec3-freq-qtr" data-freq="quarterly">Quarterly TTM (Q1'16–Q3'26)</button>
+              </div>
+            </div>
+            <div>
+              <div class="ctrl-sublbl"><span>Pooled Estimator</span></div>
+              <div class="pill-row">
+                <button type="button" class="pill pill-sm is-active" id="sec3-est-fe" data-est="fe">FE Panel OLS</button>
+                <button type="button" class="pill pill-sm" id="sec3-est-pooled" data-est="pooled">True Pooled OLS</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: COMPANY DATA & FILTER -->
+          <div class="scope-card scope-card--company">
+            <div class="scope-head">
+              <span class="scope-title">Company Data &amp; Filter</span>
+              <span class="scope-badge badge-company">PER-COMPANY</span>
+            </div>
+            <div class="scope-hint">Filters tickers or alters Amazon's sample window</div>
+            <div>
+              <div class="ctrl-sublbl"><span>Visible Companies</span><span style="color:var(--dim);text-transform:none;font-weight:500;">Click toggle &middot; Dbl-click solo</span></div>
+              <div class="pill-row" id="sec3-co-pills">
+                <button type="button" class="pill pill-sm is-active" data-co="MSFT" style="border-color:#38bdf8;color:#38bdf8;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#38bdf8;"></span>MSFT</button>
+                <button type="button" class="pill pill-sm is-active" data-co="GOOGL" style="border-color:#34d399;color:#34d399;"><span style="display:inline-block;width:8px;height:8px;background:#34d399;"></span>GOOGL</button>
+                <button type="button" class="pill pill-sm is-active" data-co="AMZN" style="border-color:#f59e0b;color:#f59e0b;"><span style="display:inline-block;width:0;height:0;border-left:4.5px solid transparent;border-right:4.5px solid transparent;border-bottom:8px solid #f59e0b;"></span>AMZN</button>
+                <button type="button" class="pill pill-sm is-active" data-co="META" style="border-color:#a78bfa;color:#a78bfa;"><span style="display:inline-block;width:7px;height:7px;transform:rotate(45deg);background:#a78bfa;"></span>META</button>
+              </div>
+            </div>
+            <div>
+              <div class="ctrl-sublbl">
+                <span>AMZN Regime Filter <span class="scope-badge badge-company" style="margin-left:4px;">AMZN ONLY</span></span>
+                <span id="sec3-amzn-micro" style="color:var(--amber);text-transform:none;font-weight:600;font-size:9.8px;">Pre-'22 hidden &amp; excluded</span>
+              </div>
+              <div class="pill-row">
+                <button type="button" class="pill pill-sm is-active" id="sec3-amzn-post" data-amzn="post22">Post-2022 Only</button>
+                <button type="button" class="pill pill-sm" id="sec3-amzn-full" data-amzn="full10">Full 10Y</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: CHART DISPLAY LAYERS -->
+          <div class="scope-card scope-card--visual">
+            <div class="scope-head">
+              <span class="scope-title">Chart Display Layers</span>
+              <span class="scope-badge badge-visual">VISUAL ONLY</span>
+            </div>
+            <div class="scope-hint">Shows or hides overlays; does not alter regression math</div>
+            <div class="pill-row" id="sec3-layer-pills" style="margin-top:2px;">
+              <button type="button" class="pill pill-sm is-active" data-layer="ols">Co. OLS Lines</button>
+              <button type="button" class="pill pill-sm is-active" data-layer="pooled">Pooled Line(s)</button>
+              <button type="button" class="pill pill-sm is-active" data-layer="gordon">Gordon Floor Curve</button>
+              <button type="button" class="pill pill-sm is-active" data-layer="proj">FY29E Projections</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Card Dynamic Equation Strip -->
+        <div class="grid-5" id="sec3-eq-strip"></div>
+
+        <!-- Scatter Plot (Option 1 Bounded Lines) -->
+        <div class="subcard">
+          <div class="card-title-row">
+            <span class="card-title">P/B vs. ROE Regression Scatter Plot (Option 1 Bounded Lines)</span>
+            <span class="card-note" id="sec3-scatter-caption">AMZN pre-2022 hidden &amp; excluded &middot; '26 spot &diams; &rarr; '29E target &#9733;</span>
+          </div>
+          <svg id="sec3-svg-scatter" class="svg-resp" viewBox="0 0 1120 420"></svg>
+        </div>
+
+        <!-- chartValBand (Option 2: Horizontal Thin Floating Bars, 0x axis, Hover Only) -->
+        <div class="subcard">
+          <div class="card-title-row">
+            <span class="card-title">Fair Value P/B Range Chart (chartValBand)</span>
+            <span class="card-note">Horizontal 9px historical Min–Max P/B bars &middot; 0x-based axis &middot; Hover-only readouts</span>
+          </div>
+          <div class="legend-bar" id="sec3-band-legend">
+            <button type="button" class="legend-item" data-bser="hist">
+              <span style="display:inline-block;width:18px;height:8px;border-radius:4px;background:rgba(148,163,184,0.28);border:1px solid #94a3b8;"></span>Hist. Min–Max P/B Bar
+            </button>
+            <button type="button" class="legend-item" data-bser="spot">
+              <span style="display:inline-block;width:9px;height:9px;transform:rotate(45deg);background:#22d3ee;border:1.5px solid #f8fafc;"></span>Current P/B (Dec '26)
+            </button>
+            <button type="button" class="legend-item" data-bser="ols">
+              <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#38bdf8;border:1px solid #0b101d;"></span>Co. OLS Fair P/B
+            </button>
+            <button type="button" class="legend-item" data-bser="pooled">
+              <span style="display:inline-block;width:9px;height:9px;background:#facc15;border:1px solid #0b101d;"></span><span id="sec3-band-pooled-lbl">FE Panel Fair P/B</span>
+            </button>
+            <button type="button" class="legend-item" data-bser="gordon">
+              <span style="display:inline-block;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid #34d399;"></span>Gordon Floor P/B
+            </button>
+          </div>
+          <svg id="chartValBand" class="svg-resp" viewBox="0 0 1120 260"></svg>
+        </div>
+
+        <!-- UPGRADE 2: Scope-Grouped Control Bar ABOVE Consolidated Matrix (2 Distinct Cards for 6 Sliders) -->
+        <div class="s3-slider-layout">
+          <!-- Card 1: COMPANY 3-STATEMENT DRIVERS -->
+          <div class="scope-card scope-card--ops">
+            <div class="scope-head">
+              <span class="scope-title">Company 3-Statement Drivers</span>
+              <span class="scope-badge badge-ops">ALL 4 COS &middot; ROE &amp; BVPS</span>
+            </div>
+            <div class="scope-hint">Updates projected FY29E Net Income, debt, shares, BVPS &amp; ROE across all 4 firms (moves '29E &#9733; on chart)</div>
+            <div class="grid-2" style="gap:10px;">
+              <div class="slider-item">
+                <div class="slider-top"><span class="slider-label">Core Legacy NI Growth</span><span class="slider-val" id="sec3-v-gni">9.5%</span></div>
+                <input type="range" id="sec3-s-gni" min="2.0" max="16.0" step="0.5" value="9.5" />
+                <span class="slider-tag">&rarr; NI &amp; ROE</span>
+              </div>
+              <div class="slider-item">
+                <div class="slider-top"><span class="slider-label">Buyback Payout (% of +FCF)</span><span class="slider-val" id="sec3-v-bb">0%</span></div>
+                <input type="range" id="sec3-s-bb" min="0" max="80" step="5" value="0" />
+                <span class="slider-tag">&rarr; BVPS &amp; share count</span>
+              </div>
+              <div class="slider-item">
+                <div class="slider-top"><span class="slider-label">Net SBC Dilution (%/yr)</span><span class="slider-val" id="sec3-v-sbc">1.5%</span></div>
+                <input type="range" id="sec3-s-sbc" min="0.0" max="4.0" step="0.1" value="1.5" />
+                <span class="slider-tag">&rarr; diluted shares &amp; BVPS</span>
+              </div>
+              <div class="slider-item">
+                <div class="slider-top"><span class="slider-label">Marginal Debt Cost</span><span class="slider-val" id="sec3-v-debt">5.25%</span></div>
+                <input type="range" id="sec3-s-debt" min="2.50" max="8.50" step="0.25" value="5.25" />
+                <span class="slider-tag">&rarr; interest expense &amp; NI</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: EQUITY DISCOUNT & TERMINAL ASSUMPTIONS -->
+          <div class="scope-card scope-card--gordon">
+            <div class="scope-head">
+              <span class="scope-title">Equity Discount &amp; Terminal Assumptions</span>
+              <span class="scope-badge badge-gordon">VALUATION MODEL &middot; GORDON ONLY</span>
+            </div>
+            <div class="scope-hint">Shifts the Gordon Floor curve &amp; column only (does not change company ROE or BVPS)</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="slider-item">
+                <div class="slider-top"><span class="slider-label">Cost of Equity (Ke)</span><span class="slider-val" id="sec3-v-ke">9.50%</span></div>
+                <input type="range" id="sec3-s-ke" min="7.00" max="13.00" step="0.25" value="9.50" />
+                <span class="slider-tag">&rarr; Gordon fair P/B denominator</span>
+              </div>
+              <div class="slider-item">
+                <div class="slider-top"><span class="slider-label">Terminal Growth (g)</span><span class="slider-val" id="sec3-v-g">4.00%</span></div>
+                <input type="range" id="sec3-s-g" min="1.50" max="6.00" step="0.25" value="4.00" />
+                <span class="slider-tag">&rarr; Gordon numerator &amp; denominator</span>
+              </div>
+              <div id="sec3-gordon-warn" style="display:none;"><span class="scope-badge badge-warn">Guard active: Ke &minus; g &le; 0.50% &mdash; clamped to avoid division error</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Consolidated 8-Column End-of-2029 (3-Yr) Valuation Matrix -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Spot P/B (Dec '26)</th>
+                <th>2026–29 AI Capex &amp; Debt</th>
+                <th>3-Yr BVPS Growth</th>
+                <th>TTM &rarr; FY29E ROE (&Delta;)</th>
+                <th>Co. OLS: 3-Yr Price Upside &amp; Fair P/B</th>
+                <th id="sec3-th-pooled">FE Panel OLS: 3-Yr Price Upside &amp; Fair P/B</th>
+                <th>Gordon Floor: 3-Yr Price Upside &amp; Fair P/B</th>
+              </tr>
+            </thead>
+            <tbody id="sec3-matrix-body"></tbody>
+            <tfoot id="sec3-matrix-foot"></tfoot>
+          </table>
+        </div>
+        <div id="sec3-err" class="sec-err"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4: Q3/Q4 2026 6-PROVIDER GROSS RPO & HAIRCUT BRIDGE
+         ================================================================ -->
+    <section id="sec4" class="section-block" aria-label="Section 4: Reported RPO and Haircut Bridge">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Section 4 &middot; Backlog Reconciliation</div>
+          <h2>Q3/Q4 2026 Reported RPO &amp; Sequential Haircut Bridge</h2>
+          <p class="section-desc">6-provider headline Gross RPO stepped down via conservative lifecycle and execution haircuts to deliverable 5-year AI backlog.</p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="kpi"><div class="kpi-lbl">Gross Reported RPO</div><div class="kpi-val" id="sec4-kpi-gross" style="color:var(--sky);">$2.64T</div><div class="kpi-sub" id="sec4-kpi-gross-sub">$2,639.6B across 6 providers</div></div>
+        <div class="kpi"><div class="kpi-lbl">Total Haircuts</div><div class="kpi-val" style="color:var(--rose);">&minus;$1.34T</div><div class="kpi-sub" id="sec4-kpi-hc-sub">&minus;50.8% combined adjustments</div></div>
+        <div class="kpi"><div class="kpi-lbl">Deliverable 5-Yr AI Backlog</div><div class="kpi-val" id="sec4-kpi-net" style="color:var(--emerald);">$1.30T</div><div class="kpi-sub" id="sec4-kpi-net-sub">$1,299.6B net (49% of 5-yr rev)</div></div>
+        <div class="kpi"><div class="kpi-lbl">Backlog / '26 Capex</div><div class="kpi-val" id="sec4-kpi-cov" style="color:var(--cyan);">~1.44x</div><div class="kpi-sub">vs. $905B '26 capex &middot; $1.30T unstarted leases</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title-row">
+            <span class="card-title">6-Provider Q3/Q4 2026 Gross RPO</span>
+            <span class="card-note">Cloud / AI RPO Basis</span>
+          </div>
+          <div class="table-wrap">
+            <table style="min-width:340px;">
+              <thead>
+                <tr><th>Provider</th><th>Gross RPO ($B)</th><th>% Share</th></tr>
+              </thead>
+              <tbody id="sec4-rpo-body"></tbody>
+              <tfoot>
+                <tr><td>Total (6 Providers)</td><td id="sec4-rpo-total">$2,639.6B ($2.64T)</td><td>100.0%</td></tr>
+              </tfoot>
+            </table>
+          </div>
+          <p class="card-note" style="margin:10px 0 0;">Footnote: Verified Q3/Q4 2026 SEC 10-Q/release RPO backlogs prior to non-AI and duration haircuts; Meta ($0 cloud RPO) is internal. Separately, Big 5 unstarted off-balance-sheet leases total $1,303.7B ($1.30T: MSFT $364.6B, META $355.7B, ORCL $288.0B, AMZN $164.9B, GOOGL $130.5B).</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <span class="card-title">Sequential Haircut Waterfall ($2.64T &rarr; $1.30T)</span>
+            <span class="card-note">Hover bars for exact $B &amp; % of Gross</span>
+          </div>
+          <svg id="sec4-svg-waterfall" class="svg-resp" viewBox="0 0 640 310"></svg>
+          <div id="sec4-err" class="sec-err"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================================================
+       SCRIPT 0: GLOBAL ERROR DIAGNOSTIC BANNER + SHARED TOOLTIP
+       ================================================================ -->
+  <script>
+  (() => {
+    'use strict';
+    const banner = document.getElementById('global-err-banner');
+    const msgEl = document.getElementById('global-err-msg');
+    function showGlobalError(text) {
+      if (!banner || !msgEl) return;
+      msgEl.textContent = text;
+      banner.style.display = 'flex';
+    }
+    window.onerror = function (message, source, lineno, colno) {
+      showGlobalError(`JS Error: ${message} (line ${lineno || '?'}:${colno || '?'})`);
+      return false;
+    };
+    window.addEventListener('unhandledrejection', function (e) {
+      const reason = e && e.reason ? (e.reason.message || String(e.reason)) : 'Unknown promise rejection';
+      showGlobalError(`Unhandled Rejection: ${reason}`);
+    });
+
+    const tip = document.getElementById('dash-tooltip');
+    window.__DASH_TIP = {
+      show(evt, html) {
+        if (!tip) return;
+        tip.innerHTML = html;
+        tip.style.display = 'block';
+        const pad = 14;
+        const r = tip.getBoundingClientRect();
+        let x = evt.clientX + pad;
+        let y = evt.clientY + pad;
+        if (x + r.width > window.innerWidth - 8) x = evt.clientX - r.width - pad;
+        if (y + r.height > window.innerHeight - 8) y = evt.clientY - r.height - pad;
+        tip.style.left = Math.max(8, x) + 'px';
+        tip.style.top = Math.max(8, y) + 'px';
+      },
+      hide() {
+        if (tip) tip.style.display = 'none';
+      }
+    };
+  })();
+  </script>
+
+  <!-- ================================================================
+       SCRIPT 1: SECTION 1 ($905B SANKEY + LIVE TIE-OUT CHECK)
+       ================================================================ -->
+  <script>
+  (() => {
+    'use strict';
+    const errEl = document.getElementById('sec1-err');
+    try {
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.getElementById('sec1-sankey-svg');
+      const tieoutEl = document.getElementById('sec1-tieout-bar');
+      const pills = Array.from(document.querySelectorAll('#sec1-filter-pills .pill'));
+      const tip = window.__DASH_TIP;
+
+      const HEADERS = ['1. CAPITAL SOURCES', '2. DEPLOYERS', '3. ASSET MIX (65/35)', '4. ECOSYSTEM RECIPIENTS'];
+      const SRC_META = {
+        '1A': { label: '1A: AI OCF', color: '#34d399' },
+        '1B': { label: '1B: Legacy CF', color: '#38bdf8' },
+        '1C': { label: '1C: Capital Markets', color: '#a78bfa' }
+      };
+      const NODES = {
+        '1A': { col: 0, title: '1A: AI Operating CF',      val: 120, sub: '56% EBITDA ($215B Rev)',         color: '#34d399', fill: '#0f1d24' },
+        '1B': { col: 0, title: '1B: Legacy Cash Flow',     val: 515, sub: 'Search, Ads, SaaS, Retail',      color: '#38bdf8', fill: '#101a2d' },
+        '1C': { col: 0, title: '1C: Capital Markets',      val: 270, sub: 'IG Debt, Credit & Equity',       color: '#a78bfa', fill: '#17162b' },
+        '2A': { col: 1, title: 'Big 4+ Hyperscalers',      val: 730, sub: 'MSFT, GOOGL, AMZN, META, ORCL',  color: '#2dd4bf', fill: '#0e1d26' },
+        '2B': { col: 1, title: 'Neoclouds & AI Labs',      val: 175, sub: 'CRWV, NBIS, OpenAI, xAI',        color: '#a78bfa', fill: '#17162b' },
+        '3A': { col: 2, title: 'IT / Silicon (65%)',       val: 588, sub: '5.5-Yr Life (18.2%/yr Depr)',    color: '#facc15', fill: '#141a24' },
+        '3B': { col: 2, title: 'Power Shells / MEP (35%)', val: 317, sub: '16.5-Yr Life (6.1%/yr Depr)',    color: '#f59e0b', fill: '#151923' },
+        '4A': { col: 3, title: 'GPU & AI Silicon',         val: 412, sub: 'NVIDIA, AMD, Custom ASICs',      color: '#34d399', fill: '#0f1d24' },
+        '4B': { col: 3, title: 'Networking & HBM',         val: 176, sub: 'Broadcom, Arista, SK Hynix',     color: '#38bdf8', fill: '#101a2d' },
+        '4C': { col: 3, title: 'Power, Cooling & EPCs',    val: 317, sub: 'Vertiv, Eaton, Utilities, REITs',color: '#f59e0b', fill: '#151923' }
+      };
+      const COL_ORDER = [['1A', '1B', '1C'], ['2A', '2B'], ['3A', '3B'], ['4A', '4B', '4C']];
+      const BASE_LINKS = [
+        { id: '1A-2A', from: '1A', to: '2A', val: 100 },
+        { id: '1A-2B', from: '1A', to: '2B', val: 20 },
+        { id: '1B-2A', from: '1B', to: '2A', val: 515 },
+        { id: '1C-2A', from: '1C', to: '2A', val: 115 },
+        { id: '1C-2B', from: '1C', to: '2B', val: 155 },
+        { id: '2A-3A', from: '2A', to: '3A', val: 474 },
+        { id: '2A-3B', from: '2A', to: '3B', val: 256 },
+        { id: '2B-3A', from: '2B', to: '3A', val: 114 },
+        { id: '2B-3B', from: '2B', to: '3B', val: 61 },
+        { id: '3A-4A', from: '3A', to: '4A', val: 412 },
+        { id: '3A-4B', from: '3A', to: '4B', val: 176 },
+        { id: '3B-4C', from: '3B', to: '4C', val: 317 }
+      ];
+      const SLICES = {
+        '1A': { '1A-2A':100,'1A-2B':20,'1B-2A':0,'1C-2A':0,'1C-2B':0,'2A-3A':65,'2A-3B':35,'2B-3A':13,'2B-3B':7,'3A-4A':55,'3A-4B':23,'3B-4C':42 },
+        '1B': { '1A-2A':0,'1A-2B':0,'1B-2A':515,'1C-2A':0,'1C-2B':0,'2A-3A':335,'2A-3B':180,'2B-3A':0,'2B-3B':0,'3A-4A':235,'3A-4B':100,'3B-4C':180 },
+        '1C': { '1A-2A':0,'1A-2B':0,'1B-2A':0,'1C-2A':115,'1C-2B':155,'2A-3A':74,'2A-3B':41,'2B-3A':101,'2B-3B':54,'3A-4A':122,'3A-4B':53,'3B-4C':95 }
+      };
+
+      const TOTAL = 905, COL_X = [12, 324, 636, 948], NODE_W = 200;
+      const Y_TOP = 44, Y_BOT = 486, GAP_3 = 16;
+      const SCALE = (Y_BOT - Y_TOP - 2 * GAP_3) / TOTAL;
+
+      function el(tag, attrs, text) {
+        const n = document.createElementNS(NS, tag);
+        if (attrs) Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, String(v)));
+        if (text !== undefined) n.textContent = text;
+        return n;
+      }
+      const pct = (v, d) => (d > 0 ? Math.round((v / d) * 100) + '%' : '0%');
+      function ribbon(x0, y0t, y0b, x1, y1t, y1b) {
+        const dx = (x1 - x0) * 0.5;
+        return `M${x0.toFixed(1)} ${y0t.toFixed(1)} C${(x0+dx).toFixed(1)} ${y0t.toFixed(1)},${(x1-dx).toFixed(1)} ${y1t.toFixed(1)},${x1.toFixed(1)} ${y1t.toFixed(1)} L${x1.toFixed(1)} ${y1b.toFixed(1)} C${(x1-dx).toFixed(1)} ${y1b.toFixed(1)},${(x0+dx).toFixed(1)} ${y0b.toFixed(1)},${x0.toFixed(1)} ${y0b.toFixed(1)} Z`;
+      }
+
+      const box = {};
+      COL_ORDER.forEach((ids, ci) => {
+        const gap = ids.length === 3 ? GAP_3 : GAP_3 * 2;
+        let y = Y_TOP;
+        ids.forEach((id) => {
+          const h = NODES[id].val * SCALE;
+          box[id] = { x: COL_X[ci], y, w: NODE_W, h };
+          y += h + gap;
+        });
+      });
+
+      const outCur = {}, inCur = {};
+      Object.keys(NODES).forEach((id) => { outCur[id] = box[id].y; inCur[id] = box[id].y; });
+      const geom = BASE_LINKS.map((l) => {
+        const h = l.val * SCALE;
+        const y0t = outCur[l.from], y0b = y0t + h; outCur[l.from] = y0b;
+        const y1t = inCur[l.to], y1b = y1t + h; inCur[l.to] = y1b;
+        return { ...l, x0: box[l.from].x + NODE_W, x1: box[l.to].x, y0t, y0b, y1t, y1b };
+      });
+
+      function filteredVals(src) {
+        if (src === 'ALL') {
+          const o = {};
+          Object.keys(NODES).forEach((k) => { o[k] = NODES[k].val; });
+          return o;
+        }
+        const o = { '1A':0,'1B':0,'1C':0,'2A':0,'2B':0,'3A':0,'3B':0,'4A':0,'4B':0,'4C':0 };
+        o[src] = NODES[src].val;
+        BASE_LINKS.forEach((l) => { if (NODES[l.to].col > 0) o[l.to] += SLICES[src][l.id] || 0; });
+        return o;
+      }
+
+      function renderTieOut(src, v) {
+        const c1 = v['1A'] + v['1B'] + v['1C'];
+        const c2 = v['2A'] + v['2B'];
+        const c3 = v['3A'] + v['3B'];
+        const c4 = v['4A'] + v['4B'] + v['4C'];
+        const delta = Math.max(Math.abs(c1 - c2), Math.abs(c2 - c3), Math.abs(c3 - c4), Math.abs(c1 - c4));
+        const pass = delta === 0 && c1 > 0;
+        const depr = c3 > 0 ? (((v['3A'] / c3) * (1 / 5.5)) + ((v['3B'] / c3) * (1 / 16.5))) * 100 : 0;
+        const scope = src === 'ALL' ? '100% Tie-Out Check' : `${SRC_META[src].label} (${pct(c1, TOTAL)} of $905B)`;
+        tieoutEl.innerHTML = `
+          <span class="sec1-badge ${pass ? '' : 'is-fail'}">${pass ? '&#10003;' : '&#10005;'} ${scope}: ${pass ? 'PASS' : 'FAIL'}</span>
+          <div class="sec1-chain">
+            <div class="sec1-to-item"><span class="sec1-to-top">Sources: $${c1}B</span><span class="sec1-to-sub">1A $${v['1A']} &middot; 1B $${v['1B']} &middot; 1C $${v['1C']}</span></div>
+            <span class="sec1-to-eq">=</span>
+            <div class="sec1-to-item"><span class="sec1-to-top">Deployers: $${c2}B</span><span class="sec1-to-sub">Big 4+ $${v['2A']} &middot; Neo $${v['2B']}</span></div>
+            <span class="sec1-to-eq">=</span>
+            <div class="sec1-to-item"><span class="sec1-to-top">Asset Mix: $${c3}B</span><span class="sec1-to-sub">IT $${v['3A']} &middot; MEP $${v['3B']}</span></div>
+            <span class="sec1-to-eq">=</span>
+            <div class="sec1-to-item"><span class="sec1-to-top">Recipients: $${c4}B</span><span class="sec1-to-sub">GPU $${v['4A']} &middot; Net $${v['4B']} &middot; Pwr $${v['4C']}</span></div>
+          </div>
+          <div class="sec1-to-meta">
+            <span>&Delta; = <b>$${delta}B</b></span>
+            <span>Blended Depr: <b>${depr.toFixed(1)}%/yr</b></span>
+          </div>
+        `;
+      }
+
+      function render(src) {
+        svg.innerHTML = '';
+        tip.hide();
+        const v = filteredVals(src);
+        const totActive = src === 'ALL' ? TOTAL : v[src];
+
+        const defs = el('defs');
+        geom.forEach((l) => {
+          const g = el('linearGradient', { id: `s1-grad-${l.id}`, gradientUnits: 'userSpaceOnUse', x1: l.x0, y1: 0, x2: l.x1, y2: 0 });
+          g.appendChild(el('stop', { offset: '0%', 'stop-color': NODES[l.from].color }));
+          g.appendChild(el('stop', { offset: '100%', 'stop-color': NODES[l.to].color }));
+          defs.appendChild(g);
+        });
+        Object.keys(NODES).forEach((id) => {
+          const b = box[id];
+          const cp = el('clipPath', { id: `s1-clip-${id}` });
+          cp.appendChild(el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 8, ry: 8 }));
+          defs.appendChild(cp);
+        });
+        svg.appendChild(defs);
+
+        HEADERS.forEach((h, i) => svg.appendChild(el('text', { x: COL_X[i], y: 22, fill: '#94a3b8', 'font-size': 11, 'font-weight': 700, 'letter-spacing': '0.09em' }, h)));
+
+        // Base ribbons
+        geom.forEach((l) => {
+          const p = el('path', {
+            d: ribbon(l.x0, l.y0t, l.y0b, l.x1, l.y1t, l.y1b),
+            fill: `url(#s1-grad-${l.id})`,
+            opacity: src === 'ALL' ? 0.34 : 0.08,
+            style: 'cursor:pointer;transition:opacity 0.16s;'
+          });
+          if (src === 'ALL') {
+            p.addEventListener('mousemove', (e) => {
+              p.setAttribute('opacity', '0.62');
+              tip.show(e, `<strong>${NODES[l.from].title} &rarr; ${NODES[l.to].title}</strong><br><span style="color:${NODES[l.from].color};font-weight:700;">$${l.val}B</span> (${pct(l.val, TOTAL)} of $905B &middot; ${pct(l.val, NODES[l.from].val)} of source)`);
+            });
+            p.addEventListener('mouseleave', () => { p.setAttribute('opacity', '0.34'); tip.hide(); });
+          }
+          svg.appendChild(p);
+        });
+
+        // Filtered highlight slices
+        if (src !== 'ALL') {
+          const order = ['1A', '1B', '1C'];
+          const col = SRC_META[src].color;
+          geom.forEach((l) => {
+            const val = SLICES[src][l.id] || 0;
+            if (val <= 0) return;
+            let pre = 0;
+            for (const s of order) { if (s === src) break; pre += SLICES[s][l.id] || 0; }
+            const f0 = pre / l.val, f1 = (pre + val) / l.val;
+            const s0 = l.y0b - l.y0t, s1 = l.y1b - l.y1t;
+            const p = el('path', {
+              d: ribbon(l.x0, l.y0t + s0 * f0, l.y0t + s0 * f1, l.x1, l.y1t + s1 * f0, l.y1t + s1 * f1),
+              fill: col, opacity: 0.56, style: 'cursor:pointer;transition:opacity 0.16s;'
+            });
+            p.addEventListener('mousemove', (e) => {
+              p.setAttribute('opacity', '0.82');
+              tip.show(e, `<strong>${SRC_META[src].label}: ${NODES[l.from].title} &rarr; ${NODES[l.to].title}</strong><br><span style="color:${col};font-weight:700;">$${val}B</span> (${pct(val, totActive)} of ${SRC_META[src].label} &middot; ${pct(val, l.val)} of corridor)`);
+            });
+            p.addEventListener('mouseleave', () => { p.setAttribute('opacity', '0.56'); tip.hide(); });
+            svg.appendChild(p);
+          });
+        }
+
+        // Nodes
+        Object.keys(NODES).forEach((id) => {
+          const n = NODES[id], b = box[id], fv = v[id];
+          const g = el('g', { opacity: fv > 0 ? 1 : 0.25, style: 'cursor:pointer;transition:opacity 0.16s;' });
+          g.appendChild(el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 8, ry: 8, fill: n.fill }));
+          g.appendChild(el('rect', { x: b.x, y: b.y, width: 4.5, height: b.h, fill: n.color, 'clip-path': `url(#s1-clip-${id})` }));
+          g.appendChild(el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 8, ry: 8, fill: 'none', stroke: n.color, 'stroke-width': 1.25, 'stroke-opacity': 0.88 }));
+          g.appendChild(el('text', { x: b.x + 12, y: b.y + 17, fill: '#f1f5f9', 'font-size': 12, 'font-weight': 700 }, n.title));
+          const l2 = src === 'ALL' ? `$${n.val}B (${pct(n.val, TOTAL)})` : (fv > 0 ? `$${fv}B of $${n.val}B (${pct(fv, n.val)})` : `$0B of $${n.val}B`);
+          g.appendChild(el('text', { x: b.x + 12, y: b.y + 33, fill: n.color, 'font-size': src === 'ALL' ? 12.2 : 11, 'font-weight': 700 }, l2));
+          g.appendChild(el('text', { x: b.x + 12, y: b.y + 46.5, fill: '#94a3b8', 'font-size': 9.6 }, n.sub));
+          g.addEventListener('mousemove', (e) => {
+            const detail = src === 'ALL'
+              ? `<span style="color:${n.color};font-weight:700;">$${n.val}B</span> (${((n.val / TOTAL) * 100).toFixed(1)}% of $905B)`
+              : `<span style="color:${n.color};font-weight:700;">$${fv}B</span> from ${SRC_META[src].label} (${pct(fv, n.val)} of node)`;
+            tip.show(e, `<strong>${n.title}</strong><br>${detail}<br><span style="color:#94a3b8;font-size:10.5px;">${n.sub}</span>`);
+          });
+          g.addEventListener('mouseleave', () => tip.hide());
+          svg.appendChild(g);
+        });
+
+        renderTieOut(src, v);
+      }
+
+      pills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pills.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-selected', String(on));
+          });
+          render(btn.getAttribute('data-source') || 'ALL');
+        });
+      });
+
+      render('ALL');
+    } catch (err) {
+      if (errEl) { errEl.style.display = 'block'; errEl.textContent = 'Section 1 error: ' + err.message; }
+    }
+  })();
+  </script>
+
+  <!-- ================================================================
+       SCRIPT 2: SECTION 2 (computeUnifiedPortfolio() 3-TAB ENGINE, NO WACC)
+       ================================================================ -->
+  <script>
+  (() => {
+    'use strict';
+    const errEl = document.getElementById('sec2-err');
+    try {
+      const NS = 'http://www.w3.org/2000/svg';
+      const tip = window.__DASH_TIP;
+      const YEARS = [2026, 2027, 2028, 2029, 2030];
+      const GDP_T = [32.3, 33.8, 35.1, 36.4, 37.5]; // Nominal US GDP ($T)
+      const TAX_RATE = 0.18;
+      const INIT_PPE = 650; // $B initial 2026 In-Service Gross AI PP&E
+
+      const PRESETS = {
+        slowdown:  { label: 'Macro / Permitting Slowdown', capex: [905, 1150, 1020, 860, 750],   rev: [215, 370, 565, 775, 1001] },
+        consensus: { label: 'Unconstrained Consensus',     capex: [905, 1180, 1280, 1330, 1350], rev: [215, 385, 605, 845, 1110] },
+        bull:      { label: 'Bull Monetization',           capex: [905, 1150, 1100, 1020, 960],  rev: [215, 440, 760, 1130, 1520] }
+      };
+
+      const state = {
+        preset: 'slowdown',
+        revScale: 1.00,
+        capexScale: 1.00,
+        ebitdaMgn: 0.56,
+        deprRate: 0.139,
+        lagMo: 15,
+        activeTab: 'A',
+        wfBasis: 'accounting',
+        wfYrIdx: 4
+      };
+
+      function el(tag, attrs, text) {
+        const n = document.createElementNS(NS, tag);
+        if (attrs) Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, String(v)));
+        if (text !== undefined) n.textContent = text;
+        return n;
+      }
+
+      function computeUnifiedPortfolio() {
+        const p = PRESETS[state.preset];
+        const cipShare = Math.min(0.65, Math.max(0.15, state.lagMo / 30)); // fraction of current-year capex still in CIP
+        let grossIS = INIT_PPE;
+        let accumDepr = 120;
+        let prevCIP = 320;
+        const rows = [];
+
+        for (let i = 0; i < 5; i++) {
+          const capex = p.capex[i] * state.capexScale;
+          const rev = p.rev[i] * state.revScale;
+          const ebitda = rev * state.ebitdaMgn;
+
+          // CIP & In-Service roll-forward
+          const newCIP = capex * cipShare;
+          const newlyInService = prevCIP + capex * (1 - cipShare);
+          const avgGrossIS = grossIS + newlyInService * 0.5;
+          const depr = avgGrossIS * state.deprRate;
+
+          grossIS += newlyInService;
+          accumDepr += depr;
+          const endNetIS = Math.max(200, grossIS - accumDepr);
+          const avgNetICExCIP = endNetIS - newlyInService * 0.25;
+          const ebit = ebitda - depr;
+          const taxes = ebit * TAX_RATE; // negative = depreciation tax shield
+          const nopat = ebit - taxes;
+          const cashNOPAT = ebitda - taxes;
+          const fcf = cashNOPAT - capex;
+
+          // ROIC metrics
+          const acctROIC = (nopat / avgNetICExCIP) * 100;
+          const cashROIC = (cashNOPAT / avgNetICExCIP) * 100;
+          const naiveROIC = (nopat / capex) * 100;
+          const gdpPct = (capex / (GDP_T[i] * 1000)) * 100;
+
+          rows.push({
+            year: YEARS[i], gdpT: GDP_T[i], capex, rev, ebitda, depr, ebit, taxes, nopat, cashNOPAT, fcf,
+            avgNetICExCIP, cip: newCIP, acctROIC, cashROIC, naiveROIC, gdpPct
+          });
+          prevCIP = newCIP;
+        }
+        return rows;
+      }
+
+      function drawPortfolioChart(rows) {
+        const svg = document.getElementById('sec2-svg-portfolio');
+        svg.innerHTML = '';
+        const W = 640, H = 290, ml = 50, mr = 16, mt = 18, mb = 32;
+        const pw = W - ml - mr, ph = H - mt - mb;
+        const allVals = [0];
+        rows.forEach((r) => allVals.push(r.capex, r.rev, r.ebitda, r.depr, r.fcf));
+        const maxV = Math.ceil(Math.max(...allVals) / 250) * 250;
+        const minV = Math.min(0, Math.floor(Math.min(...allVals) / 250) * 250);
+        const yS = (v) => mt + ((maxV - v) / (maxV - minV)) * ph;
+
+        for (let gv = minV; gv <= maxV; gv += Math.round((maxV - minV) / 5 / 50) * 50 || 250) {
+          const y = yS(gv);
+          svg.appendChild(el('line', { x1: ml, x2: W - mr, y1: y, y2: y, stroke: gv === 0 ? '#475569' : '#1e293b', 'stroke-dasharray': gv === 0 ? '' : '3,3' }));
+          svg.appendChild(el('text', { x: ml - 6, y: y + 4, 'text-anchor': 'end', fill: '#94a3b8', 'font-size': 9.5 }, `$${gv}`));
+        }
+
+        const slot = pw / rows.length;
+        const bw = slot * 0.17;
+        const fcfPts = [];
+        rows.forEach((r, i) => {
+          const cx = ml + slot * (i + 0.5);
+          const bars = [
+            { k: 'Capex', v: r.capex, c: '#38bdf8' },
+            { k: 'AI Rev', v: r.rev, c: '#34d399' },
+            { k: 'EBITDA', v: r.ebitda, c: '#2dd4bf' },
+            { k: 'D&A', v: r.depr, c: '#f59e0b' }
+          ];
+          bars.forEach((b, j) => {
+            const x = cx - bw * 2 + j * bw + 1;
+            const yt = yS(Math.max(0, b.v)), yb = yS(Math.min(0, b.v));
+            const rect = el('rect', { x, y: yt, width: bw - 2, height: Math.max(1, yb - yt), rx: 2, fill: b.c, style: 'cursor:pointer;' });
+            rect.addEventListener('mousemove', (e) => tip.show(e, `<strong>${r.year} &middot; ${b.k}</strong><br><span style="color:${b.c};font-weight:700;">$${Math.round(b.v).toLocaleString()}B</span>`));
+            rect.addEventListener('mouseleave', () => tip.hide());
+            svg.appendChild(rect);
+          });
+          fcfPts.push(`${cx.toFixed(1)},${yS(r.fcf).toFixed(1)}`);
+          svg.appendChild(el('text', { x: cx, y: H - 10, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-size': 10.5, 'font-weight': 600 }, String(r.year)));
+        });
+
+        svg.appendChild(el('polyline', { points: fcfPts.join(' '), fill: 'none', stroke: '#fb7185', 'stroke-width': 2.2 }));
+        rows.forEach((r, i) => {
+          const cx = ml + slot * (i + 0.5), cy = yS(r.fcf);
+          const dot = el('circle', { cx, cy, r: 4, fill: '#fb7185', stroke: '#0b101d', 'stroke-width': 1.5, style: 'cursor:pointer;' });
+          dot.addEventListener('mousemove', (e) => tip.show(e, `<strong>${r.year} &middot; AI FCF</strong><br><span style="color:#fb7185;font-weight:700;">${r.fcf < 0 ? '-' : ''}$${Math.round(Math.abs(r.fcf)).toLocaleString()}B</span>`));
+          dot.addEventListener('mouseleave', () => tip.hide());
+          svg.appendChild(dot);
+        });
+      }
+
+      function drawGdpChart(rows) {
+        const svg = document.getElementById('sec2-svg-gdp');
+        svg.innerHTML = '';
+        const W = 640, H = 290, ml = 46, mr = 20, mt = 18, mb = 32;
+        const pw = W - ml - mr, ph = H - mt - mb;
+        const maxG = Math.max(4.0, Math.ceil(Math.max(...rows.map((r) => r.gdpPct)) * 2) / 2 + 0.5);
+        const xS = (i) => ml + (pw / (rows.length - 1)) * i;
+        const yS = (v) => mt + ((maxG - v) / maxG) * ph;
+
+        for (let gv = 0; gv <= maxG; gv += 1) {
+          const y = yS(gv);
+          svg.appendChild(el('line', { x1: ml, x2: W - mr, y1: y, y2: y, stroke: '#1e293b', 'stroke-dasharray': '3,3' }));
+          svg.appendChild(el('text', { x: ml - 6, y: y + 4, 'text-anchor': 'end', fill: '#94a3b8', 'font-size': 9.5 }, `${gv.toFixed(1)}%`));
+        }
+
+        // Reference marks: 3.0% stress & 2.0% mature
+        [[3.0, '#fb7185', '3.0% Stress Mark'], [2.0, '#34d399', '2.0% Mature Mark']].forEach(([val, col, lbl]) => {
+          const y = yS(val);
+          svg.appendChild(el('line', { x1: ml, x2: W - mr, y1: y, y2: y, stroke: col, 'stroke-width': 1.4, 'stroke-dasharray': '5,4' }));
+          svg.appendChild(el('text', { x: W - mr - 2, y: y - 5, 'text-anchor': 'end', fill: col, 'font-size': 9.5, 'font-weight': 700 }, lbl));
+        });
+
+        const pts = rows.map((r, i) => `${xS(i).toFixed(1)},${yS(r.gdpPct).toFixed(1)}`);
+        const area = `M${xS(0)},${yS(0)} L${pts.join(' L')} L${xS(rows.length - 1)},${yS(0)} Z`;
+        svg.appendChild(el('path', { d: area, fill: 'rgba(34,211,238,0.14)' }));
+        svg.appendChild(el('polyline', { points: pts.join(' '), fill: 'none', stroke: '#22d3ee', 'stroke-width': 2.5 }));
+        rows.forEach((r, i) => {
+          const cx = xS(i), cy = yS(r.gdpPct);
+          const dot = el('circle', { cx, cy, r: 4.5, fill: '#22d3ee', stroke: '#0b101d', 'stroke-width': 1.5, style: 'cursor:pointer;' });
+          dot.addEventListener('mousemove', (e) => tip.show(e, `<strong>${r.year} &middot; Capex % US GDP</strong><br><span style="color:#22d3ee;font-weight:700;">${r.gdpPct.toFixed(2)}%</span> ($${Math.round(r.capex)}B / $${r.gdpT.toFixed(1)}T)`));
+          dot.addEventListener('mouseleave', () => tip.hide());
+          svg.appendChild(dot);
+          svg.appendChild(el('text', { x: cx, y: cy - 9, 'text-anchor': 'middle', fill: '#f1f5f9', 'font-size': 10, 'font-weight': 700 }, `${r.gdpPct.toFixed(1)}%`));
+          svg.appendChild(el('text', { x: cx, y: H - 10, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-size': 10.5, 'font-weight': 600 }, String(r.year)));
+        });
+      }
+
+      function drawRoicChart(rows) {
+        const svg = document.getElementById('sec2-svg-roic');
+        svg.innerHTML = '';
+        const W = 1120, H = 310, ml = 54, mr = 28, mt = 20, mb = 36;
+        const pw = W - ml - mr, ph = H - mt - mb;
+        const all = [0, 15];
+        rows.forEach((r) => all.push(r.cashROIC, r.acctROIC, r.naiveROIC));
+        const minY = Math.floor(Math.min(...all, -5) / 5) * 5;
+        const maxY = Math.ceil(Math.max(...all, 25) / 5) * 5;
+        const xS = (i) => ml + (pw / (rows.length - 1)) * i;
+        const yS = (v) => mt + ((maxY - v) / (maxY - minY)) * ph;
+
+        for (let gv = minY; gv <= maxY; gv += 5) {
+          const y = yS(gv);
+          svg.appendChild(el('line', { x1: ml, x2: W - mr, y1: y, y2: y, stroke: gv === 0 ? '#475569' : '#1e293b', 'stroke-dasharray': gv === 0 ? '' : '3,3' }));
+          svg.appendChild(el('text', { x: ml - 8, y: y + 4, 'text-anchor': 'end', fill: '#94a3b8', 'font-size': 10 }, `${gv}%`));
+        }
+
+        // ONLY benchmark: dashed 15.0% Hurdle Rate (NO WACC)
+        const yh = yS(15);
+        svg.appendChild(el('line', { x1: ml, x2: W - mr, y1: yh, y2: yh, stroke: '#f59e0b', 'stroke-width': 2, 'stroke-dasharray': '7,5' }));
+        svg.appendChild(el('text', { x: W - mr - 4, y: yh - 6, 'text-anchor': 'end', fill: '#f59e0b', 'font-size': 11, 'font-weight': 700 }, '15.0% Hurdle Rate'));
+
+        const series = [
+          { key: 'cashROIC',  lbl: 'Cash Flow ROIC (Ex-CIP)',  col: '#34d399', dash: '' },
+          { key: 'acctROIC',  lbl: 'Accounting ROIC (Ex-CIP)', col: '#38bdf8', dash: '' },
+          { key: 'naiveROIC', lbl: 'Naive Unlagged Same-Yr',   col: '#a78bfa', dash: '5,4' }
+        ];
+        series.forEach((s) => {
+          svg.appendChild(el('polyline', { points: rows.map((r, i) => `${xS(i)},${yS(r[s.key])}`).join(' '), fill: 'none', stroke: s.col, 'stroke-width': 2.5, 'stroke-dasharray': s.dash }));
+          rows.forEach((r, i) => {
+            const c = el('circle', { cx: xS(i), cy: yS(r[s.key]), r: 4.5, fill: s.col, stroke: '#0b101d', 'stroke-width': 1.5, style: 'cursor:pointer;' });
+            c.addEventListener('mousemove', (e) => tip.show(e, `<strong>${r.year} &middot; ${s.lbl}</strong><br><span style="color:${s.col};font-weight:700;">${r[s.key].toFixed(1)}%</span><br><span style="color:#94a3b8;">vs. 15.0% hurdle: ${(r[s.key] - 15 >= 0 ? '+' : '')}${(r[s.key] - 15).toFixed(1)} pts</span>`));
+            c.addEventListener('mouseleave', () => tip.hide());
+            svg.appendChild(c);
+          });
+        });
+        rows.forEach((r, i) => svg.appendChild(el('text', { x: xS(i), y: H - 10, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-size': 11, 'font-weight': 600 }, String(r.year))));
+      }
+
+      function drawWaterfall(rows) {
+        const r = rows[state.wfYrIdx];
+        const isAcct = state.wfBasis === 'accounting';
+        const opex = r.rev - r.ebitda;
+        const steps = isAcct ? [
+          { lbl: 'AI Revenue',   s: 0, e: r.rev, v: r.rev, col: '#34d399' },
+          { lbl: '− OpEx',       s: r.rev, e: r.ebitda, v: -opex, col: '#fb7185' },
+          { lbl: 'Cash EBITDA',  s: 0, e: r.ebitda, v: r.ebitda, col: '#2dd4bf' },
+          { lbl: '− Depr (D&A)', s: r.ebitda, e: r.ebit, v: -r.depr, col: '#f59e0b' },
+          { lbl: r.taxes < 0 ? '+ Tax Shield' : '− Taxes (18%)', s: r.ebit, e: r.nopat, v: -r.taxes, col: r.taxes < 0 ? '#22d3ee' : '#fb7185' },
+          { lbl: 'NOPAT',        s: 0, e: r.nopat, v: r.nopat, col: '#38bdf8' }
+        ] : [
+          { lbl: 'AI Revenue',   s: 0, e: r.rev, v: r.rev, col: '#34d399' },
+          { lbl: '− OpEx',       s: r.rev, e: r.ebitda, v: -opex, col: '#fb7185' },
+          { lbl: 'Cash EBITDA',  s: 0, e: r.ebitda, v: r.ebitda, col: '#2dd4bf' },
+          { lbl: r.taxes < 0 ? '+ Tax Shield' : '− Taxes (18%)', s: r.ebitda, e: r.cashNOPAT, v: -r.taxes, col: r.taxes < 0 ? '#22d3ee' : '#fb7185' },
+          { lbl: 'Cash NOPAT',   s: 0, e: r.cashNOPAT, v: r.cashNOPAT, col: '#34d399' }
+        ];
+
+        const svg = document.getElementById('sec2-svg-waterfall');
+        svg.innerHTML = '';
+        const W = 1120, H = 300, ml = 60, mr = 24, mt = 24, mb = 42;
+        const pw = W - ml - mr, ph = H - mt - mb;
+        const all = [0];
+        steps.forEach((x) => all.push(x.s, x.e));
+        const minV = Math.min(0, Math.floor(Math.min(...all) / 100) * 100);
+        const maxV = Math.ceil(Math.max(...all) / 200) * 200 + 100;
+        const yS = (v) => mt + ((maxV - v) / (maxV - minV)) * ph;
+
+        for (let gv = minV; gv <= maxV; gv += Math.round((maxV - minV) / 5 / 50) * 50 || 200) {
+          const y = yS(gv);
+          svg.appendChild(el('line', { x1: ml, x2: W - mr, y1: y, y2: y, stroke: gv === 0 ? '#475569' : '#1e293b', 'stroke-dasharray': gv === 0 ? '' : '3,3' }));
+          svg.appendChild(el('text', { x: ml - 8, y: y + 4, 'text-anchor': 'end', fill: '#94a3b8', 'font-size': 10 }, `$${gv}B`));
+        }
+
+        const slot = pw / steps.length, bw = Math.min(92, slot * 0.56);
+        steps.forEach((st, i) => {
+          const cx = ml + slot * (i + 0.5);
+          const yt = yS(Math.max(st.s, st.e)), yb = yS(Math.min(st.s, st.e));
+          const rect = el('rect', { x: cx - bw / 2, y: yt, width: bw, height: Math.max(2, yb - yt), rx: 4, fill: st.col, opacity: 0.88, style: 'cursor:pointer;' });
+          rect.addEventListener('mousemove', (e) => tip.show(e, `<strong>${st.lbl} (${r.year})</strong><br><span style="color:${st.col};font-weight:700;">${st.v < 0 ? '-' : ''}$${Math.round(Math.abs(st.v)).toLocaleString()}B</span>`));
+          rect.addEventListener('mouseleave', () => tip.hide());
+          svg.appendChild(rect);
+          svg.appendChild(el('text', { x: cx, y: yt - 7, 'text-anchor': 'middle', fill: '#f1f5f9', 'font-size': 10.5, 'font-weight': 700 }, `${st.v < 0 ? '−' : ''}$${Math.round(Math.abs(st.v))}B`));
+          svg.appendChild(el('text', { x: cx, y: H - 14, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-size': 10.5, 'font-weight': 600 }, st.lbl));
+        });
+
+        const num = isAcct ? r.nopat : r.cashNOPAT;
+        const ssROIC = (num / r.capex) * 100;
+        const tabBVal = isAcct ? r.acctROIC : r.cashROIC;
+        document.getElementById('sec2-wf-title').textContent = `Same-Year Steady-State Bridge Waterfall ($B, ${r.year} · ${isAcct ? 'Accounting Basis' : 'Cash Flow Only'})`;
+        document.getElementById('sec2-wf-recon').textContent = `Same-Yr = ${ssROIC.toFixed(1)}% vs. Tab B Ex-CIP = ${tabBVal.toFixed(1)}%`;
+        document.getElementById('sec2-wf-kpis').innerHTML = `
+          <div class="kpi"><div class="kpi-lbl">Same-Year ROIC (${r.year})</div><div class="kpi-val" style="color:${ssROIC >= 15 ? 'var(--emerald)' : 'var(--sky)'};">${ssROIC.toFixed(1)}%</div><div class="kpi-sub">${isAcct ? 'NOPAT' : 'Cash NOPAT'} / Capex</div></div>
+          <div class="kpi"><div class="kpi-lbl">Tab B Ex-CIP ROIC (${r.year})</div><div class="kpi-val" style="color:var(--emerald);">${tabBVal.toFixed(1)}%</div><div class="kpi-sub">Avg Net IC Ex-CIP: $${Math.round(r.avgNetICExCIP).toLocaleString()}B</div></div>
+          <div class="kpi"><div class="kpi-lbl">Reconciliation Gap</div><div class="kpi-val" style="color:var(--amber);">${(ssROIC - tabBVal >= 0 ? '+' : '') + (ssROIC - tabBVal).toFixed(1)} pts</div><div class="kpi-sub">Converges as capex steadies toward 2030</div></div>
+        `;
+      }
+
+      function renderAll() {
+        document.getElementById('sec2-v-rev').textContent = state.revScale.toFixed(2) + 'x';
+        document.getElementById('sec2-v-capex').textContent = state.capexScale.toFixed(2) + 'x';
+        document.getElementById('sec2-v-ebitda').textContent = (state.ebitdaMgn * 100).toFixed(1) + '%';
+        document.getElementById('sec2-v-depr').textContent = (state.deprRate * 100).toFixed(1) + '%';
+        document.getElementById('sec2-v-lag').textContent = state.lagMo + ' mo';
+
+        const rows = computeUnifiedPortfolio();
+        drawPortfolioChart(rows);
+        drawGdpChart(rows);
+        drawRoicChart(rows);
+        drawWaterfall(rows);
+
+        document.getElementById('sec2-tbl-a').innerHTML = rows.map((r) => `
+          <tr>
+            <td style="font-weight:700;">${r.year}</td>
+            <td>$${Math.round(r.capex).toLocaleString()}B</td>
+            <td>$${Math.round(r.rev).toLocaleString()}B</td>
+            <td>$${Math.round(r.ebitda).toLocaleString()}B</td>
+            <td>$${Math.round(r.depr).toLocaleString()}B</td>
+            <td class="${r.nopat >= 0 ? 'pos' : 'neg'}">${r.nopat < 0 ? '−' : ''}$${Math.round(Math.abs(r.nopat)).toLocaleString()}B</td>
+            <td class="${r.fcf >= 0 ? 'pos' : 'neg'}">${r.fcf < 0 ? '−' : ''}$${Math.round(Math.abs(r.fcf)).toLocaleString()}B</td>
+            <td>${r.gdpPct.toFixed(2)}%</td>
+          </tr>`).join('');
+
+        const avg = (k) => rows.reduce((s, r) => s + r[k], 0) / rows.length;
+        const r30 = rows[4];
+        document.getElementById('sec2-roic-kpis').innerHTML = `
+          <div class="kpi"><div class="kpi-lbl">Cash Flow ROIC (Ex-CIP)</div><div class="kpi-val" style="color:var(--emerald);">${r30.cashROIC.toFixed(1)}%</div><div class="kpi-sub">5-Yr Avg: ${avg('cashROIC').toFixed(1)}% (2030 exit)</div></div>
+          <div class="kpi"><div class="kpi-lbl">Accounting ROIC (Ex-CIP)</div><div class="kpi-val" style="color:var(--sky);">${r30.acctROIC.toFixed(1)}%</div><div class="kpi-sub">5-Yr Avg: ${avg('acctROIC').toFixed(1)}% (2030 exit)</div></div>
+          <div class="kpi"><div class="kpi-lbl">Naive Unlagged Same-Yr</div><div class="kpi-val" style="color:var(--violet);">${r30.naiveROIC.toFixed(1)}%</div><div class="kpi-sub">5-Yr Avg: ${avg('naiveROIC').toFixed(1)}% (2030 exit)</div></div>
+        `;
+
+        // Broadcast upstream to Section 3
+        const detail = {
+          preset: state.preset,
+          presetLabel: PRESETS[state.preset].label,
+          capexScale: state.capexScale,
+          revScale: state.revScale,
+          ebitdaMgn: state.ebitdaMgn,
+          deprRate: state.deprRate,
+          cumCapex26_29: rows.slice(0, 4).reduce((s, r) => s + r.capex, 0),
+          nopatPath: rows.slice(0, 4).map((r) => r.nopat),
+          exitCashROIC: r30.cashROIC,
+          exitAcctROIC: r30.acctROIC
+        };
+        window.__SEC2_MACRO = detail;
+        window.dispatchEvent(new CustomEvent('sec2-macro-update', { detail }));
+      }
+
+      // Bind presets
+      document.querySelectorAll('#sec2-presets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.preset = btn.getAttribute('data-preset');
+          document.querySelectorAll('#sec2-presets .pill').forEach((b) => b.classList.toggle('is-active', b === btn));
+          renderAll();
+        });
+      });
+
+      // Bind sliders
+      [
+        ['sec2-s-rev', 'revScale', 1],
+        ['sec2-s-capex', 'capexScale', 1],
+        ['sec2-s-ebitda', 'ebitdaMgn', 0.01],
+        ['sec2-s-depr', 'deprRate', 0.01],
+        ['sec2-s-lag', 'lagMo', 1]
+      ].forEach(([id, key, mul]) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          state[key] = parseFloat(e.target.value) * mul;
+          renderAll();
+        });
+      });
+
+      // Bind tabs
+      document.querySelectorAll('#sec2 .tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.getAttribute('data-tab');
+          state.activeTab = t;
+          document.querySelectorAll('#sec2 .tab-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+          ['A', 'B', 'C'].forEach((k) => document.getElementById('sec2-tab-' + k).classList.toggle('is-active', k === t));
+          renderAll();
+        });
+      });
+
+      // Bind Tab C toggles
+      document.querySelectorAll('#sec2-wf-basis .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.wfBasis = btn.getAttribute('data-basis');
+          document.querySelectorAll('#sec2-wf-basis .pill').forEach((b) => b.classList.toggle('is-active', b === btn));
+          renderAll();
+        });
+      });
+      document.querySelectorAll('#sec2-wf-preset .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.wfYrIdx = parseInt(btn.getAttribute('data-yr'), 10);
+          document.querySelectorAll('#sec2-wf-preset .pill').forEach((b) => b.classList.toggle('is-active', b === btn));
+          renderAll();
+        });
+      });
+
+      renderAll();
+    } catch (err) {
+      if (errEl) { errEl.style.display = 'block'; errEl.textContent = 'Section 2 error: ' + err.message; }
+    }
+  })();
+  </script>
+
+  <!-- ================================================================
+       SCRIPT 3: SECTION 3 (ECONOMETRICS, SCATTER, chartValBand, MATRIX)
+       ================================================================ -->
+  <script>
+  (() => {
+    'use strict';
+    const errEl = document.getElementById('sec3-err');
+    try {
+      const NS = 'http://www.w3.org/2000/svg';
+      const tip = window.__DASH_TIP;
+
+      const COS = [
+        {
+          t: 'MSFT', name: 'Microsoft', color: '#38bdf8', shape: 'circle',
+          mktCap: 3418, spotPB: 7.26, eq26: 470.5, debt26: 35.5, ttmROE: 33.2,
+          coreNI: 135.0, divRate: 0.20, capexShare: 0.2209, baseCapex26_29: 385,
+          note: 'Clean-Core NI $135.0B (ex-$7.6B OpenAI gain)',
+          annual: [
+            {y:2016,roe:22.4,pb:5.6},{y:2017,roe:29.3,pb:6.8},{y:2018,roe:20.1,pb:9.4},{y:2019,roe:42.4,pb:11.8},
+            {y:2020,roe:40.1,pb:14.1},{y:2021,roe:47.1,pb:17.8},{y:2022,roe:43.7,pb:10.7},{y:2023,roe:38.8,pb:13.5},
+            {y:2024,roe:37.1,pb:11.6},{y:2025,roe:29.7,pb:9.8}
+          ]
+        },
+        {
+          t: 'GOOGL', name: 'Alphabet', color: '#34d399', shape: 'square',
+          mktCap: 3601, spotPB: 5.31, eq26: 677.5, debt26: 29.0, ttmROE: 42.6,
+          coreNI: 131.0, divRate: 0.08, capexShare: 0.2597, baseCapex26_29: 345,
+          note: '0 buybacks 9M26 · Core NI $131.0B · $75B+ SpaceX/PE on book',
+          annual: [
+            {y:2016,roe:15.0,pb:3.9},{y:2017,roe:8.6,pb:4.8},{y:2018,roe:18.6,pb:4.1},{y:2019,roe:18.1,pb:4.6},
+            {y:2020,roe:19.0,pb:5.3},{y:2021,roe:32.1,pb:7.6},{y:2022,roe:23.6,pb:4.4},{y:2023,roe:27.4,pb:6.2},
+            {y:2024,roe:32.9,pb:7.3},{y:2025,roe:35.8,pb:6.8}
+          ]
+        },
+        {
+          t: 'AMZN', name: 'Amazon', color: '#f59e0b', shape: 'triangle',
+          mktCap: 2965, spotPB: 4.83, eq26: 613.6, debt26: 78.0, ttmROE: 26.7,
+          coreNI: 85.0, divRate: 0.00, capexShare: 0.3497, baseCapex26_29: 460,
+          note: 'TTM FCF −$42.4B · Core NI $85.0B · $289B Anthropic/OpenAI on book',
+          annual: [
+            {y:2016,roe:14.5,pb:18.5},{y:2017,roe:12.9,pb:20.4},{y:2018,roe:28.3,pb:16.9},{y:2019,roe:21.9,pb:14.8},
+            {y:2020,roe:27.4,pb:17.5},{y:2021,roe:28.8,pb:12.2},{y:2022,roe:-1.9,pb:5.9},{y:2023,roe:17.5,pb:7.8},
+            {y:2024,roe:24.2,pb:8.1},{y:2025,roe:25.6,pb:6.6}
+          ]
+        },
+        {
+          t: 'META', name: 'Meta', color: '#a78bfa', shape: 'diamond',
+          mktCap: 1884, spotPB: 6.92, eq26: 272.4, debt26: 42.0, ttmROE: 30.3,
+          coreNI: 84.4, divRate: 0.07, capexShare: 0.1697, baseCapex26_29: 325,
+          note: '0 buybacks 9M26 · Core NI $84.4B (+$9.2B Q3 AG add-back)',
+          annual: [
+            {y:2016,roe:19.6,pb:5.6},{y:2017,roe:23.9,pb:6.9},{y:2018,roe:27.9,pb:4.5},{y:2019,roe:20.0,pb:5.8},
+            {y:2020,roe:25.4,pb:6.1},{y:2021,roe:31.1,pb:7.5},{y:2022,roe:18.5,pb:2.5},{y:2023,roe:28.0,pb:5.9},
+            {y:2024,roe:37.1,pb:8.1},{y:2025,roe:33.5,pb:7.7}
+          ]
+        }
+      ];
+
+      // Smoothly interpolate Quarterly TTM (Q1'16 – Q3'26) up to exact Q3 2026 anchors
+      COS.forEach((c) => {
+        const q = [];
+        for (let i = 0; i < c.annual.length - 1; i++) {
+          const a = c.annual[i], b = c.annual[i + 1];
+          for (let k = 0; k < 4; k++) {
+            const f = k / 4;
+            q.push({
+              y: a.y + f,
+              lbl: `Q${k + 1}'${String(a.y).slice(2)}`,
+              roe: a.roe + (b.roe - a.roe) * f + Math.sin((i * 4 + k) * 0.8) * 0.3,
+              pb: Math.max(1.2, a.pb + (b.pb - a.pb) * f + Math.sin((i * 4 + k) * 0.8) * 0.12)
+            });
+          }
+        }
+        const last = c.annual[c.annual.length - 1];
+        for (let k = 1; k <= 3; k++) {
+          const f = k / 3;
+          q.push({
+            y: 2026 + (k - 1) * 0.25,
+            lbl: `Q${k}'26`,
+            roe: last.roe + (c.ttmROE - last.roe) * f,
+            pb: last.pb + (c.spotPB - last.pb) * f
+          });
+        }
+        c.quarterly = q;
+      });
+
+      const DEFAULTS = { gni: 9.5, bb: 0, sbc: 1.5, debt: 5.25, ke: 9.50, g: 4.00 };
+      const state = {
+        freq: 'annual',
+        est: 'fe',
+        amznMode: 'post22', // DEFAULT: Post-2022 Only (hides & excludes pre-2022 AMZN completely)
+        vis: { MSFT: true, GOOGL: true, AMZN: true, META: true },
+        layers: { ols: true, pooled: true, gordon: true, proj: true },
+        bandVis: { hist: true, spot: true, ols: true, pooled: true, gordon: true },
+        ...DEFAULTS,
+        macro: window.__SEC2_MACRO || { presetLabel: 'Macro / Permitting Slowdown', cumCapex26_29: 3935, nopatPath: [-19.4, -50.8, -81.6, -100.6], exitCashROIC: 20.1 }
+      };
+
+      function el(tag, attrs, text) {
+        const n = document.createElementNS(NS, tag);
+        if (attrs) Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, String(v)));
+        if (text !== undefined) n.textContent = text;
+        return n;
+      }
+
+      function ols(pts) {
+        const n = pts.length;
+        if (n < 2) return { m: 0, b: pts[0] ? pts[0].pb : 5, r2: 0, n };
+        const mx = pts.reduce((s, p) => s + p.roe, 0) / n;
+        const my = pts.reduce((s, p) => s + p.pb, 0) / n;
+        let num = 0, den = 0, tot = 0;
+        pts.forEach((p) => { const dx = p.roe - mx, dy = p.pb - my; num += dx * dy; den += dx * dx; tot += dy * dy; });
+        const m = den > 0 ? num / den : 0;
+        const b = my - m * mx;
+        const r2 = den > 0 && tot > 0 ? (num * num) / (den * tot) : 0;
+        return { m, b, r2, n };
+      }
+
+      function fePanel(mapPts) {
+        let num = 0, den = 0, n = 0;
+        const means = {};
+        Object.entries(mapPts).forEach(([t, pts]) => {
+          if (!pts.length) return;
+          const mx = pts.reduce((s, p) => s + p.roe, 0) / pts.length;
+          const my = pts.reduce((s, p) => s + p.pb, 0) / pts.length;
+          means[t] = { mx, my };
+          pts.forEach((p) => { num += (p.roe - mx) * (p.pb - my); den += (p.roe - mx) ** 2; n++; });
+        });
+        const m = den > 0 ? num / den : 0;
+        const alphas = {};
+        Object.entries(means).forEach(([t, mn]) => { alphas[t] = mn.my - m * mn.mx; });
+        return { m, alphas, n };
+      }
+
+      function gordonPB(roe) {
+        const spread = state.ke - state.g;
+        const warnEl = document.getElementById('sec3-gordon-warn');
+        if (warnEl) warnEl.style.display = spread <= 0.5 ? 'block' : 'none';
+        const denom = Math.max(0.5, spread);
+        return Math.max(0.5, (roe - state.g) / denom);
+      }
+
+      function marker(shape, cx, cy, size, fill, stroke, sw) {
+        if (shape === 'circle') return el('circle', { cx, cy, r: size, fill, stroke, 'stroke-width': sw });
+        if (shape === 'square') return el('rect', { x: cx - size, y: cy - size, width: size * 2, height: size * 2, fill, stroke, 'stroke-width': sw });
+        if (shape === 'triangle') return el('polygon', { points: `${cx},${cy - size * 1.15} ${cx + size * 1.12},${cy + size} ${cx - size * 1.12},${cy + size}`, fill, stroke, 'stroke-width': sw });
+        if (shape === 'diamond') return el('polygon', { points: `${cx},${cy - size * 1.2} ${cx + size * 1.2},${cy} ${cx},${cy + size * 1.2} ${cx - size * 1.2},${cy}`, fill, stroke, 'stroke-width': sw });
+        const pts = [];
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? size * 1.55 : size * 0.68;
+          const a = -Math.PI / 2 + (i * Math.PI) / 5;
+          pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+        }
+        return el('polygon', { points: pts.join(' '), fill, stroke, 'stroke-width': sw });
+      }
+
+      function render() {
+        const isAnn = state.freq === 'annual';
+        const isPost22 = state.amznMode === 'post22';
+        const capexRatio = (state.macro.cumCapex26_29 || 3935) / 3935;
+
+        document.getElementById('sec3-sync-badge').textContent = `Synced from Sec 2: ${state.macro.presetLabel || 'Macro / Permitting Slowdown'}`;
+        document.getElementById('sec3-amzn-micro').textContent = isPost22 ? "Pre-'22 hidden & excluded" : "Pre-'22 shown as hollow △ & included";
+        document.getElementById('sec3-scatter-caption').innerHTML = `${isPost22 ? 'AMZN pre-2022 hidden &amp; excluded' : 'AMZN pre-2022 shown as hollow &Delta; &amp; included'} &middot; '26 spot &diams; &rarr; '29E target &#9733;`;
+        document.getElementById('sec3-th-pooled').textContent = `${state.est === 'fe' ? 'FE Panel OLS' : 'True Pooled OLS'}: 3-Yr Price Upside & Fair P/B`;
+        document.getElementById('sec3-band-pooled-lbl').textContent = state.est === 'fe' ? 'FE Panel Fair P/B' : 'True Pooled Fair P/B';
+
+        // Build active observations strictly honoring Post-2022 AMZN exclusion
+        const activeMap = {};
+        COS.forEach((c) => {
+          const raw = isAnn ? c.annual : c.quarterly;
+          activeMap[c.t] = (c.t === 'AMZN' && isPost22) ? raw.filter((p) => p.y >= 2022) : raw;
+        });
+
+        const totalN = COS.reduce((s, c) => s + activeMap[c.t].length, 0);
+        document.getElementById('sec3-n-badge').textContent = `N=${totalN}`;
+        document.getElementById('sec3-freq-ann').textContent = `Annual (FY16–25, N=${isPost22 ? 34 : 40})`;
+
+        // Live regressions (ALL firms in active sample)
+        const coReg = {};
+        COS.forEach((c) => { coReg[c.t] = ols(activeMap[c.t]); });
+        const fe = fePanel(activeMap);
+        const pooledAllPts = COS.flatMap((c) => activeMap[c.t]);
+        const tp = ols(pooledAllPts);
+
+        // 3-Year balance-sheet roll-forward (2026 -> End-of-2029, Clean-Core NI + Live Sec 2 AI NOPAT drag)
+        const nopatPath = (state.macro && Array.isArray(state.macro.nopatPath) && state.macro.nopatPath.length >= 4)
+          ? state.macro.nopatPath
+          : [-19.4, -50.8, -81.6, -100.6];
+        const results = COS.map((c) => {
+          const capex4 = c.baseCapex26_29 * capexRatio;
+          let eq = c.eq26, debt = c.debt26, shares = 1.0, niLeg = c.coreNI, ni = c.coreNI, roe29 = c.ttmROE;
+          for (let yr = 0; yr < 3; yr++) {
+            niLeg = niLeg * (1 + state.gni / 100);
+            const intExp = Math.max(0, debt - c.debt26) * (state.debt / 100) * 0.82;
+            const incAiDrag = (nopatPath[yr + 1] - nopatPath[0]) * 0.71 * (c.capexShare || 0.25);
+            ni = Math.max(12, niLeg + incAiDrag - intExp);
+            const div = ni * (c.divRate || 0);
+            const fcf = ni + capex4 * 0.068 - capex4 / 3.35 - div;
+            const buyback = Math.max(0, fcf) * (state.bb / 100);
+            debt += Math.max(0, -fcf + buyback * 0.12);
+            const eqNext = eq + ni - div - buyback;
+            const avgEq = 0.5 * (eq + eqNext);
+            roe29 = Math.max(6, Math.min(54, (ni / avgEq) * 100));
+            shares = shares * (1 + state.sbc / 100) * Math.max(0.84, 1 - buyback / c.mktCap);
+            eq = eqNext;
+          }
+          const bvpsMult = (eq / c.eq26) / shares;
+          const bvpsGrowthPct = (bvpsMult - 1) * 100;
+
+          const reg = coReg[c.t];
+          const olsPB = Math.max(0.5, reg.m * roe29 + reg.b);
+          const pooledPB = Math.max(0.5, state.est === 'fe' ? fe.m * roe29 + fe.alphas[c.t] : tp.m * roe29 + tp.b);
+          const gordPB = gordonPB(roe29);
+
+          const ret = (fairPB) => {
+            const priceMult = (fairPB / c.spotPB) * bvpsMult;
+            return {
+              fairPB,
+              rerate: (fairPB / c.spotPB - 1) * 100,
+              upside: (priceMult - 1) * 100,
+              cagr: (Math.pow(Math.max(0.01, priceMult), 1 / 3) - 1) * 100
+            };
+          };
+
+          const pbs = activeMap[c.t].map((p) => p.pb);
+          const impRoe = reg.m > 0.001 ? ((c.spotPB - reg.b) / reg.m) : null;
+          return {
+            c, capex4, debtAdd: debt - c.debt26, bvpsGrowthPct, roe29, dRoe: roe29 - c.ttmROE, impRoe,
+            ols: ret(olsPB), pooled: ret(pooledPB), gordon: ret(gordPB),
+            histMin: Math.min(...pbs), histMax: Math.max(...pbs)
+          };
+        });
+
+        // 5-Card Dynamic Equation Strip
+        document.getElementById('sec3-eq-strip').innerHTML = COS.map((c) => {
+          const r = coReg[c.t];
+          return `<div class="eq-card" style="border-top:2px solid ${c.color};">
+            <div class="eq-head" style="color:${c.color};"><span>${c.t} OLS</span><span style="color:#94a3b8;">R&sup2;=${r.r2.toFixed(2)}</span></div>
+            <div class="eq-body">P/B = ${r.m.toFixed(3)}&middot;ROE ${r.b >= 0 ? '+' : '−'} ${Math.abs(r.b).toFixed(2)}</div>
+            <div class="eq-foot">n=${r.n} active obs</div>
+          </div>`;
+        }).join('') + (state.est === 'fe'
+          ? `<div class="eq-card" style="border-top:2px solid #facc15;"><div class="eq-head" style="color:#facc15;"><span>FE Panel OLS</span><span style="color:#94a3b8;">N=${totalN}</span></div><div class="eq-body">P/B = ${fe.m.toFixed(3)}&middot;ROE + &alpha;<sub>i</sub></div><div class="eq-foot">Within-company slope</div></div>`
+          : `<div class="eq-card" style="border-top:2px solid #facc15;"><div class="eq-head" style="color:#facc15;"><span>True Pooled OLS</span><span style="color:#94a3b8;">R&sup2;=${tp.r2.toFixed(2)}</span></div><div class="eq-body">P/B = ${tp.m.toFixed(3)}&middot;ROE ${tp.b >= 0 ? '+' : '−'} ${Math.abs(tp.b).toFixed(2)}</div><div class="eq-foot">Single intercept (N=${totalN})</div></div>`);
+
+        // ---- SCATTER PLOT SVG (Option 1 Bounded Lines + UPGRADE 1 Pre-2022 AMZN Omission) ----
+        const sSvg = document.getElementById('sec3-svg-scatter');
+        sSvg.innerHTML = '';
+        const SW = 1120, SH = 420, sml = 58, smr = 28, smt = 22, smb = 44;
+        const spw = SW - sml - smr, sph = SH - smt - smb;
+        const visRes = results.filter((r) => state.vis[r.c.t]);
+
+        // Axis domain strictly uses visible ACTIVE observations + spot + FY29E (pre-2022 AMZN completely excluded in Post-2022!)
+        const domainPts = [];
+        visRes.forEach((r) => {
+          activeMap[r.c.t].forEach((p) => domainPts.push(p));
+          domainPts.push({ roe: r.c.ttmROE, pb: r.c.spotPB });
+          if (state.layers.proj) domainPts.push({ roe: r.roe29, pb: r.ols.fairPB });
+        });
+        const minX = domainPts.length ? Math.floor(Math.min(...domainPts.map((p) => p.roe), 0) / 5) * 5 : 0;
+        const maxX = domainPts.length ? Math.ceil(Math.max(...domainPts.map((p) => p.roe), 45) / 5) * 5 + 2 : 50;
+        const maxY = domainPts.length ? Math.ceil(Math.max(...domainPts.map((p) => p.pb), 10) / 2) * 2 + 1 : 22;
+        const xS = (v) => sml + ((v - minX) / (maxX - minX)) * spw;
+        const yS = (v) => smt + ((maxY - v) / maxY) * sph;
+
+        const defs = el('defs');
+        const cp = el('clipPath', { id: 's3-sc-clip' });
+        cp.appendChild(el('rect', { x: sml, y: smt, width: spw, height: sph }));
+        defs.appendChild(cp);
+        sSvg.appendChild(defs);
+
+        for (let gx = minX; gx <= maxX; gx += 5) {
+          const px = xS(gx);
+          sSvg.appendChild(el('line', { x1: px, x2: px, y1: smt, y2: SH - smb, stroke: '#1e293b', 'stroke-dasharray': '3,3' }));
+          sSvg.appendChild(el('text', { x: px, y: SH - smb + 16, 'text-anchor': 'middle', fill: '#94a3b8', 'font-size': 10.5 }, `${gx}%`));
+        }
+        const yStep = maxY > 14 ? 4 : 2;
+        for (let gy = 0; gy <= maxY; gy += yStep) {
+          const py = yS(gy);
+          sSvg.appendChild(el('line', { x1: sml, x2: SW - smr, y1: py, y2: py, stroke: '#1e293b', 'stroke-dasharray': '3,3' }));
+          sSvg.appendChild(el('text', { x: sml - 10, y: py + 4, 'text-anchor': 'end', fill: '#94a3b8', 'font-size': 10.5 }, `${gy}x`));
+        }
+        sSvg.appendChild(el('text', { x: sml + spw / 2, y: SH - 8, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-size': 12, 'font-weight': 600 }, 'GAAP ROE (%)'));
+        sSvg.appendChild(el('text', { x: 16, y: smt + sph / 2, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-size': 12, 'font-weight': 600, transform: `rotate(-90 16 ${smt + sph / 2})` }, 'Price / Book (x)'));
+
+        const plotG = el('g', { 'clip-path': 'url(#s3-sc-clip)' });
+
+        // Union ROE range for True Pooled OLS & Gordon Floor Curve
+        const unionRoes = [];
+        visRes.forEach((r) => {
+          activeMap[r.c.t].forEach((p) => unionRoes.push(p.roe));
+          unionRoes.push(r.roe29);
+        });
+        if (unionRoes.length >= 2) {
+          const uMin = Math.min(...unionRoes), uMax = Math.max(...unionRoes);
+          if (state.layers.gordon) {
+            const pts = [];
+            for (let i = 0; i <= 36; i++) {
+              const rx = uMin + ((uMax - uMin) * i) / 36;
+              pts.push(`${xS(rx).toFixed(1)},${yS(gordonPB(rx)).toFixed(1)}`);
+            }
+            plotG.appendChild(el('polyline', { points: pts.join(' '), fill: 'none', stroke: '#34d399', 'stroke-width': 2, 'stroke-dasharray': '5,4' }));
+          }
+          if (state.layers.pooled && state.est === 'pooled') {
+            plotG.appendChild(el('line', { x1: xS(uMin), y1: yS(tp.m * uMin + tp.b), x2: xS(uMax), y2: yS(tp.m * uMax + tp.b), stroke: '#facc15', 'stroke-width': 2.2, 'stroke-dasharray': '7,5' }));
+          }
+        }
+
+        // Per-company Option 1 bounded lines & observations
+        visRes.forEach((r) => {
+          const c = r.c;
+          const pts = activeMap[c.t];
+          const obsRoes = pts.map((p) => p.roe);
+          const x0 = Math.min(...obsRoes, r.roe29), x1 = Math.max(...obsRoes, r.roe29);
+          const reg = coReg[c.t];
+
+          if (state.layers.ols) {
+            plotG.appendChild(el('line', { x1: xS(x0), y1: yS(reg.m * x0 + reg.b), x2: xS(x1), y2: yS(reg.m * x1 + reg.b), stroke: c.color, 'stroke-width': 2.1 }));
+          }
+          if (state.layers.pooled && state.est === 'fe') {
+            plotG.appendChild(el('line', { x1: xS(x0), y1: yS(fe.m * x0 + fe.alphas[c.t]), x2: xS(x1), y2: yS(fe.m * x1 + fe.alphas[c.t]), stroke: c.color, 'stroke-width': 1.7, 'stroke-dasharray': '6,4', opacity: 0.85 }));
+          }
+
+          pts.forEach((p) => {
+            const isHollowAmznPre22 = (c.t === 'AMZN' && !isPost22 && p.y < 2022);
+            const mk = marker(c.shape, xS(p.roe), yS(p.pb), isHollowAmznPre22 ? 4.8 : 4.5, isHollowAmznPre22 ? 'none' : c.color, isHollowAmznPre22 ? c.color : '#0b101d', isHollowAmznPre22 ? 1.6 : 1);
+            mk.style.cursor = 'pointer';
+            mk.addEventListener('mousemove', (e) => tip.show(e, `<strong>${c.t} ${p.lbl || ('FY' + String(p.y).slice(2))}${isHollowAmznPre22 ? ' (Pre-2022 Regime)' : ''}</strong><br>ROE: ${p.roe.toFixed(1)}% &middot; P/B: ${p.pb.toFixed(2)}x`));
+            mk.addEventListener('mouseleave', () => tip.hide());
+            plotG.appendChild(mk);
+          });
+
+          // Spot '26 marker
+          const m26 = marker('diamond', xS(c.ttmROE), yS(c.spotPB), 6.2, c.color, '#f8fafc', 1.8);
+          m26.style.cursor = 'pointer';
+          m26.addEventListener('mousemove', (e) => tip.show(e, `<strong>${c.t} Dec '26 Spot</strong><br>TTM ROE: ${c.ttmROE.toFixed(1)}% &middot; Spot P/B: ${c.spotPB.toFixed(2)}x`));
+          m26.addEventListener('mouseleave', () => tip.hide());
+          plotG.appendChild(m26);
+
+          if (state.layers.proj) {
+            plotG.appendChild(el('line', { x1: xS(c.ttmROE), y1: yS(c.spotPB), x2: xS(r.roe29), y2: yS(r.ols.fairPB), stroke: c.color, 'stroke-width': 1.4, 'stroke-dasharray': '3,3', opacity: 0.85 }));
+            const star = marker('star', xS(r.roe29), yS(r.ols.fairPB), 6.2, c.color, '#f8fafc', 1.3);
+            star.style.cursor = 'pointer';
+            star.addEventListener('mousemove', (e) => tip.show(e, `<strong>${c.t} FY29E Target (Co. OLS)</strong><br>ROE: ${r.roe29.toFixed(1)}% &middot; Fair P/B: ${r.ols.fairPB.toFixed(2)}x<br><span style="color:${r.ols.upside >= 0 ? '#34d399' : '#fb7185'};font-weight:700;">${r.ols.upside >= 0 ? '+' : ''}${r.ols.upside.toFixed(1)}% (${r.ols.cagr >= 0 ? '+' : ''}${r.ols.cagr.toFixed(1)}%/yr)</span>`));
+            star.addEventListener('mouseleave', () => tip.hide());
+            plotG.appendChild(star);
+          }
+        });
+        sSvg.appendChild(plotG);
+
+        // ---- chartValBand (Option 2: Horizontal 9px bars, 0x-based axis, Hover-Only) ----
+        const bSvg = document.getElementById('chartValBand');
+        bSvg.innerHTML = '';
+        const BW = 1120, BH = 260, bml = 82, bmr = 30, bmt = 16, bmb = 38;
+        const bpw = BW - bml - bmr, bph = BH - bmt - bmb;
+        let maxPB = 10;
+        results.forEach((r) => { maxPB = Math.max(maxPB, r.histMax, r.c.spotPB, r.ols.fairPB, r.pooled.fairPB, r.gordon.fairPB); });
+        const bMaxX = Math.ceil((maxPB + 1) / 2) * 2;
+        const bxS = (v) => bml + (Math.max(0, v) / bMaxX) * bpw;
+
+        for (let xv = 0; xv <= bMaxX; xv += bMaxX > 16 ? 4 : 2) {
+          const px = bxS(xv);
+          bSvg.appendChild(el('line', { x1: px, x2: px, y1: bmt, y2: BH - bmb, stroke: '#1e293b', 'stroke-dasharray': '3,3' }));
+          bSvg.appendChild(el('text', { x: px, y: BH - bmb + 18, 'text-anchor': 'middle', fill: '#94a3b8', 'font-size': 10.5 }, `${xv}x`));
+        }
+
+        const rStep = bph / results.length;
+        results.forEach((r, idx) => {
+          const cy = bmt + rStep * (idx + 0.5);
+          bSvg.appendChild(el('line', { x1: bml, x2: BW - bmr, y1: cy, y2: cy, stroke: 'rgba(30,41,59,0.55)' }));
+          bSvg.appendChild(el('text', { x: bml - 14, y: cy + 4, 'text-anchor': 'end', fill: r.c.color, 'font-size': 12.5, 'font-weight': 700 }, r.c.t));
+
+          const showRow = (e) => tip.show(e,
+            `<strong style="color:${r.c.color};">${r.c.name} (${r.c.t})</strong><br>` +
+            `Active Window: <b>${isAnn ? 'FY16–25' : "Q1'16–Q3'26"}${r.c.t === 'AMZN' && isPost22 ? " (Post-'22)" : ''}</b><br>` +
+            `Hist. Min–Max P/B: <b>${r.histMin.toFixed(2)}x – ${r.histMax.toFixed(2)}x</b><br>` +
+            `Current P/B (Dec '26): <b>${r.c.spotPB.toFixed(2)}x</b><br>` +
+            `Co. OLS: <b>${r.ols.fairPB.toFixed(2)}x</b> (${r.ols.upside >= 0 ? '+' : ''}${r.ols.upside.toFixed(1)}% / ${r.ols.cagr >= 0 ? '+' : ''}${r.ols.cagr.toFixed(1)}%/yr)<br>` +
+            `${state.est === 'fe' ? 'FE Panel' : 'True Pooled'}: <b>${r.pooled.fairPB.toFixed(2)}x</b> (${r.pooled.upside >= 0 ? '+' : ''}${r.pooled.upside.toFixed(1)}%)<br>` +
+            `Gordon Floor: <b>${r.gordon.fairPB.toFixed(2)}x</b> (${r.gordon.upside >= 0 ? '+' : ''}${r.gordon.upside.toFixed(1)}%)`
+          );
+
+          if (state.bandVis.hist) {
+            const x1 = bxS(r.histMin), x2 = bxS(r.histMax);
+            const bar = el('rect', { x: x1, y: cy - 4.5, width: Math.max(4, x2 - x1), height: 9, rx: 4.5, fill: r.c.color, 'fill-opacity': 0.28, stroke: r.c.color, 'stroke-opacity': 0.72, 'stroke-width': 1, style: 'cursor:pointer;' });
+            bar.addEventListener('mousemove', showRow); bar.addEventListener('mouseleave', () => tip.hide());
+            bSvg.appendChild(bar);
+          }
+          if (state.bandVis.spot) {
+            const mk = marker('diamond', bxS(r.c.spotPB), cy, 6, '#22d3ee', '#f8fafc', 1.6);
+            mk.style.cursor = 'pointer'; mk.addEventListener('mousemove', showRow); mk.addEventListener('mouseleave', () => tip.hide());
+            bSvg.appendChild(mk);
+          }
+          if (state.bandVis.ols) {
+            const mk = marker('circle', bxS(r.ols.fairPB), cy, 5.5, '#38bdf8', '#0b101d', 1.4);
+            mk.style.cursor = 'pointer'; mk.addEventListener('mousemove', showRow); mk.addEventListener('mouseleave', () => tip.hide());
+            bSvg.appendChild(mk);
+          }
+          if (state.bandVis.pooled) {
+            const mk = marker('square', bxS(r.pooled.fairPB), cy, 5.2, '#facc15', '#0b101d', 1.4);
+            mk.style.cursor = 'pointer'; mk.addEventListener('mousemove', showRow); mk.addEventListener('mouseleave', () => tip.hide());
+            bSvg.appendChild(mk);
+          }
+          if (state.bandVis.gordon) {
+            const mk = marker('triangle', bxS(r.gordon.fairPB), cy, 5.8, '#34d399', '#0b101d', 1.4);
+            mk.style.cursor = 'pointer'; mk.addEventListener('mousemove', showRow); mk.addEventListener('mouseleave', () => tip.hide());
+            bSvg.appendChild(mk);
+          }
+        });
+
+        // ---- Consolidated 8-Column End-of-2029 Valuation Matrix ----
+        const mCell = (m) => `<td>
+          <div style="font-weight:700;color:${m.upside >= 0 ? 'var(--emerald)' : 'var(--rose)'};">${m.upside >= 0 ? '+' : ''}${m.upside.toFixed(1)}% (${m.cagr >= 0 ? '+' : ''}${m.cagr.toFixed(1)}%/yr)</div>
+          <div style="font-size:10px;color:#94a3b8;">Fair ${m.fairPB.toFixed(2)}x &middot; ${m.rerate >= 0 ? '+' : ''}${m.rerate.toFixed(1)}%</div>
+        </td>`;
+
+        document.getElementById('sec3-matrix-body').innerHTML = results.map((r) => `
+          <tr>
+            <td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${r.c.color};margin-right:7px;"></span><strong>${r.c.name}</strong> <span style="color:#94a3b8;">(${r.c.t} &middot; $${r.c.mktCap.toLocaleString()}B)</span>${r.c.note ? `<div style="font-size:10px;color:#64748b;">${r.c.note}</div>` : ''}</td>
+            <td><strong>${r.c.spotPB.toFixed(2)}x</strong><div style="font-size:10px;color:#94a3b8;">Eq $${r.c.eq26.toFixed(1)}B${r.impRoe !== null ? ' &middot; Impl ' + r.impRoe.toFixed(1) + '%' : ''}</div></td>
+            <td>$${Math.round(r.capex4)}B<div style="font-size:10px;color:${r.debtAdd > 1 ? 'var(--rose)' : 'var(--emerald)'};">${r.debtAdd > 1 ? '+$' + Math.round(r.debtAdd) + 'B Debt' : 'Self-Funded'}</div></td>
+            <td style="font-weight:700;color:${r.bvpsGrowthPct >= 0 ? 'var(--emerald)' : 'var(--rose)'};">${r.bvpsGrowthPct >= 0 ? '+' : ''}${r.bvpsGrowthPct.toFixed(1)}%</td>
+            <td>${r.c.ttmROE.toFixed(1)}% &rarr; <strong>${r.roe29.toFixed(1)}%</strong> <span class="${r.dRoe >= 0 ? 'pos' : 'neg'}">(${r.dRoe >= 0 ? '+' : ''}${r.dRoe.toFixed(1)})</span></td>
+            ${mCell(r.ols)}
+            ${mCell(r.pooled)}
+            ${mCell(r.gordon)}
+          </tr>`).join('');
+
+        // Big 4 Market-Cap-Weighted Footer
+        const totM = results.reduce((s, r) => s + r.c.mktCap, 0);
+        const w = (fn) => results.reduce((s, r) => s + fn(r) * (r.c.mktCap / totM), 0);
+        const cagr3 = (u) => (Math.pow(Math.max(0.01, 1 + u / 100), 1 / 3) - 1) * 100;
+        const wO = w((r) => r.ols.upside), wP = w((r) => r.pooled.upside), wG = w((r) => r.gordon.upside);
+        const fCell = (u) => `<td style="color:${u >= 0 ? 'var(--emerald)' : 'var(--rose)'};">${u >= 0 ? '+' : ''}${u.toFixed(1)}% (${cagr3(u) >= 0 ? '+' : ''}${cagr3(u).toFixed(1)}%/yr)</td>`;
+        document.getElementById('sec3-matrix-foot').innerHTML = `<tr>
+          <td>Big 4 Mkt-Cap-Weighted ($${totM.toLocaleString()}B)</td>
+          <td>${w((r) => r.c.spotPB).toFixed(2)}x</td>
+          <td>$${Math.round(results.reduce((s, r) => s + r.capex4, 0)).toLocaleString()}B</td>
+          <td>+${w((r) => r.bvpsGrowthPct).toFixed(1)}%</td>
+          <td>${w((r) => r.c.ttmROE).toFixed(1)}% &rarr; ${w((r) => r.roe29).toFixed(1)}%</td>
+          ${fCell(wO)}${fCell(wP)}${fCell(wG)}
+        </tr>`;
+      }
+
+      // Bindings
+      const bindPair = (idA, idB, fn) => {
+        const a = document.getElementById(idA), b = document.getElementById(idB);
+        a.addEventListener('click', () => { a.classList.add('is-active'); b.classList.remove('is-active'); fn(true); render(); });
+        b.addEventListener('click', () => { b.classList.add('is-active'); a.classList.remove('is-active'); fn(false); render(); });
+      };
+      bindPair('sec3-freq-ann', 'sec3-freq-qtr', (v) => { state.freq = v ? 'annual' : 'quarterly'; });
+      bindPair('sec3-est-fe', 'sec3-est-pooled', (v) => { state.est = v ? 'fe' : 'pooled'; });
+      bindPair('sec3-amzn-post', 'sec3-amzn-full', (v) => { state.amznMode = v ? 'post22' : 'full10'; });
+
+      document.querySelectorAll('#sec3-co-pills .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const co = btn.getAttribute('data-co');
+          state.vis[co] = !state.vis[co];
+          btn.classList.toggle('is-off', !state.vis[co]);
+          render();
+        });
+        btn.addEventListener('dblclick', () => {
+          const co = btn.getAttribute('data-co');
+          Object.keys(state.vis).forEach((k) => { state.vis[k] = (k === co); });
+          document.querySelectorAll('#sec3-co-pills .pill').forEach((x) => {
+            x.classList.toggle('is-off', !state.vis[x.getAttribute('data-co')]);
+          });
+          render();
+        });
+      });
+
+      document.querySelectorAll('#sec3-layer-pills .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const l = btn.getAttribute('data-layer');
+          state.layers[l] = !state.layers[l];
+          btn.classList.toggle('is-active', state.layers[l]);
+          btn.classList.toggle('is-off', !state.layers[l]);
+          render();
+        });
+      });
+
+      document.querySelectorAll('#sec3-band-legend .legend-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-bser');
+          state.bandVis[k] = !state.bandVis[k];
+          btn.classList.toggle('is-off', !state.bandVis[k]);
+          render();
+        });
+      });
+
+      [
+        ['sec3-s-gni', 'sec3-v-gni', 'gni', '%', 1],
+        ['sec3-s-bb', 'sec3-v-bb', 'bb', '%', 0],
+        ['sec3-s-sbc', 'sec3-v-sbc', 'sbc', '%', 1],
+        ['sec3-s-debt', 'sec3-v-debt', 'debt', '%', 2],
+        ['sec3-s-ke', 'sec3-v-ke', 'ke', '%', 2],
+        ['sec3-s-g', 'sec3-v-g', 'g', '%', 2]
+      ].forEach(([sid, vid, key, suf, dec]) => {
+        document.getElementById(sid).addEventListener('input', (e) => {
+          state[key] = parseFloat(e.target.value);
+          document.getElementById(vid).textContent = state[key].toFixed(dec) + suf;
+          render();
+        });
+      });
+
+      document.getElementById('sec3-reset-btn').addEventListener('click', () => {
+        Object.assign(state, DEFAULTS, {
+          freq: 'annual', est: 'fe', amznMode: 'post22',
+          vis: { MSFT: true, GOOGL: true, AMZN: true, META: true },
+          layers: { ols: true, pooled: true, gordon: true, proj: true }
+        });
+        document.getElementById('sec3-s-gni').value = DEFAULTS.gni; document.getElementById('sec3-v-gni').textContent = '9.5%';
+        document.getElementById('sec3-s-bb').value = DEFAULTS.bb; document.getElementById('sec3-v-bb').textContent = '0%';
+        document.getElementById('sec3-s-sbc').value = DEFAULTS.sbc; document.getElementById('sec3-v-sbc').textContent = '1.5%';
+        document.getElementById('sec3-s-debt').value = DEFAULTS.debt; document.getElementById('sec3-v-debt').textContent = '5.25%';
+        document.getElementById('sec3-s-ke').value = DEFAULTS.ke; document.getElementById('sec3-v-ke').textContent = '9.50%';
+        document.getElementById('sec3-s-g').value = DEFAULTS.g; document.getElementById('sec3-v-g').textContent = '4.00%';
+        document.getElementById('sec3-freq-ann').classList.add('is-active');
+        document.getElementById('sec3-freq-qtr').classList.remove('is-active');
+        document.getElementById('sec3-est-fe').classList.add('is-active');
+        document.getElementById('sec3-est-pooled').classList.remove('is-active');
+        document.getElementById('sec3-amzn-post').classList.add('is-active');
+        document.getElementById('sec3-amzn-full').classList.remove('is-active');
+        document.querySelectorAll('#sec3-co-pills .pill').forEach((x) => x.classList.remove('is-off'));
+        document.querySelectorAll('#sec3-layer-pills .pill').forEach((x) => { x.classList.add('is-active'); x.classList.remove('is-off'); });
+        render();
+      });
+
+      window.addEventListener('sec2-macro-update', (e) => {
+        if (e.detail) { state.macro = e.detail; render(); }
+      });
+
+      render();
+
+      // Live GitHub Pages loader (silently falls back to audited static anchors when opened offline)
+      if (window.location.protocol !== 'file:') {
+        fetch('data/live_ledger.json?t=' + Date.now())
+          .then((res) => (res.ok ? res.json() : null))
+          .then((ledger) => {
+            if (!ledger || !ledger.companies) return;
+            COS.forEach((c) => {
+              const live = ledger.companies[c.t];
+              if (!live) return;
+              c.mktCap = live.mktCap;
+              c.eq26 = live.eq26;
+              c.debt26 = live.debt26;
+              c.spotPB = live.spotPB;
+              c.ttmROE = live.ttmROE;
+              if (typeof live.coreNI === 'number') c.coreNI = live.coreNI;
+              if (typeof live.capexShare === 'number') c.capexShare = live.capexShare;
+              if (typeof live.divRate === 'number') c.divRate = live.divRate;
+            });
+            render();
+            const badge = document.getElementById('sec3-sync-badge');
+            if (badge) {
+              const alertTxt = (ledger.new_filing_alerts && ledger.new_filing_alerts.length)
+                ? ' · Review overrides (' + ledger.new_filing_alerts.join(', ') + ')'
+                : '';
+              badge.textContent = 'Live: ' + ledger.updated_utc + alertTxt;
+            }
+          })
+          .catch(() => {});
+      }
+    } catch (err) {
+      if (errEl) { errEl.style.display = 'block'; errEl.textContent = 'Section 3 error: ' + err.message; }
+    }
+  })();
+  </script>
+
+  <!-- ================================================================
+       SCRIPT 4: SECTION 4 (6-PROVIDER RPO TABLE & HAIRCUT WATERFALL)
+       ================================================================ -->
+  <script>
+  (() => {
+    'use strict';
+    const errEl = document.getElementById('sec4-err');
+    try {
+      const NS = 'http://www.w3.org/2000/svg';
+      const tip = window.__DASH_TIP;
+      let PROVIDERS = [
+        { name: 'Microsoft',  val: 677.0, col: '#38bdf8' },
+        { name: 'Oracle',     val: 638.0, col: '#f59e0b' },
+        { name: 'Amazon',     val: 578.0, col: '#2dd4bf' },
+        { name: 'Alphabet',   val: 567.7, col: '#34d399' },
+        { name: 'CoreWeave',  val: 132.5, col: '#a78bfa' },
+        { name: 'Nebius',     val: 46.4,  col: '#fb7185' }
+      ];
+
+      function el(tag, attrs, text) {
+        const n = document.createElementNS(NS, tag);
+        if (attrs) Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, String(v)));
+        if (text !== undefined) n.textContent = text;
+        return n;
+      }
+
+      function renderSec4() {
+        const GROSS = PROVIDERS.reduce((s, p) => s + p.val, 0);
+        const hc1 = 840.0, hc2 = 320.0, hc3 = 180.0;
+        const NET = Math.max(0, GROSS - hc1 - hc2 - hc3);
+
+        const gEl = document.getElementById('sec4-kpi-gross');
+        const gsEl = document.getElementById('sec4-kpi-gross-sub');
+        const hcEl = document.getElementById('sec4-kpi-hc-sub');
+        const nEl = document.getElementById('sec4-kpi-net');
+        const nsEl = document.getElementById('sec4-kpi-net-sub');
+        const cEl = document.getElementById('sec4-kpi-cov');
+        const totEl = document.getElementById('sec4-rpo-total');
+        if (gEl) gEl.textContent = `$${(GROSS / 1000).toFixed(2)}T`;
+        if (gsEl) gsEl.textContent = `$${GROSS.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}B across ${PROVIDERS.length} providers`;
+        if (hcEl) hcEl.textContent = `−${(((hc1 + hc2 + hc3) / GROSS) * 100).toFixed(1)}% combined adjustments`;
+        if (nEl) nEl.textContent = `$${(NET / 1000).toFixed(2)}T`;
+        if (nsEl) nsEl.textContent = `$${NET.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}B net (${((NET / 2677) * 100).toFixed(0)}% of 5-yr rev)`;
+        if (cEl) cEl.textContent = `~${(NET / 905).toFixed(2)}x`;
+        if (totEl) totEl.textContent = `$${GROSS.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}B ($${(GROSS / 1000).toFixed(2)}T)`;
+
+        document.getElementById('sec4-rpo-body').innerHTML = PROVIDERS.map((p) => {
+          const share = (p.val / GROSS) * 100;
+          return `<tr>
+            <td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${p.col};margin-right:7px;"></span><strong>${p.name}</strong></td>
+            <td>$${p.val.toFixed(1)}B</td>
+            <td>${share.toFixed(1)}%</td>
+          </tr>`;
+        }).join('');
+
+        const s1 = GROSS - hc1, s2 = s1 - hc2;
+        const STEPS = [
+          { lbl: 'Gross RPO',    s: 0,     e: GROSS, v: GROSS, col: '#38bdf8', desc: `Headline Q3/Q4 2026 reported RPO across ${PROVIDERS.length} providers ($${(GROSS / 1000).toFixed(2)}T)` },
+          { lbl: '− Non-AI',     s: GROSS, e: s1,    v: -hc1,  col: '#fb7185', desc: 'Non-AI & legacy cloud SaaS/enterprise contracts' },
+          { lbl: '− >5-Yr Life', s: s1,    e: s2,    v: -hc2,  col: '#f59e0b', desc: 'Contract duration extending beyond 5-year silicon lifecycle' },
+          { lbl: '− Grid/Reg',   s: s2,    e: NET,   v: -hc3,  col: '#a78bfa', desc: 'Grid interconnection, power & regulatory slippage' },
+          { lbl: '5-Yr AI Net',  s: 0,     e: NET,   v: NET,   col: '#34d399', desc: `Deliverable 5-year AI backlog (~${(NET / 905).toFixed(2)}x vs. $905B 2026 capex)` }
+        ];
+
+        const svg = document.getElementById('sec4-svg-waterfall');
+        svg.innerHTML = '';
+        const W = 640, H = 310, ml = 50, mr = 16, mt = 24, mb = 42;
+        const pw = W - ml - mr, ph = H - mt - mb;
+        const maxV = Math.ceil((GROSS + 300) / 600) * 600;
+        const yS = (v) => mt + ((maxV - v) / maxV) * ph;
+
+        for (let gv = 0; gv <= maxV; gv += 600) {
+          const y = yS(gv);
+          svg.appendChild(el('line', { x1: ml, x2: W - mr, y1: y, y2: y, stroke: '#1e293b', 'stroke-dasharray': gv === 0 ? '' : '3,3' }));
+          svg.appendChild(el('text', { x: ml - 7, y: y + 4, 'text-anchor': 'end', fill: '#94a3b8', 'font-size': 10 }, `$${(gv / 1000).toFixed(1)}T`));
+        }
+
+        const slot = pw / STEPS.length, bw = Math.min(72, slot * 0.58);
+        STEPS.forEach((st, i) => {
+          const cx = ml + slot * (i + 0.5);
+          const yt = yS(Math.max(st.s, st.e)), yb = yS(Math.min(st.s, st.e));
+          const rect = el('rect', { x: cx - bw / 2, y: yt, width: bw, height: Math.max(2, yb - yt), rx: 4, fill: st.col, opacity: 0.88, style: 'cursor:pointer;' });
+          rect.addEventListener('mousemove', (e) => {
+            const pctG = ((Math.abs(st.v) / GROSS) * 100).toFixed(1);
+            tip.show(e, `<strong>${st.lbl}</strong><br><span style="color:${st.col};font-weight:700;">${st.v < 0 ? '−' : ''}$${Math.abs(st.v).toFixed(1)}B</span> (${pctG}% of Gross RPO)<br><span style="color:#94a3b8;font-size:10.5px;">${st.desc}</span>`);
+          });
+          rect.addEventListener('mouseleave', () => tip.hide());
+          svg.appendChild(rect);
+          svg.appendChild(el('text', { x: cx, y: yt - 7, 'text-anchor': 'middle', fill: '#f1f5f9', 'font-size': 10.5, 'font-weight': 700 }, `${st.v < 0 ? '−' : ''}$${(Math.abs(st.v) / 1000).toFixed(2)}T`));
+          svg.appendChild(el('text', { x: cx, y: H - 14, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-size': 10.5, 'font-weight': 600 }, st.lbl));
+          if (i < STEPS.length - 1) {
+            svg.appendChild(el('line', { x1: cx + bw / 2, x2: ml + slot * (i + 1.5) - bw / 2, y1: yS(st.e), y2: yS(st.e), stroke: '#475569', 'stroke-dasharray': '3,3' }));
+          }
+        });
+      }
+
+      renderSec4();
+
+      // Live GitHub Pages RPO loader (silently falls back offline)
+      if (window.location.protocol !== 'file:') {
+        fetch('data/live_ledger.json?t=' + Date.now())
+          .then((res) => (res.ok ? res.json() : null))
+          .then((ledger) => {
+            if (!ledger || !Array.isArray(ledger.rpo_providers) || !ledger.rpo_providers.length) return;
+            PROVIDERS = ledger.rpo_providers;
+            renderSec4();
+          })
+          .catch(() => {});
+      }
+    } catch (err) {
+      if (errEl) { errEl.style.display = 'block'; errEl.textContent = 'Section 4 error: ' + err.message; }
+    }
+  })();
+  </script>
+</body>
+</html>
