@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Fetches daily market caps (yfinance) + quarterly fundamentals (SEC EDGAR XBRL),
-applies Clean-Core overrides from data/overrides.json, and writes data/live_ledger.json.
+Fetches daily market caps + live 10Y US Treasury yield (^TNX via yfinance)
+and quarterly fundamentals (SEC EDGAR XBRL), merges Clean-Core / SOTP / ASC 842
+overrides from data/overrides.json, and writes data/live_ledger.json.
 """
 
 from __future__ import annotations
@@ -20,7 +21,6 @@ ROOT = Path(__file__).resolve().parent.parent
 OVERRIDES_PATH = ROOT / "data" / "overrides.json"
 OUT_PATH = ROOT / "data" / "live_ledger.json"
 
-# SEC EDGAR requires a descriptive User-Agent with contact email (set via GitHub Secret SEC_USER_AGENT)
 SEC_USER_AGENT = os.environ.get(
     "SEC_USER_AGENT",
     "AIInfraValuationDashboard contact@example.com",
@@ -62,7 +62,6 @@ def fetch_sec_facts(cik: str) -> dict[str, Any] | None:
 
 
 def extract_latest_instant(facts: dict[str, Any], tags: list[str]) -> dict[str, Any] | None:
-    """Latest balance-sheet point-in-time value ($B) + ~1-year-prior comparable."""
     us_gaap = facts.get("facts", {}).get("us-gaap", {})
     for tag in tags:
         units = us_gaap.get(tag, {}).get("units", {}).get("USD", [])
@@ -98,7 +97,6 @@ def extract_latest_instant(facts: dict[str, Any], tags: list[str]) -> dict[str, 
 
 
 def extract_ttm_duration(facts: dict[str, Any], tags: list[str]) -> dict[str, Any] | None:
-    """Exact TTM = Latest 10-K FY + Current 10-Q YTD - Prior-Year Comparable YTD ($B)."""
     us_gaap = facts.get("facts", {}).get("us-gaap", {})
     for tag in tags:
         units = us_gaap.get(tag, {}).get("units", {}).get("USD", [])
@@ -176,7 +174,6 @@ def extract_ttm_duration(facts: dict[str, Any], tags: list[str]) -> dict[str, An
 
 
 def fetch_market_quote(ticker: str) -> tuple[float | None, float | None]:
-    """Returns (market_cap_b, last_price) via yfinance."""
     try:
         tk = yf.Ticker(ticker)
         fi = tk.fast_info
@@ -192,10 +189,35 @@ def fetch_market_quote(ticker: str) -> tuple[float | None, float | None]:
         return None, None
 
 
+def fetch_ust_10y() -> float | None:
+    """Fetches live 10-Year US Treasury Yield (%) from Yahoo Finance ^TNX."""
+    try:
+        hist = yf.Ticker("^TNX").history(period="5d")
+        if hist is not None and not hist.empty:
+            val = float(hist["Close"].dropna().iloc[-1])
+            # ^TNX quotes in percentage points (e.g., 5.04) or occasionally 10x (50.4)
+            if val > 20.0:
+                val /= 10.0
+            if 0.5 <= val <= 15.0:
+                return round(val, 2)
+    except Exception as exc:
+        print(f"[WARN] ^TNX 10Y Treasury fetch failed: {exc}")
+    return None
+
+
 def main() -> None:
     overrides = json.loads(OVERRIDES_PATH.read_text(encoding="utf-8"))
     prev_ledger = json.loads(OUT_PATH.read_text(encoding="utf-8")) if OUT_PATH.exists() else {}
     prev_cos = prev_ledger.get("companies", {})
+    prev_macro = prev_ledger.get("macro", {})
+
+    # Live 10Y US Treasury Yield (Gap #2 Excess-ROE anchor)
+    ust_10y = fetch_ust_10y()
+    if ust_10y is None:
+        ust_10y = prev_macro.get(
+            "ust_10y_pct",
+            overrides.get("macro_fallback", {}).get("ust_10y_pct", 5.04),
+        )
 
     override_period = overrides["as_of_period"]
     companies_out: dict[str, Any] = {}
@@ -205,14 +227,12 @@ def main() -> None:
         fb = cfg["fallback"]
         prev = prev_cos.get(ticker, {})
 
-        # 1. Live market cap & share price
         mcap_b, spot_px = fetch_market_quote(ticker)
         if mcap_b is None:
             mcap_b = prev.get("mktCap", fb["mktCap"])
 
-        # 2. SEC EDGAR XBRL fundamentals
         facts = fetch_sec_facts(cfg["cik"])
-        time.sleep(0.25)  # Respect SEC 10 req/sec rate limit
+        time.sleep(0.25)
 
         eq_info = extract_latest_instant(facts, XBRL_TAGS["equity"]) if facts else None
         debt_info = extract_latest_instant(facts, XBRL_TAGS["debt"]) if facts else None
@@ -229,17 +249,14 @@ def main() -> None:
         ttm_capex_b = capex_info["val_b"] if capex_info else prev.get("ttmCapex", fb["ttmCapex"])
         filing_end = (eq_info or {}).get("end") or override_period
 
-        # Flag if SEC published a newer 10-Q/10-K than overrides.json
         needs_override_review = filing_end > override_period
         if needs_override_review:
             new_filing_alerts.append(f"{ticker} ({filing_end})")
 
-        # 3. Clean-Core Operating Net Income
         mode = cfg["clean_core_mode"]
         if mode == "ebit_etr" and ebit_b is not None:
             core_ni_b = round(ebit_b * (1.0 - cfg["effective_tax_rate"]) + cfg.get("net_interest_b", 0.0), 2)
         elif mode == "delta":
-            # Only apply quarterly one-off delta while filing matches override period
             adj = cfg["ni_adjustment_b"] if not needs_override_review else 0.0
             core_ni_b = round(gaap_ni_b + adj, 2)
         else:
@@ -261,13 +278,15 @@ def main() -> None:
             "coreEndROE": ttm_roe_core_end,
             "ttmCapex": round(ttm_capex_b, 1),
             "divRate": cfg["div_payout_ratio"],
-            "unstartedLeases": cfg["unstarted_leases_b"],
+            "netStakes": cfg.get("net_stakes_b", 0.0),
+            "onBsLeases": cfg.get("on_bs_leases_b", 0.0),
+            "unstartedLeases": cfg.get("unstarted_leases_b", 0.0),
+            "jvRvg": cfg.get("jv_rvg_b", 0.0),
             "filingEnd": filing_end,
             "needsOverrideReview": needs_override_review,
             "adjustmentNote": cfg["adjustment_note"],
         }
 
-    # Compute Big 4 TTM capex shares dynamically for Section 2 -> Section 3 AI drag allocation
     tot_capex = sum(c["ttmCapex"] for c in companies_out.values()) or 1.0
     for c in companies_out.values():
         c["capexShare"] = round(c["ttmCapex"] / tot_capex, 4)
@@ -276,13 +295,16 @@ def main() -> None:
         "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "overrides_as_of": override_period,
         "new_filing_alerts": new_filing_alerts,
+        "macro": {
+            "ust_10y_pct": ust_10y,
+        },
         "companies": companies_out,
         "rpo_providers": overrides["rpo_providers"],
     }
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
-    print(f"[OK] Wrote {OUT_PATH} ({ledger['updated_utc']})")
+    print(f"[OK] Wrote {OUT_PATH} ({ledger['updated_utc']} | 10Y UST: {ust_10y:.2f}%)")
     if new_filing_alerts:
         print(f"[ACTION NEEDED] Newer 10-Q/10-K detected — review data/overrides.json: {', '.join(new_filing_alerts)}")
 

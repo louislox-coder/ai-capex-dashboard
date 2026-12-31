@@ -1,16 +1,28 @@
 {
   "as_of_period": "2026-09-30",
-  "notes": "Q3 2026 SEC 10-Q Clean-Core normalization & RPO footnote overrides. Update quarterly after 10-Q/10-K filings.",
+  "notes": "Q3 2026 SEC 10-Q Clean-Core, Ex-Stakes SOTP, ASC 842 Leases & RPO overrides. Update quarterly after 10-Q/10-K filings.",
+  "macro_fallback": {
+    "ust_10y_pct": 5.04
+  },
   "companies": {
     "MSFT": {
       "cik": "0000789019",
       "clean_core_mode": "delta",
       "ni_adjustment_b": -7.583,
-      "div_payout_ratio": 0.20,
+      "div_payout_ratio": 0.2,
+      "net_stakes_b": 0.0,
+      "on_bs_leases_b": 98.5,
       "unstarted_leases_b": 364.6,
-      "strategic_stakes_note": null,
-      "adjustment_note": "Excl. +$7.58B after-tax Q2 FY26 OpenAI recapitalization gain",
-      "fallback": { "mktCap": 3418.0, "eq26": 470.5, "debt26": 35.5, "gaapNI": 142.6, "coreNI": 135.0, "ttmCapex": 135.9 }
+      "jv_rvg_b": 0.0,
+      "adjustment_note": "Excl. +$7.58B after-tax Q2 FY26 OpenAI recapitalization gain; equity-method OpenAI off FV book",
+      "fallback": {
+        "mktCap": 3418.0,
+        "eq26": 470.5,
+        "debt26": 35.5,
+        "gaapNI": 142.6,
+        "coreNI": 135.0,
+        "ttmCapex": 135.9
+      }
     },
     "GOOGL": {
       "cik": "0001652044",
@@ -18,39 +30,96 @@
       "effective_tax_rate": 0.182,
       "net_interest_b": 2.5,
       "div_payout_ratio": 0.08,
+      "net_stakes_b": 185.3,
+      "on_bs_leases_b": 16.8,
       "unstarted_leases_b": 130.5,
-      "strategic_stakes_note": "Carries $75.2B+ SpaceX & marketable equity stakes on book",
-      "adjustment_note": "TTM EBIT x (1 - 18.2% ETR) + net interest; strips SpaceX/PE markups",
-      "fallback": { "mktCap": 3601.0, "eq26": 677.5, "debt26": 29.0, "gaapNI": 235.3, "coreNI": 131.0, "ttmCapex": 159.8 }
+      "jv_rvg_b": 0.0,
+      "adjustment_note": "TTM EBIT x (1 - 18.2% ETR) + $2.5B net int; $185.3B net-of-DTL stakes ($225.6B gross)",
+      "fallback": {
+        "mktCap": 3601.0,
+        "eq26": 677.5,
+        "debt26": 125.1,
+        "gaapNI": 235.3,
+        "coreNI": 131.0,
+        "ttmCapex": 159.8
+      }
     },
     "AMZN": {
       "cik": "0001018724",
       "clean_core_mode": "ebit_etr",
       "effective_tax_rate": 0.185,
       "net_interest_b": 0.0,
-      "div_payout_ratio": 0.00,
+      "div_payout_ratio": 0.0,
+      "net_stakes_b": 242.3,
+      "on_bs_leases_b": 98.8,
       "unstarted_leases_b": 164.9,
-      "strategic_stakes_note": "Carries $238.7B Anthropic + $50.0B OpenAI stakes on book",
-      "adjustment_note": "TTM EBIT x (1 - 18.5% ETR); strips Anthropic fair-value markups",
-      "fallback": { "mktCap": 2965.0, "eq26": 613.6, "debt26": 78.0, "gaapNI": 134.8, "coreNI": 85.0, "ttmCapex": 215.2 }
+      "jv_rvg_b": 0.0,
+      "adjustment_note": "TTM EBIT x (1 - 18.5% ETR); $242.3B net-of-DTL stakes ($238.7B Anthropic + $50.0B OpenAI gross)",
+      "fallback": {
+        "mktCap": 2965.0,
+        "eq26": 613.6,
+        "debt26": 173.1,
+        "gaapNI": 134.8,
+        "coreNI": 85.0,
+        "ttmCapex": 215.2
+      }
     },
     "META": {
       "cik": "0001326801",
       "clean_core_mode": "delta",
       "ni_adjustment_b": 9.17,
       "div_payout_ratio": 0.07,
+      "net_stakes_b": 0.0,
+      "on_bs_leases_b": 31.2,
       "unstarted_leases_b": 355.7,
-      "strategic_stakes_note": null,
-      "adjustment_note": "Adds back -$9.17B after-tax ($9.89B pre-tax) Q3 2026 AG litigation settlement",
-      "fallback": { "mktCap": 1884.0, "eq26": 272.4, "debt26": 42.0, "gaapNI": 75.2, "coreNI": 84.4, "ttmCapex": 104.4 }
+      "jv_rvg_b": 41.5,
+      "adjustment_note": "Adds back -$9.17B after-tax Q3 2026 AG litigation settlement; $41.5B Hyperion/TX JV residual value guarantees",
+      "fallback": {
+        "mktCap": 1884.0,
+        "eq26": 272.4,
+        "debt26": 80.9,
+        "gaapNI": 75.2,
+        "coreNI": 84.4,
+        "ttmCapex": 104.4
+      }
     }
   },
   "rpo_providers": [
-    { "name": "Microsoft", "val": 677.0, "col": "#38bdf8", "period": "Q1 FY27 (Sep 30, 2026)" },
-    { "name": "Oracle",    "val": 638.0, "col": "#f59e0b", "period": "Q2 FY27 (Nov 30, 2026)" },
-    { "name": "Amazon",    "val": 578.0, "col": "#2dd4bf", "period": "Q3 2026 (Sep 30, 2026)" },
-    { "name": "Alphabet",  "val": 567.7, "col": "#34d399", "period": "Q3 2026 (Sep 30, 2026)" },
-    { "name": "CoreWeave", "val": 132.5, "col": "#a78bfa", "period": "Q3 2026 (Sep 30, 2026)" },
-    { "name": "Nebius",    "val": 46.4,  "col": "#fb7185", "period": "2026 Announced Backlog" }
+    {
+      "name": "Microsoft",
+      "val": 677.0,
+      "col": "#38bdf8",
+      "period": "Q1 FY27 (Sep 30, 2026)"
+    },
+    {
+      "name": "Oracle",
+      "val": 638.0,
+      "col": "#f59e0b",
+      "period": "Q2 FY27 (Nov 30, 2026)"
+    },
+    {
+      "name": "Amazon",
+      "val": 578.0,
+      "col": "#2dd4bf",
+      "period": "Q3 2026 (Sep 30, 2026)"
+    },
+    {
+      "name": "Alphabet",
+      "val": 567.7,
+      "col": "#34d399",
+      "period": "Q3 2026 (Sep 30, 2026)"
+    },
+    {
+      "name": "CoreWeave",
+      "val": 132.5,
+      "col": "#a78bfa",
+      "period": "Q3 2026 (Sep 30, 2026)"
+    },
+    {
+      "name": "Nebius",
+      "val": 46.4,
+      "col": "#fb7185",
+      "period": "2026 Announced Backlog"
+    }
   ]
 }

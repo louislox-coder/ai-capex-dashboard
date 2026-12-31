@@ -572,17 +572,21 @@
     <section id="sec1" class="section-block" aria-label="Section 1: AI Infrastructure Capital Flow">
       <div class="section-head">
         <div>
-          <div class="section-kicker">Section 1 &middot; 2026 Global AI Infrastructure Flow</div>
-          <h2>$905B Capital Flow Sankey &amp; Tie-Out Reconciliation</h2>
-          <p class="section-desc">4-column proportional flow from capital sources through consolidated Big 4+ deployers, 65/35 asset mix, and ecosystem recipients.</p>
+          <div class="section-kicker" id="sec1-kicker">Section 1 &middot; Global AI Infrastructure Flow (Ring-Fenced Waterfall)</div>
+          <h2 id="sec1-heading">$905B Capital Flow Sankey &amp; Tie-Out Reconciliation (2026)</h2>
+          <p class="section-desc">4-column proportional flow from capital sources through Big 4+ deployers, 65/35 asset mix (13.94%/yr depr), and ecosystem recipients.</p>
+        </div>
+        <div class="pill-row" id="sec1-year-pills" role="group" aria-label="Sankey year toggle">
+          <button type="button" class="pill is-active" data-year="2026">2026 ($905B &middot; Fig. 1A)</button>
+          <button type="button" class="pill" data-year="2029">2029E ($875B &middot; Fig. 1B)</button>
         </div>
       </div>
 
       <div class="pill-row" id="sec1-filter-pills" role="tablist" aria-label="Capital source filter">
         <button type="button" class="pill is-active" data-source="ALL" role="tab" aria-selected="true">All Sources</button>
-        <button type="button" class="pill" data-source="1A" role="tab" aria-selected="false">1A: AI OCF</button>
-        <button type="button" class="pill" data-source="1B" role="tab" aria-selected="false">1B: Legacy CF</button>
-        <button type="button" class="pill" data-source="1C" role="tab" aria-selected="false">1C: Capital Markets</button>
+        <button type="button" class="pill" data-source="1A" role="tab" aria-selected="false">1A: AI Cash EBITDA</button>
+        <button type="button" class="pill" data-source="1B" role="tab" aria-selected="false">1B: Legacy CF to AI</button>
+        <button type="button" class="pill" data-source="1C" role="tab" aria-selected="false">1C: Net Ext. Funding</button>
       </div>
 
       <div class="card">
@@ -600,7 +604,7 @@
         <div>
           <div class="section-kicker">Section 2 &middot; computeUnifiedPortfolio() (2026–2030)</div>
           <h2>Multi-Horizon AI Portfolio &amp; In-Service ROIC Engine</h2>
-          <p class="section-desc">Starts from $650B initial 2026 In-Service Gross AI PP&amp;E &middot; 18% effective cash tax rate &middot; Benchmarked exclusively vs. 15.0% Hurdle Rate.</p>
+          <p class="section-desc">Starts from $650B initial 2026 In-Service Gross AI PP&amp;E ($130B accum. depr, $450B CIP) &middot; 21% consolidated tax shield &middot; 12-mo default lag &middot; Benchmarked vs. 15.0% Hurdle Rate.</p>
         </div>
         <div class="pill-row" id="sec2-presets" role="group" aria-label="Macro presets">
           <button type="button" class="pill is-active" data-preset="slowdown">Macro / Permitting Slowdown</button>
@@ -628,14 +632,14 @@
             <span class="slider-tag">Default 56% cash margin</span>
           </div>
           <div class="slider-item">
-            <div class="slider-top"><span class="slider-label">Blended Depreciation Rate</span><span class="slider-val" id="sec2-v-depr">13.9%</span></div>
-            <input type="range" id="sec2-s-depr" min="9.0" max="20.0" step="0.1" value="13.9" />
-            <span class="slider-tag">Applied to In-Service Gross PP&amp;E</span>
+            <div class="slider-top"><span class="slider-label">Blended Depreciation Rate</span><span class="slider-val" id="sec2-v-depr">13.94%</span></div>
+            <input type="range" id="sec2-s-depr" min="9.0" max="20.0" step="0.02" value="13.94" />
+            <span class="slider-tag">65% IT (5.5y) + 35% MEP (16.5y)</span>
           </div>
           <div class="slider-item">
-            <div class="slider-top"><span class="slider-label">Energization Lag</span><span class="slider-val" id="sec2-v-lag">15 mo</span></div>
-            <input type="range" id="sec2-s-lag" min="6" max="24" step="1" value="15" />
-            <span class="slider-tag">Determines CIP vs. In-Service share</span>
+            <div class="slider-top"><span class="slider-label">Energization Lag</span><span class="slider-val" id="sec2-v-lag">12 mo</span></div>
+            <input type="range" id="sec2-s-lag" min="6" max="24" step="1" value="12" />
+            <span class="slider-tag">Determines CIP vs. In-Service timing</span>
           </div>
         </div>
 
@@ -673,6 +677,7 @@
                 </tr>
               </thead>
               <tbody id="sec2-tbl-a"></tbody>
+              <tfoot id="sec2-tbl-a-foot"></tfoot>
             </table>
           </div>
         </div>
@@ -684,7 +689,7 @@
               <span class="card-title">Formula Card:</span>
               <span class="mono" style="color:var(--cyan);margin-left:8px;font-size:12px;">In-Service ROIC (Ex-CIP) = NOPAT / (Avg Net Invested Capital &minus; CIP)</span>
             </div>
-            <span class="card-note">Effective cash tax rate: 18% &middot; Hurdle line: 15.0%</span>
+            <span class="card-note">Consolidated tax shield: 21% &middot; Hurdle line: 15.0%</span>
           </div>
           <div class="grid-3" id="sec2-roic-kpis"></div>
           <div class="subcard">
@@ -735,7 +740,9 @@
         </div>
         <div class="pill-row">
           <span id="sec3-sync-badge" class="scope-badge badge-sync">Synced from Sec 2: Macro / Permitting Slowdown</span>
-          <button type="button" class="pill pill-sm" id="sec3-reset-btn">Reset Section 3 Defaults</button>
+          <button type="button" class="pill pill-sm is-active" id="sec3-mode-inst" title="Excess ROE (5.04% 10Y) + Ex-Stakes SOTP + ASC 842 Lease Drag">Institutional Full</button>
+          <button type="button" class="pill pill-sm" id="sec3-mode-classic" title="Raw ROE + Consolidated GAAP + ASC 842 Off">Classic GAAP</button>
+          <button type="button" class="pill pill-sm" id="sec3-reset-btn">Reset</button>
         </div>
       </div>
 
@@ -762,6 +769,13 @@
               <div class="pill-row">
                 <button type="button" class="pill pill-sm is-active" id="sec3-est-fe" data-est="fe">FE Panel OLS</button>
                 <button type="button" class="pill pill-sm" id="sec3-est-pooled" data-est="pooled">True Pooled OLS</button>
+              </div>
+            </div>
+            <div>
+              <div class="ctrl-sublbl"><span>Rate Control (Gap #2)</span><span id="sec3-rf-micro" class="mono" style="color:var(--cyan);">10Y = 5.04%</span></div>
+              <div class="pill-row">
+                <button type="button" class="pill pill-sm is-active" id="sec3-reg-ex" data-reg="excess">Excess ROE (ROE&minus;10Y)</button>
+                <button type="button" class="pill pill-sm" id="sec3-reg-raw" data-reg="raw">Raw ROE</button>
               </div>
             </div>
           </div>
@@ -806,6 +820,21 @@
               <button type="button" class="pill pill-sm is-active" data-layer="pooled">Pooled Line(s)</button>
               <button type="button" class="pill pill-sm is-active" data-layer="gordon">Gordon Floor Curve</button>
               <button type="button" class="pill pill-sm is-active" data-layer="proj">FY29E Projections</button>
+            </div>
+            <div>
+              <div class="ctrl-sublbl"><span>Balance-Sheet Basis (Gap #3)</span><span id="sec3-sotp-micro" style="color:var(--emerald);text-transform:none;font-weight:600;font-size:9.8px;">Ex-Stakes SOTP (1.0x)</span></div>
+              <div class="pill-row">
+                <button type="button" class="pill pill-sm is-active" id="sec3-bs-sotp" data-bs="sotp">Ex-Stakes SOTP</button>
+                <button type="button" class="pill pill-sm" id="sec3-bs-sotphc" data-bs="sotp30">SOTP (&minus;30% Stakes)</button>
+                <button type="button" class="pill pill-sm" id="sec3-bs-gaap" data-bs="gaap">GAAP Consol.</button>
+              </div>
+            </div>
+            <div>
+              <div class="ctrl-sublbl"><span>ASC 842 Lease Wall (Gap #4)</span><span id="sec3-lse-micro" style="color:var(--amber);text-transform:none;font-weight:600;font-size:9.8px;">75% ramp + Hamada Ke</span></div>
+              <div class="pill-row">
+                <button type="button" class="pill pill-sm is-active" id="sec3-lse-on" data-lse="on">ASC 842 On (75%)</button>
+                <button type="button" class="pill pill-sm" id="sec3-lse-off" data-lse="off">Off (Pre-Lease)</button>
+              </div>
             </div>
           </div>
         </div>
@@ -899,6 +928,11 @@
                 <input type="range" id="sec3-s-g" min="1.50" max="6.00" step="0.25" value="4.00" />
                 <span class="slider-tag">&rarr; Gordon numerator &amp; denominator</span>
               </div>
+              <div class="slider-item">
+                <div class="slider-top"><span class="slider-label">10Y US Treasury Yield (r<sub>f</sub>)</span><span class="slider-val" id="sec3-v-rf">5.04%</span></div>
+                <input type="range" id="sec3-s-rf" min="2.00" max="6.50" step="0.02" value="5.04" />
+                <span class="slider-tag">&rarr; Excess-ROE regression &amp; Hamada ERP (live ^TNX)</span>
+              </div>
               <div id="sec3-gordon-warn" style="display:none;"><span class="scope-badge badge-warn">Guard active: Ke &minus; g &le; 0.50% &mdash; clamped to avoid division error</span></div>
             </div>
           </div>
@@ -922,6 +956,32 @@
             <tbody id="sec3-matrix-body"></tbody>
             <tfoot id="sec3-matrix-foot"></tfoot>
           </table>
+        </div>
+        <!-- ASC 842 Credit & Lease-Adjusted Leverage Table (Gap #4) -->
+        <div class="subcard">
+          <div class="card-title-row">
+            <span class="card-title">ASC 842 Off-Balance-Sheet Lease Wall &amp; Credit Leverage Check (Q3 2026 10-Q)</span>
+            <span class="card-note" id="sec3-lease-note">15-yr avg term &middot; PV factor 68.0% at 5.25% IBR &middot; Avoids double-counting Sec. 2 depreciation (models incremental after-tax financing + Hamada &Delta;Ke)</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th>Q3 '26 Reported Debt</th>
+                  <th>On-B/S Leases</th>
+                  <th>Unstarted Leases (Nom &rarr; PV)</th>
+                  <th>JV Residual Guarantees</th>
+                  <th>Total PV Fixed Oblig.</th>
+                  <th>Rep D/E &rarr; Adj Obl / OpEq</th>
+                  <th>Adj Obl / TTM OCF</th>
+                  <th>FY29E Lease Fin. Drag &amp; &Delta;Ke</th>
+                </tr>
+              </thead>
+              <tbody id="sec3-lease-body"></tbody>
+              <tfoot id="sec3-lease-foot"></tfoot>
+            </table>
+          </div>
         </div>
         <div id="sec3-err" class="sec-err"></div>
       </div>
@@ -977,6 +1037,10 @@
       </div>
     </section>
 
+    <footer style="margin-top:8px;padding-top:14px;border-top:1px solid var(--border);font-size:11px;color:var(--dim);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+      <span>Personal research model for informational purposes only &mdash; not investment advice. Reconciled 1-to-1 with companion research paper (Q3 2026 SEC 10-Q Clean-Core Ledger).</span>
+      <span>Live GitHub Actions sync: yfinance + SEC EDGAR XBRL + quarterly overrides.json</span>
+    </footer>
   </main>
 
   <!-- ================================================================
@@ -1039,46 +1103,91 @@
 
       const HEADERS = ['1. CAPITAL SOURCES', '2. DEPLOYERS', '3. ASSET MIX (65/35)', '4. ECOSYSTEM RECIPIENTS'];
       const SRC_META = {
-        '1A': { label: '1A: AI OCF', color: '#34d399' },
-        '1B': { label: '1B: Legacy CF', color: '#38bdf8' },
-        '1C': { label: '1C: Capital Markets', color: '#a78bfa' }
+        '1A': { label: '1A: AI Cash EBITDA', color: '#34d399' },
+        '1B': { label: '1B: Legacy CF to AI', color: '#38bdf8' },
+        '1C': { label: '1C: Net Ext. Funding', color: '#a78bfa' }
       };
-      const NODES = {
-        '1A': { col: 0, title: '1A: AI Operating CF',      val: 120, sub: '56% EBITDA ($215B Rev)',         color: '#34d399', fill: '#0f1d24' },
-        '1B': { col: 0, title: '1B: Legacy Cash Flow',     val: 515, sub: 'Search, Ads, SaaS, Retail',      color: '#38bdf8', fill: '#101a2d' },
-        '1C': { col: 0, title: '1C: Capital Markets',      val: 270, sub: 'IG Debt, Credit & Equity',       color: '#a78bfa', fill: '#17162b' },
-        '2A': { col: 1, title: 'Big 4+ Hyperscalers',      val: 730, sub: 'MSFT, GOOGL, AMZN, META, ORCL',  color: '#2dd4bf', fill: '#0e1d26' },
-        '2B': { col: 1, title: 'Neoclouds & AI Labs',      val: 175, sub: 'CRWV, NBIS, OpenAI, xAI',        color: '#a78bfa', fill: '#17162b' },
-        '3A': { col: 2, title: 'IT / Silicon (65%)',       val: 588, sub: '5.5-Yr Life (18.2%/yr Depr)',    color: '#facc15', fill: '#141a24' },
-        '3B': { col: 2, title: 'Power Shells / MEP (35%)', val: 317, sub: '16.5-Yr Life (6.1%/yr Depr)',    color: '#f59e0b', fill: '#151923' },
-        '4A': { col: 3, title: 'GPU & AI Silicon',         val: 412, sub: 'NVIDIA, AMD, Custom ASICs',      color: '#34d399', fill: '#0f1d24' },
-        '4B': { col: 3, title: 'Networking & HBM',         val: 176, sub: 'Broadcom, Arista, SK Hynix',     color: '#38bdf8', fill: '#101a2d' },
-        '4C': { col: 3, title: 'Power, Cooling & EPCs',    val: 317, sub: 'Vertiv, Eaton, Utilities, REITs',color: '#f59e0b', fill: '#151923' }
-      };
-      const COL_ORDER = [['1A', '1B', '1C'], ['2A', '2B'], ['3A', '3B'], ['4A', '4B', '4C']];
-      const BASE_LINKS = [
-        { id: '1A-2A', from: '1A', to: '2A', val: 100 },
-        { id: '1A-2B', from: '1A', to: '2B', val: 20 },
-        { id: '1B-2A', from: '1B', to: '2A', val: 515 },
-        { id: '1C-2A', from: '1C', to: '2A', val: 115 },
-        { id: '1C-2B', from: '1C', to: '2B', val: 155 },
-        { id: '2A-3A', from: '2A', to: '3A', val: 474 },
-        { id: '2A-3B', from: '2A', to: '3B', val: 256 },
-        { id: '2B-3A', from: '2B', to: '3A', val: 114 },
-        { id: '2B-3B', from: '2B', to: '3B', val: 61 },
-        { id: '3A-4A', from: '3A', to: '4A', val: 412 },
-        { id: '3A-4B', from: '3A', to: '4B', val: 176 },
-        { id: '3B-4C', from: '3B', to: '4C', val: 317 }
-      ];
-      const SLICES = {
-        '1A': { '1A-2A':100,'1A-2B':20,'1B-2A':0,'1C-2A':0,'1C-2B':0,'2A-3A':65,'2A-3B':35,'2B-3A':13,'2B-3B':7,'3A-4A':55,'3A-4B':23,'3B-4C':42 },
-        '1B': { '1A-2A':0,'1A-2B':0,'1B-2A':515,'1C-2A':0,'1C-2B':0,'2A-3A':335,'2A-3B':180,'2B-3A':0,'2B-3B':0,'3A-4A':235,'3A-4B':100,'3B-4C':180 },
-        '1C': { '1A-2A':0,'1A-2B':0,'1B-2A':0,'1C-2A':115,'1C-2B':155,'2A-3A':74,'2A-3B':41,'2B-3A':101,'2B-3B':54,'3A-4A':122,'3A-4B':53,'3B-4C':95 }
+      const DATASETS = {
+        '2026': {
+          total: 905,
+          heading: '$905B Capital Flow Sankey & Tie-Out Reconciliation (2026)',
+          bridgeNote: 'Ring-fenced waterfall: 13% AI self-funded · 1B uses 100% of $515B avail. legacy CF (~$650B total legacy OCF)',
+          nodes: {
+            '1A': { col: 0, title: '1A: AI Cash EBITDA',       val: 120, sub: '56% margin ($215B Rev)',         color: '#34d399', fill: '#0f1d24' },
+            '1B': { col: 0, title: '1B: Legacy CF to AI',      val: 515, sub: '100% of $515B avail. legacy CF', color: '#38bdf8', fill: '#101a2d' },
+            '1C': { col: 0, title: '1C: Net Ext. Funding',     val: 270, sub: 'IG Debt, Credit, Leases & Eq.',  color: '#a78bfa', fill: '#17162b' },
+            '2A': { col: 1, title: 'Big 4+ Hyperscalers',      val: 730, sub: 'MSFT, GOOGL, AMZN, META, ORCL',  color: '#2dd4bf', fill: '#0e1d26' },
+            '2B': { col: 1, title: 'Neoclouds & AI Labs',      val: 175, sub: 'CRWV, NBIS, OpenAI, xAI',        color: '#a78bfa', fill: '#17162b' },
+            '3A': { col: 2, title: 'IT / Silicon (65%)',       val: 588, sub: '5.5-Yr Life (18.2%/yr Depr)',    color: '#facc15', fill: '#141a24' },
+            '3B': { col: 2, title: 'Power Shells / MEP (35%)', val: 317, sub: '16.5-Yr Life (6.1%/yr Depr)',    color: '#f59e0b', fill: '#151923' },
+            '4A': { col: 3, title: 'GPU & AI Silicon',         val: 412, sub: 'NVIDIA, AMD, Custom ASICs',      color: '#34d399', fill: '#0f1d24' },
+            '4B': { col: 3, title: 'Networking & HBM',         val: 176, sub: 'Broadcom, Arista, SK Hynix',     color: '#38bdf8', fill: '#101a2d' },
+            '4C': { col: 3, title: 'Power, Cooling & EPCs',    val: 317, sub: 'Vertiv, Eaton, Utilities, REITs',color: '#f59e0b', fill: '#151923' }
+          },
+          links: [
+            { id: '1A-2A', from: '1A', to: '2A', val: 100 },
+            { id: '1A-2B', from: '1A', to: '2B', val: 20 },
+            { id: '1B-2A', from: '1B', to: '2A', val: 515 },
+            { id: '1C-2A', from: '1C', to: '2A', val: 115 },
+            { id: '1C-2B', from: '1C', to: '2B', val: 155 },
+            { id: '2A-3A', from: '2A', to: '3A', val: 474 },
+            { id: '2A-3B', from: '2A', to: '3B', val: 256 },
+            { id: '2B-3A', from: '2B', to: '3A', val: 114 },
+            { id: '2B-3B', from: '2B', to: '3B', val: 61 },
+            { id: '3A-4A', from: '3A', to: '4A', val: 412 },
+            { id: '3A-4B', from: '3A', to: '4B', val: 176 },
+            { id: '3B-4C', from: '3B', to: '4C', val: 317 }
+          ],
+          slices: {
+            '1A': { '1A-2A':100,'1A-2B':20,'1B-2A':0,'1C-2A':0,'1C-2B':0,'2A-3A':65,'2A-3B':35,'2B-3A':13,'2B-3B':7,'3A-4A':55,'3A-4B':23,'3B-4C':42 },
+            '1B': { '1A-2A':0,'1A-2B':0,'1B-2A':515,'1C-2A':0,'1C-2B':0,'2A-3A':335,'2A-3B':180,'2B-3A':0,'2B-3B':0,'3A-4A':235,'3A-4B':100,'3B-4C':180 },
+            '1C': { '1A-2A':0,'1A-2B':0,'1B-2A':0,'1C-2A':115,'1C-2B':155,'2A-3A':74,'2A-3B':41,'2B-3A':101,'2B-3B':54,'3A-4A':122,'3A-4B':53,'3B-4C':95 }
+          }
+        },
+        '2029': {
+          total: 875,
+          heading: '$875B Capital Flow Sankey & Tie-Out Reconciliation (2029E)',
+          bridgeNote: '44% AI self-funded · 1B uses 55% of ~$685B avail. legacy CF (~$311B surplus retires ’26–’27 debt) · 1C = $99B pure-plays + $21B leases',
+          nodes: {
+            '1A': { col: 0, title: '1A: AI Cash EBITDA',       val: 381, sub: '56% margin ($681B Rev)',           color: '#34d399', fill: '#0f1d24' },
+            '1B': { col: 0, title: '1B: Legacy CF to AI',      val: 374, sub: '55% of ~$685B avail. ($311B free)',color: '#38bdf8', fill: '#101a2d' },
+            '1C': { col: 0, title: '1C: Net Ext. Funding',     val: 120, sub: '$99B pure-plays + $21B leases',    color: '#a78bfa', fill: '#17162b' },
+            '2A': { col: 1, title: 'Big 4+ Hyperscalers',      val: 700, sub: 'Surplus retires 2026–2027 debt',   color: '#2dd4bf', fill: '#0e1d26' },
+            '2B': { col: 1, title: 'Neoclouds & AI Labs',      val: 175, sub: '$0 legacy CF -> $99B ext. need',   color: '#a78bfa', fill: '#17162b' },
+            '3A': { col: 2, title: 'IT / Silicon (65%)',       val: 569, sub: '5.5-Yr Life (18.2%/yr Depr)',      color: '#facc15', fill: '#141a24' },
+            '3B': { col: 2, title: 'Power Shells / MEP (35%)', val: 306, sub: '16.5-Yr Life (6.1%/yr Depr)',      color: '#f59e0b', fill: '#151923' },
+            '4A': { col: 3, title: 'GPU & AI Silicon',         val: 398, sub: 'NVIDIA, AMD, Custom ASICs',        color: '#34d399', fill: '#0f1d24' },
+            '4B': { col: 3, title: 'Networking & HBM',         val: 171, sub: 'Broadcom, Arista, SK Hynix',       color: '#38bdf8', fill: '#101a2d' },
+            '4C': { col: 3, title: 'Power, Cooling & EPCs',    val: 306, sub: 'Vertiv, Eaton, Utilities, REITs',  color: '#f59e0b', fill: '#151923' }
+          },
+          links: [
+            { id: '1A-2A', from: '1A', to: '2A', val: 305 },
+            { id: '1A-2B', from: '1A', to: '2B', val: 76 },
+            { id: '1B-2A', from: '1B', to: '2A', val: 374 },
+            { id: '1C-2A', from: '1C', to: '2A', val: 21 },
+            { id: '1C-2B', from: '1C', to: '2B', val: 99 },
+            { id: '2A-3A', from: '2A', to: '3A', val: 455 },
+            { id: '2A-3B', from: '2A', to: '3B', val: 245 },
+            { id: '2B-3A', from: '2B', to: '3A', val: 114 },
+            { id: '2B-3B', from: '2B', to: '3B', val: 61 },
+            { id: '3A-4A', from: '3A', to: '4A', val: 398 },
+            { id: '3A-4B', from: '3A', to: '4B', val: 171 },
+            { id: '3B-4C', from: '3B', to: '4C', val: 306 }
+          ],
+          slices: {
+            '1A': { '1A-2A':305,'1A-2B':76,'1B-2A':0,'1C-2A':0,'1C-2B':0,'2A-3A':198,'2A-3B':107,'2B-3A':49,'2B-3B':27,'3A-4A':173,'3A-4B':74,'3B-4C':134 },
+            '1B': { '1A-2A':0,'1A-2B':0,'1B-2A':374,'1C-2A':0,'1C-2B':0,'2A-3A':243,'2A-3B':131,'2B-3A':0,'2B-3B':0,'3A-4A':170,'3A-4B':73,'3B-4C':131 },
+            '1C': { '1A-2A':0,'1A-2B':0,'1B-2A':0,'1C-2A':21,'1C-2B':99,'2A-3A':14,'2A-3B':7,'2B-3A':65,'2B-3B':34,'3A-4A':55,'3A-4B':24,'3B-4C':41 }
+          }
+        }
       };
 
-      const TOTAL = 905, COL_X = [12, 324, 636, 948], NODE_W = 200;
+      const COL_ORDER = [['1A', '1B', '1C'], ['2A', '2B'], ['3A', '3B'], ['4A', '4B', '4C']];
+      const COL_X = [12, 324, 636, 948], NODE_W = 200;
       const Y_TOP = 44, Y_BOT = 486, GAP_3 = 16;
-      const SCALE = (Y_BOT - Y_TOP - 2 * GAP_3) / TOTAL;
+      const yearPills = Array.from(document.querySelectorAll('#sec1-year-pills .pill'));
+      let activeYear = '2026';
+      let activeSrc = 'ALL';
 
       function el(tag, attrs, text) {
         const n = document.createElementNS(NS, tag);
@@ -1092,69 +1201,49 @@
         return `M${x0.toFixed(1)} ${y0t.toFixed(1)} C${(x0+dx).toFixed(1)} ${y0t.toFixed(1)},${(x1-dx).toFixed(1)} ${y1t.toFixed(1)},${x1.toFixed(1)} ${y1t.toFixed(1)} L${x1.toFixed(1)} ${y1b.toFixed(1)} C${(x1-dx).toFixed(1)} ${y1b.toFixed(1)},${(x0+dx).toFixed(1)} ${y0b.toFixed(1)},${x0.toFixed(1)} ${y0b.toFixed(1)} Z`;
       }
 
-      const box = {};
-      COL_ORDER.forEach((ids, ci) => {
-        const gap = ids.length === 3 ? GAP_3 : GAP_3 * 2;
-        let y = Y_TOP;
-        ids.forEach((id) => {
-          const h = NODES[id].val * SCALE;
-          box[id] = { x: COL_X[ci], y, w: NODE_W, h };
-          y += h + gap;
-        });
-      });
-
-      const outCur = {}, inCur = {};
-      Object.keys(NODES).forEach((id) => { outCur[id] = box[id].y; inCur[id] = box[id].y; });
-      const geom = BASE_LINKS.map((l) => {
-        const h = l.val * SCALE;
-        const y0t = outCur[l.from], y0b = y0t + h; outCur[l.from] = y0b;
-        const y1t = inCur[l.to], y1b = y1t + h; inCur[l.to] = y1b;
-        return { ...l, x0: box[l.from].x + NODE_W, x1: box[l.to].x, y0t, y0b, y1t, y1b };
-      });
-
-      function filteredVals(src) {
-        if (src === 'ALL') {
-          const o = {};
-          Object.keys(NODES).forEach((k) => { o[k] = NODES[k].val; });
-          return o;
-        }
-        const o = { '1A':0,'1B':0,'1C':0,'2A':0,'2B':0,'3A':0,'3B':0,'4A':0,'4B':0,'4C':0 };
-        o[src] = NODES[src].val;
-        BASE_LINKS.forEach((l) => { if (NODES[l.to].col > 0) o[l.to] += SLICES[src][l.id] || 0; });
-        return o;
-      }
-
-      function renderTieOut(src, v) {
-        const c1 = v['1A'] + v['1B'] + v['1C'];
-        const c2 = v['2A'] + v['2B'];
-        const c3 = v['3A'] + v['3B'];
-        const c4 = v['4A'] + v['4B'] + v['4C'];
-        const delta = Math.max(Math.abs(c1 - c2), Math.abs(c2 - c3), Math.abs(c3 - c4), Math.abs(c1 - c4));
-        const pass = delta === 0 && c1 > 0;
-        const depr = c3 > 0 ? (((v['3A'] / c3) * (1 / 5.5)) + ((v['3B'] / c3) * (1 / 16.5))) * 100 : 0;
-        const scope = src === 'ALL' ? '100% Tie-Out Check' : `${SRC_META[src].label} (${pct(c1, TOTAL)} of $905B)`;
-        tieoutEl.innerHTML = `
-          <span class="sec1-badge ${pass ? '' : 'is-fail'}">${pass ? '&#10003;' : '&#10005;'} ${scope}: ${pass ? 'PASS' : 'FAIL'}</span>
-          <div class="sec1-chain">
-            <div class="sec1-to-item"><span class="sec1-to-top">Sources: $${c1}B</span><span class="sec1-to-sub">1A $${v['1A']} &middot; 1B $${v['1B']} &middot; 1C $${v['1C']}</span></div>
-            <span class="sec1-to-eq">=</span>
-            <div class="sec1-to-item"><span class="sec1-to-top">Deployers: $${c2}B</span><span class="sec1-to-sub">Big 4+ $${v['2A']} &middot; Neo $${v['2B']}</span></div>
-            <span class="sec1-to-eq">=</span>
-            <div class="sec1-to-item"><span class="sec1-to-top">Asset Mix: $${c3}B</span><span class="sec1-to-sub">IT $${v['3A']} &middot; MEP $${v['3B']}</span></div>
-            <span class="sec1-to-eq">=</span>
-            <div class="sec1-to-item"><span class="sec1-to-top">Recipients: $${c4}B</span><span class="sec1-to-sub">GPU $${v['4A']} &middot; Net $${v['4B']} &middot; Pwr $${v['4C']}</span></div>
-          </div>
-          <div class="sec1-to-meta">
-            <span>&Delta; = <b>$${delta}B</b></span>
-            <span>Blended Depr: <b>${depr.toFixed(1)}%/yr</b></span>
-          </div>
-        `;
-      }
-
       function render(src) {
+        activeSrc = src;
+        const ds = DATASETS[activeYear];
+        const TOTAL = ds.total, NODES = ds.nodes, BASE_LINKS = ds.links, SLICES = ds.slices;
+        const SCALE = (Y_BOT - Y_TOP - 2 * GAP_3) / TOTAL;
+
+        const hEl = document.getElementById('sec1-heading');
+        if (hEl) hEl.textContent = ds.heading;
+
+        const box = {};
+        COL_ORDER.forEach((ids, ci) => {
+          const gap = ids.length === 3 ? GAP_3 : GAP_3 * 2;
+          let y = Y_TOP;
+          ids.forEach((id) => {
+            const h = NODES[id].val * SCALE;
+            box[id] = { x: COL_X[ci], y, w: NODE_W, h };
+            y += h + gap;
+          });
+        });
+
+        const outCur = {}, inCur = {};
+        Object.keys(NODES).forEach((id) => { outCur[id] = box[id].y; inCur[id] = box[id].y; });
+        const geom = BASE_LINKS.map((l) => {
+          const h = l.val * SCALE;
+          const y0t = outCur[l.from], y0b = y0t + h; outCur[l.from] = y0b;
+          const y1t = inCur[l.to], y1b = y1t + h; inCur[l.to] = y1b;
+          return { ...l, x0: box[l.from].x + NODE_W, x1: box[l.to].x, y0t, y0b, y1t, y1b };
+        });
+
+        const v = (() => {
+          if (src === 'ALL') {
+            const o = {};
+            Object.keys(NODES).forEach((k) => { o[k] = NODES[k].val; });
+            return o;
+          }
+          const o = { '1A':0,'1B':0,'1C':0,'2A':0,'2B':0,'3A':0,'3B':0,'4A':0,'4B':0,'4C':0 };
+          o[src] = NODES[src].val;
+          BASE_LINKS.forEach((l) => { if (NODES[l.to].col > 0) o[l.to] += SLICES[src][l.id] || 0; });
+          return o;
+        })();
+
         svg.innerHTML = '';
         tip.hide();
-        const v = filteredVals(src);
         const totActive = src === 'ALL' ? TOTAL : v[src];
 
         const defs = el('defs');
@@ -1174,7 +1263,6 @@
 
         HEADERS.forEach((h, i) => svg.appendChild(el('text', { x: COL_X[i], y: 22, fill: '#94a3b8', 'font-size': 11, 'font-weight': 700, 'letter-spacing': '0.09em' }, h)));
 
-        // Base ribbons
         geom.forEach((l) => {
           const p = el('path', {
             d: ribbon(l.x0, l.y0t, l.y0b, l.x1, l.y1t, l.y1b),
@@ -1185,14 +1273,13 @@
           if (src === 'ALL') {
             p.addEventListener('mousemove', (e) => {
               p.setAttribute('opacity', '0.62');
-              tip.show(e, `<strong>${NODES[l.from].title} &rarr; ${NODES[l.to].title}</strong><br><span style="color:${NODES[l.from].color};font-weight:700;">$${l.val}B</span> (${pct(l.val, TOTAL)} of $905B &middot; ${pct(l.val, NODES[l.from].val)} of source)`);
+              tip.show(e, `<strong>${NODES[l.from].title} &rarr; ${NODES[l.to].title}</strong><br><span style="color:${NODES[l.from].color};font-weight:700;">$${l.val}B</span> (${pct(l.val, TOTAL)} of $${TOTAL}B &middot; ${pct(l.val, NODES[l.from].val)} of source)`);
             });
             p.addEventListener('mouseleave', () => { p.setAttribute('opacity', '0.34'); tip.hide(); });
           }
           svg.appendChild(p);
         });
 
-        // Filtered highlight slices
         if (src !== 'ALL') {
           const order = ['1A', '1B', '1C'];
           const col = SRC_META[src].color;
@@ -1216,7 +1303,6 @@
           });
         }
 
-        // Nodes
         Object.keys(NODES).forEach((id) => {
           const n = NODES[id], b = box[id], fv = v[id];
           const g = el('g', { opacity: fv > 0 ? 1 : 0.25, style: 'cursor:pointer;transition:opacity 0.16s;' });
@@ -1226,10 +1312,10 @@
           g.appendChild(el('text', { x: b.x + 12, y: b.y + 17, fill: '#f1f5f9', 'font-size': 12, 'font-weight': 700 }, n.title));
           const l2 = src === 'ALL' ? `$${n.val}B (${pct(n.val, TOTAL)})` : (fv > 0 ? `$${fv}B of $${n.val}B (${pct(fv, n.val)})` : `$0B of $${n.val}B`);
           g.appendChild(el('text', { x: b.x + 12, y: b.y + 33, fill: n.color, 'font-size': src === 'ALL' ? 12.2 : 11, 'font-weight': 700 }, l2));
-          g.appendChild(el('text', { x: b.x + 12, y: b.y + 46.5, fill: '#94a3b8', 'font-size': 9.6 }, n.sub));
+          g.appendChild(el('text', { x: b.x + 12, y: b.y + 46.5, fill: '#94a3b8', 'font-size': 9.4 }, n.sub));
           g.addEventListener('mousemove', (e) => {
             const detail = src === 'ALL'
-              ? `<span style="color:${n.color};font-weight:700;">$${n.val}B</span> (${((n.val / TOTAL) * 100).toFixed(1)}% of $905B)`
+              ? `<span style="color:${n.color};font-weight:700;">$${n.val}B</span> (${((n.val / TOTAL) * 100).toFixed(1)}% of $${TOTAL}B)`
               : `<span style="color:${n.color};font-weight:700;">$${fv}B</span> from ${SRC_META[src].label} (${pct(fv, n.val)} of node)`;
             tip.show(e, `<strong>${n.title}</strong><br>${detail}<br><span style="color:#94a3b8;font-size:10.5px;">${n.sub}</span>`);
           });
@@ -1237,7 +1323,31 @@
           svg.appendChild(g);
         });
 
-        renderTieOut(src, v);
+        const c1 = v['1A'] + v['1B'] + v['1C'];
+        const c2 = v['2A'] + v['2B'];
+        const c3 = v['3A'] + v['3B'];
+        const c4 = v['4A'] + v['4B'] + v['4C'];
+        const delta = Math.max(Math.abs(c1 - c2), Math.abs(c2 - c3), Math.abs(c3 - c4), Math.abs(c1 - c4));
+        const pass = delta === 0 && c1 > 0;
+        const depr = c3 > 0 ? (((v['3A'] / c3) * (1 / 5.5)) + ((v['3B'] / c3) * (1 / 16.5))) * 100 : 0;
+        const scope = src === 'ALL' ? `${activeYear} Tie-Out Check` : `${SRC_META[src].label} (${pct(c1, TOTAL)} of $${TOTAL}B)`;
+        tieoutEl.innerHTML = `
+          <span class="sec1-badge ${pass ? '' : 'is-fail'}">${pass ? '&#10003;' : '&#10005;'} ${scope}: ${pass ? 'PASS' : 'FAIL'}</span>
+          <div class="sec1-chain">
+            <div class="sec1-to-item"><span class="sec1-to-top">Sources: $${c1}B</span><span class="sec1-to-sub">1A $${v['1A']} &middot; 1B $${v['1B']} &middot; 1C $${v['1C']}</span></div>
+            <span class="sec1-to-eq">=</span>
+            <div class="sec1-to-item"><span class="sec1-to-top">Deployers: $${c2}B</span><span class="sec1-to-sub">Big 4+ $${v['2A']} &middot; Neo $${v['2B']}</span></div>
+            <span class="sec1-to-eq">=</span>
+            <div class="sec1-to-item"><span class="sec1-to-top">Asset Mix: $${c3}B</span><span class="sec1-to-sub">IT $${v['3A']} &middot; MEP $${v['3B']}</span></div>
+            <span class="sec1-to-eq">=</span>
+            <div class="sec1-to-item"><span class="sec1-to-top">Recipients: $${c4}B</span><span class="sec1-to-sub">GPU $${v['4A']} &middot; Net $${v['4B']} &middot; Pwr $${v['4C']}</span></div>
+          </div>
+          <div class="sec1-to-meta">
+            <span>&Delta; = <b>$${delta}B</b></span>
+            <span>Blended Depr: <b>${depr.toFixed(2)}%/yr</b></span>
+          </div>
+          <div style="flex-basis:100%;font-size:10.5px;color:#94a3b8;padding-top:4px;border-top:1px solid rgba(30,41,59,0.7);">${ds.bridgeNote}</div>
+        `;
       }
 
       pills.forEach((btn) => {
@@ -1248,6 +1358,14 @@
             b.setAttribute('aria-selected', String(on));
           });
           render(btn.getAttribute('data-source') || 'ALL');
+        });
+      });
+
+      yearPills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeYear = btn.getAttribute('data-year') || '2026';
+          yearPills.forEach((b) => b.classList.toggle('is-active', b === btn));
+          render(activeSrc);
         });
       });
 
@@ -1269,14 +1387,14 @@
       const NS = 'http://www.w3.org/2000/svg';
       const tip = window.__DASH_TIP;
       const YEARS = [2026, 2027, 2028, 2029, 2030];
-      const GDP_T = [32.3, 33.8, 35.1, 36.4, 37.5]; // Nominal US GDP ($T)
-      const TAX_RATE = 0.18;
+      const GDP_T = [31.8, 33.39, 35.06, 36.813, 38.653]; // Nominal US GDP ($T, +5%/yr)
+      const TAX_RATE = 0.21;
       const INIT_PPE = 650; // $B initial 2026 In-Service Gross AI PP&E
 
       const PRESETS = {
-        slowdown:  { label: 'Macro / Permitting Slowdown', capex: [905, 1150, 1020, 860, 750],   rev: [215, 370, 565, 775, 1001] },
-        consensus: { label: 'Unconstrained Consensus',     capex: [905, 1180, 1280, 1330, 1350], rev: [215, 385, 605, 845, 1110] },
-        bull:      { label: 'Bull Monetization',           capex: [905, 1150, 1100, 1020, 960],  rev: [215, 440, 760, 1130, 1520] }
+        slowdown:  { label: 'Macro / Permitting Slowdown', capex: [905, 1150, 1000, 875, 750],   rev: [215, 316, 464, 681, 1001] },
+        consensus: { label: 'Unconstrained Consensus',     capex: [905, 1180, 1280, 1330, 1350], rev: [215, 345, 540, 800, 1110] },
+        bull:      { label: 'Bull Monetization',           capex: [905, 1150, 1100, 1020, 960],  rev: [215, 395, 685, 1060, 1520] }
       };
 
       const state = {
@@ -1284,8 +1402,8 @@
         revScale: 1.00,
         capexScale: 1.00,
         ebitdaMgn: 0.56,
-        deprRate: 0.139,
-        lagMo: 15,
+        deprRate: 0.139356,
+        lagMo: 12,
         activeTab: 'A',
         wfBasis: 'accounting',
         wfYrIdx: 4
@@ -1300,10 +1418,9 @@
 
       function computeUnifiedPortfolio() {
         const p = PRESETS[state.preset];
-        const cipShare = Math.min(0.65, Math.max(0.15, state.lagMo / 30)); // fraction of current-year capex still in CIP
         let grossIS = INIT_PPE;
-        let accumDepr = 120;
-        let prevCIP = 320;
+        let accumDepr = 130;
+        let prevCIP = 450;
         const rows = [];
 
         for (let i = 0; i < 5; i++) {
@@ -1311,23 +1428,32 @@
           const rev = p.rev[i] * state.revScale;
           const ebitda = rev * state.ebitdaMgn;
 
-          // CIP & In-Service roll-forward
-          const newCIP = capex * cipShare;
-          const newlyInService = prevCIP + capex * (1 - cipShare);
-          const avgGrossIS = grossIS + newlyInService * 0.5;
-          const depr = avgGrossIS * state.deprRate;
+          // Reconciled CIP & In-Service roll-forward (exact 12-mo annual lag at default)
+          let energized, cipEnd;
+          if (state.lagMo <= 12) {
+            const inYrFrac = 1.0 - (state.lagMo / 12.0);
+            energized = prevCIP + capex * inYrFrac;
+            cipEnd = capex * (1.0 - inYrFrac);
+          } else {
+            const relFrac = 12.0 / state.lagMo;
+            energized = prevCIP * relFrac;
+            cipEnd = prevCIP * (1.0 - relFrac) + capex;
+          }
 
-          grossIS += newlyInService;
-          accumDepr += depr;
-          const endNetIS = Math.max(200, grossIS - accumDepr);
-          const avgNetICExCIP = endNetIS - newlyInService * 0.25;
+          const avgGrossIS = grossIS + 0.5 * energized;
+          const endGrossIS = grossIS + energized;
+          const depr = avgGrossIS * state.deprRate;
+          const endAccumDepr = accumDepr + depr;
+          const startNetIS = Math.max(200, grossIS - accumDepr);
+          const endNetIS = Math.max(200, endGrossIS - endAccumDepr);
+          const avgNetICExCIP = 0.5 * (startNetIS + endNetIS);
+
           const ebit = ebitda - depr;
-          const taxes = ebit * TAX_RATE; // negative = depreciation tax shield
+          const taxes = ebit * TAX_RATE; // negative = consolidated depreciation tax shield
           const nopat = ebit - taxes;
-          const cashNOPAT = ebitda - taxes;
+          const cashNOPAT = nopat + depr; // = ebitda - taxes
           const fcf = cashNOPAT - capex;
 
-          // ROIC metrics
           const acctROIC = (nopat / avgNetICExCIP) * 100;
           const cashROIC = (cashNOPAT / avgNetICExCIP) * 100;
           const naiveROIC = (nopat / capex) * 100;
@@ -1335,9 +1461,11 @@
 
           rows.push({
             year: YEARS[i], gdpT: GDP_T[i], capex, rev, ebitda, depr, ebit, taxes, nopat, cashNOPAT, fcf,
-            avgNetICExCIP, cip: newCIP, acctROIC, cashROIC, naiveROIC, gdpPct
+            avgNetICExCIP, cip: cipEnd, acctROIC, cashROIC, naiveROIC, gdpPct
           });
-          prevCIP = newCIP;
+          grossIS = endGrossIS;
+          accumDepr = endAccumDepr;
+          prevCIP = cipEnd;
         }
         return rows;
       }
@@ -1478,13 +1606,13 @@
           { lbl: '− OpEx',       s: r.rev, e: r.ebitda, v: -opex, col: '#fb7185' },
           { lbl: 'Cash EBITDA',  s: 0, e: r.ebitda, v: r.ebitda, col: '#2dd4bf' },
           { lbl: '− Depr (D&A)', s: r.ebitda, e: r.ebit, v: -r.depr, col: '#f59e0b' },
-          { lbl: r.taxes < 0 ? '+ Tax Shield' : '− Taxes (18%)', s: r.ebit, e: r.nopat, v: -r.taxes, col: r.taxes < 0 ? '#22d3ee' : '#fb7185' },
+          { lbl: r.taxes < 0 ? '+ Tax Shield (21%)' : '− Taxes (21%)', s: r.ebit, e: r.nopat, v: -r.taxes, col: r.taxes < 0 ? '#22d3ee' : '#fb7185' },
           { lbl: 'NOPAT',        s: 0, e: r.nopat, v: r.nopat, col: '#38bdf8' }
         ] : [
           { lbl: 'AI Revenue',   s: 0, e: r.rev, v: r.rev, col: '#34d399' },
           { lbl: '− OpEx',       s: r.rev, e: r.ebitda, v: -opex, col: '#fb7185' },
           { lbl: 'Cash EBITDA',  s: 0, e: r.ebitda, v: r.ebitda, col: '#2dd4bf' },
-          { lbl: r.taxes < 0 ? '+ Tax Shield' : '− Taxes (18%)', s: r.ebitda, e: r.cashNOPAT, v: -r.taxes, col: r.taxes < 0 ? '#22d3ee' : '#fb7185' },
+          { lbl: r.taxes < 0 ? '+ Tax Shield (21%)' : '− Taxes (21%)', s: r.ebitda, e: r.cashNOPAT, v: -r.taxes, col: r.taxes < 0 ? '#22d3ee' : '#fb7185' },
           { lbl: 'Cash NOPAT',   s: 0, e: r.cashNOPAT, v: r.cashNOPAT, col: '#34d399' }
         ];
 
@@ -1532,7 +1660,7 @@
         document.getElementById('sec2-v-rev').textContent = state.revScale.toFixed(2) + 'x';
         document.getElementById('sec2-v-capex').textContent = state.capexScale.toFixed(2) + 'x';
         document.getElementById('sec2-v-ebitda').textContent = (state.ebitdaMgn * 100).toFixed(1) + '%';
-        document.getElementById('sec2-v-depr').textContent = (state.deprRate * 100).toFixed(1) + '%';
+        document.getElementById('sec2-v-depr').textContent = (state.deprRate * 100).toFixed(2) + '%';
         document.getElementById('sec2-v-lag').textContent = state.lagMo + ' mo';
 
         const rows = computeUnifiedPortfolio();
@@ -1552,6 +1680,19 @@
             <td class="${r.fcf >= 0 ? 'pos' : 'neg'}">${r.fcf < 0 ? '−' : ''}$${Math.round(Math.abs(r.fcf)).toLocaleString()}B</td>
             <td>${r.gdpPct.toFixed(2)}%</td>
           </tr>`).join('');
+        const sumK = (k) => rows.reduce((s, r) => s + r[k], 0);
+        const totNopat = sumK('nopat'), totFcf = sumK('fcf');
+        const footEl = document.getElementById('sec2-tbl-a-foot');
+        if (footEl) footEl.innerHTML = `<tr>
+          <td>5-Yr Total / Avg</td>
+          <td>$${Math.round(sumK('capex')).toLocaleString()}B</td>
+          <td>$${Math.round(sumK('rev')).toLocaleString()}B</td>
+          <td>$${Math.round(sumK('ebitda')).toLocaleString()}B</td>
+          <td>$${Math.round(sumK('depr')).toLocaleString()}B</td>
+          <td class="${totNopat >= 0 ? 'pos' : 'neg'}">${totNopat < 0 ? '−' : ''}$${Math.round(Math.abs(totNopat)).toLocaleString()}B</td>
+          <td class="${totFcf >= 0 ? 'pos' : 'neg'}">${totFcf < 0 ? '−' : ''}$${Math.round(Math.abs(totFcf)).toLocaleString()}B</td>
+          <td>${(sumK('gdpPct') / rows.length).toFixed(2)}% avg</td>
+        </tr>`;
 
         const avg = (k) => rows.reduce((s, r) => s + r[k], 0) / rows.length;
         const r30 = rows[4];
@@ -1646,49 +1787,59 @@
       const NS = 'http://www.w3.org/2000/svg';
       const tip = window.__DASH_TIP;
 
+      // FRED DGS10 Year-End 10Y US Treasury Yields (2016-2025) for Excess-ROE (ROE - rf) rate control
+      const RF_HIST = {
+        2016: 2.45, 2017: 2.40, 2018: 2.69, 2019: 1.92, 2020: 0.93,
+        2021: 1.52, 2022: 3.88, 2023: 3.88, 2024: 4.58, 2025: 4.18, 2026: 5.04
+      };
+      const LEASE_TERM = 15.0; // Blended 15-yr powered-shell/data-center lease term
+
       const COS = [
         {
           t: 'MSFT', name: 'Microsoft', color: '#38bdf8', shape: 'circle',
-          mktCap: 3418, spotPB: 7.26, eq26: 470.5, debt26: 35.5, ttmROE: 33.2,
-          coreNI: 135.0, divRate: 0.20, capexShare: 0.2209, baseCapex26_29: 385,
-          note: 'Clean-Core NI $135.0B (ex-$7.6B OpenAI gain)',
+          mktCap: 3418, spotPB: 7.2645, eq26: 470.509, debt26: 35.5, ttmROE: 33.2,
+          coreNI: 135.048, divRate: 0.20, capexShare: 135.9/615.3, baseCapex26_29: 616,
+          netStakes: 0.0, onBsLeases: 98.5, unstartedLeases: 364.6, jvRvg: 0.0, ttmOcf: 196.0,
+          note: 'Clean-Core NI $135.0B · Equity-method OpenAI (~24%) off FV book',
           annual: [
-            {y:2016,roe:22.4,pb:5.6},{y:2017,roe:29.3,pb:6.8},{y:2018,roe:20.1,pb:9.4},{y:2019,roe:42.4,pb:11.8},
-            {y:2020,roe:40.1,pb:14.1},{y:2021,roe:47.1,pb:17.8},{y:2022,roe:43.7,pb:10.7},{y:2023,roe:38.8,pb:13.5},
-            {y:2024,roe:37.1,pb:11.6},{y:2025,roe:29.7,pb:9.8}
+            {y:2016,roe:22.4,pb:5.01},{y:2017,roe:29.3,pb:6.12},{y:2018,roe:20.1,pb:8.43},{y:2019,roe:42.4,pb:10.67},
+            {y:2020,roe:40.1,pb:12.73},{y:2021,roe:47.1,pb:16.08},{y:2022,roe:43.7,pb:9.68},{y:2023,roe:38.8,pb:12.18},
+            {y:2024,roe:37.1,pb:10.47},{y:2025,roe:29.7,pb:8.82}
           ]
         },
         {
           t: 'GOOGL', name: 'Alphabet', color: '#34d399', shape: 'square',
-          mktCap: 3601, spotPB: 5.31, eq26: 677.5, debt26: 29.0, ttmROE: 42.6,
-          coreNI: 131.0, divRate: 0.08, capexShare: 0.2597, baseCapex26_29: 345,
-          note: '0 buybacks 9M26 · Core NI $131.0B · $75B+ SpaceX/PE on book',
+          mktCap: 3601, spotPB: 5.3147, eq26: 677.549, debt26: 125.1, ttmROE: 42.6,
+          coreNI: 131.0, divRate: 0.08, capexShare: 159.8/615.3, baseCapex26_29: 725,
+          netStakes: 185.3, onBsLeases: 16.8, unstartedLeases: 130.5, jvRvg: 0.0, ttmOcf: 180.0,
+          note: '0 buybacks 9M26 · Core NI $131.0B · $185.3B net-of-DTL stakes ($225.6B gross)',
           annual: [
-            {y:2016,roe:15.0,pb:3.9},{y:2017,roe:8.6,pb:4.8},{y:2018,roe:18.6,pb:4.1},{y:2019,roe:18.1,pb:4.6},
-            {y:2020,roe:19.0,pb:5.3},{y:2021,roe:32.1,pb:7.6},{y:2022,roe:23.6,pb:4.4},{y:2023,roe:27.4,pb:6.2},
-            {y:2024,roe:32.9,pb:7.3},{y:2025,roe:35.8,pb:6.8}
+            {y:2016,roe:15.0,pb:3.30},{y:2017,roe:8.6,pb:4.07},{y:2018,roe:18.6,pb:3.58},{y:2019,roe:18.1,pb:4.07},
+            {y:2020,roe:19.0,pb:4.78},{y:2021,roe:32.1,pb:7.35},{y:2022,roe:23.6,pb:3.98},{y:2023,roe:27.4,pb:5.85},
+            {y:2024,roe:32.9,pb:7.06},{y:2025,roe:35.8,pb:6.62}
           ]
         },
         {
           t: 'AMZN', name: 'Amazon', color: '#f59e0b', shape: 'triangle',
-          mktCap: 2965, spotPB: 4.83, eq26: 613.6, debt26: 78.0, ttmROE: 26.7,
-          coreNI: 85.0, divRate: 0.00, capexShare: 0.3497, baseCapex26_29: 460,
-          note: 'TTM FCF −$42.4B · Core NI $85.0B · $289B Anthropic/OpenAI on book',
+          mktCap: 2965, spotPB: 4.8321, eq26: 613.601, debt26: 173.1, ttmROE: 26.7,
+          coreNI: 85.0, divRate: 0.00, capexShare: 215.2/615.3, baseCapex26_29: 976,
+          netStakes: 242.3, onBsLeases: 98.8, unstartedLeases: 164.9, jvRvg: 0.0, ttmOcf: 168.0,
+          note: 'TTM FCF −$42.4B · Core NI $85.0B · $242.3B net-of-DTL stakes ($288.7B gross)',
           annual: [
             {y:2016,roe:14.5,pb:18.5},{y:2017,roe:12.9,pb:20.4},{y:2018,roe:28.3,pb:16.9},{y:2019,roe:21.9,pb:14.8},
-            {y:2020,roe:27.4,pb:17.5},{y:2021,roe:28.8,pb:12.2},{y:2022,roe:-1.9,pb:5.9},{y:2023,roe:17.5,pb:7.8},
-            {y:2024,roe:24.2,pb:8.1},{y:2025,roe:25.6,pb:6.6}
+            {y:2020,roe:27.4,pb:17.5},{y:2021,roe:28.8,pb:12.2},{y:2022,roe:-1.9,pb:2.62},{y:2023,roe:17.5,pb:7.51},
+            {y:2024,roe:24.2,pb:8.14},{y:2025,roe:25.6,pb:3.58}
           ]
         },
         {
           t: 'META', name: 'Meta', color: '#a78bfa', shape: 'diamond',
-          mktCap: 1884, spotPB: 6.92, eq26: 272.4, debt26: 42.0, ttmROE: 30.3,
-          coreNI: 84.4, divRate: 0.07, capexShare: 0.1697, baseCapex26_29: 325,
-          note: '0 buybacks 9M26 · Core NI $84.4B (+$9.2B Q3 AG add-back)',
+          mktCap: 1884, spotPB: 6.9167, eq26: 272.386, debt26: 80.9, ttmROE: 30.3,
+          coreNI: 84.42, divRate: 0.07, capexShare: 104.4/615.3, baseCapex26_29: 474,
+          note: '0 buybacks 9M26 · Core NI $84.4B (+$9.2B AG add-back) · $41.5B Hyperion/TX JV RVG',
           annual: [
-            {y:2016,roe:19.6,pb:5.6},{y:2017,roe:23.9,pb:6.9},{y:2018,roe:27.9,pb:4.5},{y:2019,roe:20.0,pb:5.8},
-            {y:2020,roe:25.4,pb:6.1},{y:2021,roe:31.1,pb:7.5},{y:2022,roe:18.5,pb:2.5},{y:2023,roe:28.0,pb:5.9},
-            {y:2024,roe:37.1,pb:8.1},{y:2025,roe:33.5,pb:7.7}
+            {y:2016,roe:19.6,pb:5.62},{y:2017,roe:23.9,pb:6.94},{y:2018,roe:27.9,pb:4.56},{y:2019,roe:20.0,pb:5.83},
+            {y:2020,roe:25.4,pb:6.15},{y:2021,roe:31.1,pb:7.57},{y:2022,roe:18.5,pb:2.52},{y:2023,roe:28.0,pb:5.96},
+            {y:2024,roe:37.1,pb:8.19},{y:2025,roe:33.5,pb:7.78}
           ]
         }
       ];
@@ -1698,10 +1849,12 @@
         const q = [];
         for (let i = 0; i < c.annual.length - 1; i++) {
           const a = c.annual[i], b = c.annual[i + 1];
+          const rfa = RF_HIST[a.y] || 3.0, rfb = RF_HIST[b.y] || 3.0;
           for (let k = 0; k < 4; k++) {
             const f = k / 4;
             q.push({
               y: a.y + f,
+              rf: rfa + (rfb - rfa) * f,
               lbl: `Q${k + 1}'${String(a.y).slice(2)}`,
               roe: a.roe + (b.roe - a.roe) * f + Math.sin((i * 4 + k) * 0.8) * 0.3,
               pb: Math.max(1.2, a.pb + (b.pb - a.pb) * f + Math.sin((i * 4 + k) * 0.8) * 0.12)
@@ -1713,6 +1866,7 @@
           const f = k / 3;
           q.push({
             y: 2026 + (k - 1) * 0.25,
+            rf: RF_HIST[2025] + (RF_HIST[2026] - RF_HIST[2025]) * f,
             lbl: `Q${k}'26`,
             roe: last.roe + (c.ttmROE - last.roe) * f,
             pb: last.pb + (c.spotPB - last.pb) * f
@@ -1721,16 +1875,19 @@
         c.quarterly = q;
       });
 
-      const DEFAULTS = { gni: 9.5, bb: 0, sbc: 1.5, debt: 5.25, ke: 9.50, g: 4.00 };
+      const DEFAULTS = { gni: 9.5, bb: 0, sbc: 1.5, debt: 5.25, ke: 9.50, g: 4.00, rf: 5.04 };
       const state = {
         freq: 'annual',
         est: 'fe',
-        amznMode: 'post22', // DEFAULT: Post-2022 Only (hides & excludes pre-2022 AMZN completely)
+        regMode: 'excess',   // 'excess' (ROE - 10Y UST) | 'raw'
+        bsMode: 'sotp',      // 'sotp' (1.0x Net-of-DTL) | 'sotp30' (-30% stakes) | 'gaap'
+        leaseMode: 'on',     // 'on' (75% ASC 842 ramp + Hamada Ke) | 'off'
+        amznMode: 'post22',
         vis: { MSFT: true, GOOGL: true, AMZN: true, META: true },
         layers: { ols: true, pooled: true, gordon: true, proj: true },
         bandVis: { hist: true, spot: true, ols: true, pooled: true, gordon: true },
         ...DEFAULTS,
-        macro: window.__SEC2_MACRO || { presetLabel: 'Macro / Permitting Slowdown', cumCapex26_29: 3935, nopatPath: [-19.4, -50.8, -81.6, -100.6], exitCashROIC: 20.1 }
+        macro: window.__SEC2_MACRO || { presetLabel: 'Macro / Permitting Slowdown', cumCapex26_29: 3930, nopatPath: [-1.2, -31.1, -78.8, -101.1], exitCashROIC: 19.7 }
       };
 
       function el(tag, attrs, text) {
@@ -1740,13 +1897,21 @@
         return n;
       }
 
+      function xVal(p) {
+        if (state.regMode === 'excess') {
+          const rf = typeof p.rf === 'number' ? p.rf : (RF_HIST[Math.floor(p.y)] || state.rf);
+          return p.roe - rf;
+        }
+        return p.roe;
+      }
+
       function ols(pts) {
         const n = pts.length;
         if (n < 2) return { m: 0, b: pts[0] ? pts[0].pb : 5, r2: 0, n };
-        const mx = pts.reduce((s, p) => s + p.roe, 0) / n;
+        const mx = pts.reduce((s, p) => s + p.x, 0) / n;
         const my = pts.reduce((s, p) => s + p.pb, 0) / n;
         let num = 0, den = 0, tot = 0;
-        pts.forEach((p) => { const dx = p.roe - mx, dy = p.pb - my; num += dx * dy; den += dx * dx; tot += dy * dy; });
+        pts.forEach((p) => { const dx = p.x - mx, dy = p.pb - my; num += dx * dy; den += dx * dx; tot += dy * dy; });
         const m = den > 0 ? num / den : 0;
         const b = my - m * mx;
         const r2 = den > 0 && tot > 0 ? (num * num) / (den * tot) : 0;
@@ -1758,10 +1923,10 @@
         const means = {};
         Object.entries(mapPts).forEach(([t, pts]) => {
           if (!pts.length) return;
-          const mx = pts.reduce((s, p) => s + p.roe, 0) / pts.length;
+          const mx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
           const my = pts.reduce((s, p) => s + p.pb, 0) / pts.length;
           means[t] = { mx, my };
-          pts.forEach((p) => { num += (p.roe - mx) * (p.pb - my); den += (p.roe - mx) ** 2; n++; });
+          pts.forEach((p) => { num += (p.x - mx) * (p.pb - my); den += (p.x - mx) ** 2; n++; });
         });
         const m = den > 0 ? num / den : 0;
         const alphas = {};
@@ -1769,12 +1934,13 @@
         return { m, alphas, n };
       }
 
-      function gordonPB(roe) {
-        const spread = state.ke - state.g;
+      function gordonPB(roe, keOverride) {
+        const keUse = typeof keOverride === 'number' ? keOverride : state.ke;
+        const spread = keUse - state.g;
         const warnEl = document.getElementById('sec3-gordon-warn');
-        if (warnEl) warnEl.style.display = spread <= 0.5 ? 'block' : 'none';
+        if (warnEl && keOverride === undefined) warnEl.style.display = spread <= 0.5 ? 'block' : 'none';
         const denom = Math.max(0.5, spread);
-        return Math.max(0.5, (roe - state.g) / denom);
+        return Math.max(1.0, (roe - state.g) / denom);
       }
 
       function marker(shape, cx, cy, size, fill, stroke, sw) {
@@ -1791,112 +1957,165 @@
         return el('polygon', { points: pts.join(' '), fill, stroke, 'stroke-width': sw });
       }
 
+      function syncPresetHighlight() {
+        const isInst = state.regMode === 'excess' && state.bsMode === 'sotp' && state.leaseMode === 'on';
+        const isClassic = state.regMode === 'raw' && state.bsMode === 'gaap' && state.leaseMode === 'off';
+        const mi = document.getElementById('sec3-mode-inst');
+        const mc = document.getElementById('sec3-mode-classic');
+        if (mi) mi.classList.toggle('is-active', isInst);
+        if (mc) mc.classList.toggle('is-active', isClassic);
+      }
+
       function render() {
         const isAnn = state.freq === 'annual';
         const isPost22 = state.amznMode === 'post22';
-        const capexRatio = (state.macro.cumCapex26_29 || 3935) / 3935;
+        const isEx = state.regMode === 'excess';
+        const isSotp = state.bsMode !== 'gaap';
+        const stakeHc = state.bsMode === 'sotp30' ? 0.30 : 0.0;
+        const useLease = state.leaseMode === 'on';
+        const capexRatio = (state.macro.cumCapex26_29 || 3930) / 3930;
 
-        document.getElementById('sec3-sync-badge').textContent = `Synced from Sec 2: ${state.macro.presetLabel || 'Macro / Permitting Slowdown'}`;
+        // ASC 842 PV conversion factor at current marginal debt rate over 15-yr average lease term
+        const ibr = state.debt / 100;
+        const pvFactor = ibr > 0.001 ? (((1 - Math.pow(1 + ibr, -LEASE_TERM)) / ibr) / LEASE_TERM) : 1.0;
+
+        syncPresetHighlight();
+        document.getElementById('sec3-rf-micro').textContent = `10Y = ${state.rf.toFixed(2)}%`;
+        document.getElementById('sec3-sotp-micro').textContent = state.bsMode === 'gaap' ? 'GAAP Consolidated' : (state.bsMode === 'sotp30' ? 'Ex-Stakes (−30% HC)' : 'Ex-Stakes SOTP (1.0x)');
+        document.getElementById('sec3-lse-micro').textContent = useLease ? `75% ramp (PV ${(pvFactor * 100).toFixed(0)}%) + ΔKe` : 'Off (Pre-Lease)';
         document.getElementById('sec3-amzn-micro').textContent = isPost22 ? "Pre-'22 hidden & excluded" : "Pre-'22 shown as hollow △ & included";
-        document.getElementById('sec3-scatter-caption').innerHTML = `${isPost22 ? 'AMZN pre-2022 hidden &amp; excluded' : 'AMZN pre-2022 shown as hollow &Delta; &amp; included'} &middot; '26 spot &diams; &rarr; '29E target &#9733;`;
-        document.getElementById('sec3-th-pooled').textContent = `${state.est === 'fe' ? 'FE Panel OLS' : 'True Pooled OLS'}: 3-Yr Price Upside & Fair P/B`;
+        document.getElementById('sec3-scatter-caption').innerHTML = `${isEx ? 'X-axis: Excess ROE (ROE &minus; 10Y UST)' : 'X-axis: Raw GAAP ROE'} &middot; ${isSotp ? 'Ex-Stakes Op. ROE' : 'GAAP Consol. ROE'} &middot; '26 spot &diams; &rarr; '29E target &#9733;`;
+        document.getElementById('sec3-th-pooled').textContent = `${state.est === 'fe' ? 'FE Panel' : 'True Pooled'}${isEx ? ' (Ex-ROE)' : ''}: 3-Yr Upside & Fair P/B`;
         document.getElementById('sec3-band-pooled-lbl').textContent = state.est === 'fe' ? 'FE Panel Fair P/B' : 'True Pooled Fair P/B';
+        const lNote = document.getElementById('sec3-lease-note');
+        if (lNote) lNote.textContent = `15-yr avg term · PV factor ${(pvFactor * 100).toFixed(1)}% at ${state.debt.toFixed(2)}% IBR · Avoids double-counting Sec. 2 depreciation (models incremental after-tax financing + Hamada ΔKe)`;
 
-        // Build active observations strictly honoring Post-2022 AMZN exclusion
+        // Build active observations with x = ROE or Excess ROE (ROE - rf)
         const activeMap = {};
         COS.forEach((c) => {
           const raw = isAnn ? c.annual : c.quarterly;
-          activeMap[c.t] = (c.t === 'AMZN' && isPost22) ? raw.filter((p) => p.y >= 2022) : raw;
+          const filtered = (c.t === 'AMZN' && isPost22) ? raw.filter((p) => p.y >= 2022) : raw;
+          activeMap[c.t] = filtered.map((p) => ({ ...p, x: xVal(p) }));
         });
 
         const totalN = COS.reduce((s, c) => s + activeMap[c.t].length, 0);
         document.getElementById('sec3-n-badge').textContent = `N=${totalN}`;
         document.getElementById('sec3-freq-ann').textContent = `Annual (FY16–25, N=${isPost22 ? 34 : 40})`;
 
-        // Live regressions (ALL firms in active sample)
+        // Live regressions
         const coReg = {};
         COS.forEach((c) => { coReg[c.t] = ols(activeMap[c.t]); });
         const fe = fePanel(activeMap);
         const pooledAllPts = COS.flatMap((c) => activeMap[c.t]);
         const tp = ols(pooledAllPts);
 
-        // 3-Year balance-sheet roll-forward (2026 -> End-of-2029, Clean-Core NI + Live Sec 2 AI NOPAT drag)
+        // 3-Year balance-sheet roll-forward (2026 -> End-of-2029)
         const nopatPath = (state.macro && Array.isArray(state.macro.nopatPath) && state.macro.nopatPath.length >= 4)
           ? state.macro.nopatPath
-          : [-19.4, -50.8, -81.6, -100.6];
+          : [-1.2, -31.1, -78.8, -101.1];
+        const lseRamp = [0.25, 0.50, 0.75]; // 2027, 2028, 2029 commencement share
+
         const results = COS.map((c) => {
           const capex4 = c.baseCapex26_29 * capexRatio;
-          let eq = c.eq26, debt = c.debt26, shares = 1.0, niLeg = c.coreNI, ni = c.coreNI, roe29 = c.ttmROE;
+          const opEq0 = c.eq26 - (c.netStakes || 0);
+          const eq0 = isSotp ? opEq0 : c.eq26;
+          const spotPBDisp = isSotp ? ((c.mktCap - (c.netStakes || 0)) / opEq0) : c.spotPB;
+          const unstartedPV = (c.unstartedLeases || 0) * pvFactor;
+          const totPvObl = c.debt26 + (c.onBsLeases || 0) + unstartedPV + (c.jvRvg || 0);
+          const bridgeDebt = c.debt26 + capex4 * 0.15;
+
+          let eq = eq0, debt = c.debt26, shares = 1.0, niLeg = c.coreNI, ni = c.coreNI, roe29 = c.ttmROE;
+          let fy29LeaseDrag = 0;
           for (let yr = 0; yr < 3; yr++) {
             niLeg = niLeg * (1 + state.gni / 100);
-            const intExp = Math.max(0, debt - c.debt26) * (state.debt / 100) * 0.82;
+            const rateShock = ((state.debt - 5.25) / 100) * (1 - 0.21) * bridgeDebt;
             const incAiDrag = (nopatPath[yr + 1] - nopatPath[0]) * 0.71 * (c.capexShare || 0.25);
-            ni = Math.max(12, niLeg + incAiDrag - intExp);
+            const lseDrag = useLease ? -(unstartedPV * lseRamp[yr] * ibr * (1 - 0.21)) : 0;
+            if (yr === 2) fy29LeaseDrag = lseDrag;
+            ni = Math.max(12, niLeg + incAiDrag - rateShock + lseDrag);
             const div = ni * (c.divRate || 0);
-            const fcf = ni + capex4 * 0.068 - capex4 / 3.35 - div;
-            const buyback = Math.max(0, fcf) * (state.bb / 100);
-            debt += Math.max(0, -fcf + buyback * 0.12);
+            const fcf = Math.max(0, ni - div);
+            const buyback = fcf * (state.bb / 100);
+            const capexDeficit = Math.max(0, (capex4 / 4.0) - (ni + capex4 * 0.11));
+            debt += capexDeficit + buyback * 0.15;
             const eqNext = eq + ni - div - buyback;
             const avgEq = 0.5 * (eq + eqNext);
             roe29 = Math.max(6, Math.min(54, (ni / avgEq) * 100));
             shares = shares * (1 + state.sbc / 100) * Math.max(0.84, 1 - buyback / c.mktCap);
             eq = eqNext;
           }
-          const bvpsMult = (eq / c.eq26) / shares;
+          const bvpsMult = (eq / eq0) / shares;
           const bvpsGrowthPct = (bvpsMult - 1) * 100;
+          const stakesVal29 = isSotp ? (c.netStakes || 0) * (1 - stakeHc) : 0;
 
+          // Hamada incremental Ke from newly commenced leases + JV RVG
+          const erp = Math.max(2.0, state.ke - state.rf);
+          const fy29LsePV = unstartedPV * 0.75;
+          const incLev = (fy29LsePV + (c.jvRvg || 0)) / c.mktCap;
+          const dKePct = useLease ? (erp * (1 - 0.21) * incLev) : 0;
+          const keAdj = state.ke + dKePct;
+
+          const x29 = isEx ? (roe29 - state.rf) : roe29;
           const reg = coReg[c.t];
-          const olsPB = Math.max(0.5, reg.m * roe29 + reg.b);
-          const pooledPB = Math.max(0.5, state.est === 'fe' ? fe.m * roe29 + fe.alphas[c.t] : tp.m * roe29 + tp.b);
-          const gordPB = gordonPB(roe29);
+          const olsPB = Math.max(0.5, reg.m * x29 + reg.b);
+          const pooledPB = Math.max(0.5, state.est === 'fe' ? fe.m * x29 + fe.alphas[c.t] : tp.m * x29 + tp.b);
+          const gordPB = gordonPB(roe29, keAdj);
 
           const ret = (fairPB) => {
-            const priceMult = (fairPB / c.spotPB) * bvpsMult;
+            const fairMCap29 = fairPB * eq + stakesVal29;
+            const priceMult = (fairMCap29 / shares) / c.mktCap;
             return {
               fairPB,
-              rerate: (fairPB / c.spotPB - 1) * 100,
+              rerate: (fairPB / spotPBDisp - 1) * 100,
               upside: (priceMult - 1) * 100,
               cagr: (Math.pow(Math.max(0.01, priceMult), 1 / 3) - 1) * 100
             };
           };
 
           const pbs = activeMap[c.t].map((p) => p.pb);
-          const impRoe = reg.m > 0.001 ? ((c.spotPB - reg.b) / reg.m) : null;
+          const impX = reg.m > 0.001 ? ((spotPBDisp - reg.b) / reg.m) : null;
+          const impRoe = impX !== null ? (isEx ? impX + state.rf : impX) : null;
+          const spotROEPlot = isSotp ? (c.coreNI / opEq0) * 100 : (c.t === 'GOOGL' ? 24.0 : c.ttmROE);
           return {
-            c, capex4, debtAdd: debt - c.debt26, bvpsGrowthPct, roe29, dRoe: roe29 - c.ttmROE, impRoe,
-            ols: ret(olsPB), pooled: ret(pooledPB), gordon: ret(gordPB),
+            c, capex4, debtAdd: debt - c.debt26, bvpsGrowthPct, roe29, dRoe: roe29 - spotROEPlot,
+            spotROEPlot, spotPBDisp, eq0, opEq0, unstartedPV, totPvObl, fy29LsePV, fy29LeaseDrag, dKeBps: dKePct * 100,
+            x29, impRoe, ols: ret(olsPB), pooled: ret(pooledPB), gordon: ret(gordPB),
             histMin: Math.min(...pbs), histMax: Math.max(...pbs)
           };
         });
 
+        // Trigger Gordon guard indicator against base Ke
+        gordonPB(20);
+
         // 5-Card Dynamic Equation Strip
+        const xSym = isEx ? '(ROE−r<sub>f</sub>)' : 'ROE';
         document.getElementById('sec3-eq-strip').innerHTML = COS.map((c) => {
           const r = coReg[c.t];
           return `<div class="eq-card" style="border-top:2px solid ${c.color};">
             <div class="eq-head" style="color:${c.color};"><span>${c.t} OLS</span><span style="color:#94a3b8;">R&sup2;=${r.r2.toFixed(2)}</span></div>
-            <div class="eq-body">P/B = ${r.m.toFixed(3)}&middot;ROE ${r.b >= 0 ? '+' : '−'} ${Math.abs(r.b).toFixed(2)}</div>
+            <div class="eq-body">P/B = ${r.m.toFixed(3)}&middot;${xSym} ${r.b >= 0 ? '+' : '−'} ${Math.abs(r.b).toFixed(2)}</div>
             <div class="eq-foot">n=${r.n} active obs</div>
           </div>`;
         }).join('') + (state.est === 'fe'
-          ? `<div class="eq-card" style="border-top:2px solid #facc15;"><div class="eq-head" style="color:#facc15;"><span>FE Panel OLS</span><span style="color:#94a3b8;">N=${totalN}</span></div><div class="eq-body">P/B = ${fe.m.toFixed(3)}&middot;ROE + &alpha;<sub>i</sub></div><div class="eq-foot">Within-company slope</div></div>`
-          : `<div class="eq-card" style="border-top:2px solid #facc15;"><div class="eq-head" style="color:#facc15;"><span>True Pooled OLS</span><span style="color:#94a3b8;">R&sup2;=${tp.r2.toFixed(2)}</span></div><div class="eq-body">P/B = ${tp.m.toFixed(3)}&middot;ROE ${tp.b >= 0 ? '+' : '−'} ${Math.abs(tp.b).toFixed(2)}</div><div class="eq-foot">Single intercept (N=${totalN})</div></div>`);
+          ? `<div class="eq-card" style="border-top:2px solid #facc15;"><div class="eq-head" style="color:#facc15;"><span>FE Panel OLS</span><span style="color:#94a3b8;">N=${totalN}</span></div><div class="eq-body">P/B = ${fe.m.toFixed(3)}&middot;${xSym} + &alpha;<sub>i</sub></div><div class="eq-foot">Within-company slope</div></div>`
+          : `<div class="eq-card" style="border-top:2px solid #facc15;"><div class="eq-head" style="color:#facc15;"><span>True Pooled OLS</span><span style="color:#94a3b8;">R&sup2;=${tp.r2.toFixed(2)}</span></div><div class="eq-body">P/B = ${tp.m.toFixed(3)}&middot;${xSym} ${tp.b >= 0 ? '+' : '−'} ${Math.abs(tp.b).toFixed(2)}</div><div class="eq-foot">Single intercept (N=${totalN})</div></div>`);
 
-        // ---- SCATTER PLOT SVG (Option 1 Bounded Lines + UPGRADE 1 Pre-2022 AMZN Omission) ----
+        // ---- SCATTER PLOT SVG ----
         const sSvg = document.getElementById('sec3-svg-scatter');
         sSvg.innerHTML = '';
         const SW = 1120, SH = 420, sml = 58, smr = 28, smt = 22, smb = 44;
         const spw = SW - sml - smr, sph = SH - smt - smb;
         const visRes = results.filter((r) => state.vis[r.c.t]);
 
-        // Axis domain strictly uses visible ACTIVE observations + spot + FY29E (pre-2022 AMZN completely excluded in Post-2022!)
         const domainPts = [];
         visRes.forEach((r) => {
-          activeMap[r.c.t].forEach((p) => domainPts.push(p));
-          domainPts.push({ roe: r.c.ttmROE, pb: r.c.spotPB });
-          if (state.layers.proj) domainPts.push({ roe: r.roe29, pb: r.ols.fairPB });
+          activeMap[r.c.t].forEach((p) => domainPts.push({ x: p.x, pb: p.pb }));
+          const spotX = isEx ? (r.spotROEPlot - state.rf) : r.spotROEPlot;
+          domainPts.push({ x: spotX, pb: r.spotPBDisp });
+          if (state.layers.proj) domainPts.push({ x: r.x29, pb: r.ols.fairPB });
         });
-        const minX = domainPts.length ? Math.floor(Math.min(...domainPts.map((p) => p.roe), 0) / 5) * 5 : 0;
-        const maxX = domainPts.length ? Math.ceil(Math.max(...domainPts.map((p) => p.roe), 45) / 5) * 5 + 2 : 50;
+        const minX = domainPts.length ? Math.floor(Math.min(...domainPts.map((p) => p.x), 0) / 5) * 5 : 0;
+        const maxX = domainPts.length ? Math.ceil(Math.max(...domainPts.map((p) => p.x), 42) / 5) * 5 + 2 : 50;
         const maxY = domainPts.length ? Math.ceil(Math.max(...domainPts.map((p) => p.pb), 10) / 2) * 2 + 1 : 22;
         const xS = (v) => sml + ((v - minX) / (maxX - minX)) * spw;
         const yS = (v) => smt + ((maxY - v) / maxY) * sph;
@@ -1918,24 +2137,24 @@
           sSvg.appendChild(el('line', { x1: sml, x2: SW - smr, y1: py, y2: py, stroke: '#1e293b', 'stroke-dasharray': '3,3' }));
           sSvg.appendChild(el('text', { x: sml - 10, y: py + 4, 'text-anchor': 'end', fill: '#94a3b8', 'font-size': 10.5 }, `${gy}x`));
         }
-        sSvg.appendChild(el('text', { x: sml + spw / 2, y: SH - 8, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-size': 12, 'font-weight': 600 }, 'GAAP ROE (%)'));
-        sSvg.appendChild(el('text', { x: 16, y: smt + sph / 2, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-size': 12, 'font-weight': 600, transform: `rotate(-90 16 ${smt + sph / 2})` }, 'Price / Book (x)'));
+        sSvg.appendChild(el('text', { x: sml + spw / 2, y: SH - 8, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-size': 12, 'font-weight': 600 }, isEx ? `Excess ROE: ROE − 10Y UST (%)  [Spot 10Y = ${state.rf.toFixed(2)}%]` : 'GAAP / Operating ROE (%)'));
+        sSvg.appendChild(el('text', { x: 16, y: smt + sph / 2, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-size': 12, 'font-weight': 600, transform: `rotate(-90 16 ${smt + sph / 2})` }, isSotp ? 'Operating Price / Book (x)' : 'Price / Book (x)'));
 
         const plotG = el('g', { 'clip-path': 'url(#s3-sc-clip)' });
 
-        // Union ROE range for True Pooled OLS & Gordon Floor Curve
-        const unionRoes = [];
+        const unionXs = [];
         visRes.forEach((r) => {
-          activeMap[r.c.t].forEach((p) => unionRoes.push(p.roe));
-          unionRoes.push(r.roe29);
+          activeMap[r.c.t].forEach((p) => unionXs.push(p.x));
+          unionXs.push(r.x29);
         });
-        if (unionRoes.length >= 2) {
-          const uMin = Math.min(...unionRoes), uMax = Math.max(...unionRoes);
+        if (unionXs.length >= 2) {
+          const uMin = Math.min(...unionXs), uMax = Math.max(...unionXs);
           if (state.layers.gordon) {
             const pts = [];
             for (let i = 0; i <= 36; i++) {
-              const rx = uMin + ((uMax - uMin) * i) / 36;
-              pts.push(`${xS(rx).toFixed(1)},${yS(gordonPB(rx)).toFixed(1)}`);
+              const xv = uMin + ((uMax - uMin) * i) / 36;
+              const roeForG = isEx ? (xv + state.rf) : xv;
+              pts.push(`${xS(xv).toFixed(1)},${yS(gordonPB(roeForG)).toFixed(1)}`);
             }
             plotG.appendChild(el('polyline', { points: pts.join(' '), fill: 'none', stroke: '#34d399', 'stroke-width': 2, 'stroke-dasharray': '5,4' }));
           }
@@ -1944,12 +2163,11 @@
           }
         }
 
-        // Per-company Option 1 bounded lines & observations
         visRes.forEach((r) => {
           const c = r.c;
           const pts = activeMap[c.t];
-          const obsRoes = pts.map((p) => p.roe);
-          const x0 = Math.min(...obsRoes, r.roe29), x1 = Math.max(...obsRoes, r.roe29);
+          const obsXs = pts.map((p) => p.x);
+          const x0 = Math.min(...obsXs, r.x29), x1 = Math.max(...obsXs, r.x29);
           const reg = coReg[c.t];
 
           if (state.layers.ols) {
@@ -1961,38 +2179,38 @@
 
           pts.forEach((p) => {
             const isHollowAmznPre22 = (c.t === 'AMZN' && !isPost22 && p.y < 2022);
-            const mk = marker(c.shape, xS(p.roe), yS(p.pb), isHollowAmznPre22 ? 4.8 : 4.5, isHollowAmznPre22 ? 'none' : c.color, isHollowAmznPre22 ? c.color : '#0b101d', isHollowAmznPre22 ? 1.6 : 1);
+            const mk = marker(c.shape, xS(p.x), yS(p.pb), isHollowAmznPre22 ? 4.8 : 4.5, isHollowAmznPre22 ? 'none' : c.color, isHollowAmznPre22 ? c.color : '#0b101d', isHollowAmznPre22 ? 1.6 : 1);
             mk.style.cursor = 'pointer';
-            mk.addEventListener('mousemove', (e) => tip.show(e, `<strong>${c.t} ${p.lbl || ('FY' + String(p.y).slice(2))}${isHollowAmznPre22 ? ' (Pre-2022 Regime)' : ''}</strong><br>ROE: ${p.roe.toFixed(1)}% &middot; P/B: ${p.pb.toFixed(2)}x`));
+            mk.addEventListener('mousemove', (e) => tip.show(e, `<strong>${c.t} ${p.lbl || ('FY' + String(p.y).slice(2))}${isHollowAmznPre22 ? ' (Pre-2022)' : ''}</strong><br>ROE: ${p.roe.toFixed(1)}%${isEx ? ` (Ex-ROE: ${p.x.toFixed(1)}%)` : ''} &middot; P/B: ${p.pb.toFixed(2)}x`));
             mk.addEventListener('mouseleave', () => tip.hide());
             plotG.appendChild(mk);
           });
 
-          // Spot '26 marker
-          const m26 = marker('diamond', xS(c.ttmROE), yS(c.spotPB), 6.2, c.color, '#f8fafc', 1.8);
+          const spotX = isEx ? (r.spotROEPlot - state.rf) : r.spotROEPlot;
+          const m26 = marker('diamond', xS(spotX), yS(r.spotPBDisp), 6.2, c.color, '#f8fafc', 1.8);
           m26.style.cursor = 'pointer';
-          m26.addEventListener('mousemove', (e) => tip.show(e, `<strong>${c.t} Dec '26 Spot</strong><br>TTM ROE: ${c.ttmROE.toFixed(1)}% &middot; Spot P/B: ${c.spotPB.toFixed(2)}x`));
+          m26.addEventListener('mousemove', (e) => tip.show(e, `<strong>${c.t} Dec '26 Spot (${isSotp ? 'Op. Basis' : 'GAAP'})</strong><br>ROE: ${r.spotROEPlot.toFixed(1)}% &middot; Spot P/B: ${r.spotPBDisp.toFixed(2)}x`));
           m26.addEventListener('mouseleave', () => tip.hide());
           plotG.appendChild(m26);
 
           if (state.layers.proj) {
-            plotG.appendChild(el('line', { x1: xS(c.ttmROE), y1: yS(c.spotPB), x2: xS(r.roe29), y2: yS(r.ols.fairPB), stroke: c.color, 'stroke-width': 1.4, 'stroke-dasharray': '3,3', opacity: 0.85 }));
-            const star = marker('star', xS(r.roe29), yS(r.ols.fairPB), 6.2, c.color, '#f8fafc', 1.3);
+            plotG.appendChild(el('line', { x1: xS(spotX), y1: yS(r.spotPBDisp), x2: xS(r.x29), y2: yS(r.ols.fairPB), stroke: c.color, 'stroke-width': 1.4, 'stroke-dasharray': '3,3', opacity: 0.85 }));
+            const star = marker('star', xS(r.x29), yS(r.ols.fairPB), 6.2, c.color, '#f8fafc', 1.3);
             star.style.cursor = 'pointer';
-            star.addEventListener('mousemove', (e) => tip.show(e, `<strong>${c.t} FY29E Target (Co. OLS)</strong><br>ROE: ${r.roe29.toFixed(1)}% &middot; Fair P/B: ${r.ols.fairPB.toFixed(2)}x<br><span style="color:${r.ols.upside >= 0 ? '#34d399' : '#fb7185'};font-weight:700;">${r.ols.upside >= 0 ? '+' : ''}${r.ols.upside.toFixed(1)}% (${r.ols.cagr >= 0 ? '+' : ''}${r.ols.cagr.toFixed(1)}%/yr)</span>`));
+            star.addEventListener('mousemove', (e) => tip.show(e, `<strong>${c.t} FY29E Target (${isEx ? 'Excess-ROE OLS' : 'Co. OLS'})</strong><br>FY29E ROE: ${r.roe29.toFixed(1)}% &middot; Fair ${isSotp ? 'Op. ' : ''}P/B: ${r.ols.fairPB.toFixed(2)}x<br><span style="color:${r.ols.upside >= 0 ? '#34d399' : '#fb7185'};font-weight:700;">${r.ols.upside >= 0 ? '+' : ''}${r.ols.upside.toFixed(1)}% (${r.ols.cagr >= 0 ? '+' : ''}${r.ols.cagr.toFixed(1)}%/yr)</span>`));
             star.addEventListener('mouseleave', () => tip.hide());
             plotG.appendChild(star);
           }
         });
         sSvg.appendChild(plotG);
 
-        // ---- chartValBand (Option 2: Horizontal 9px bars, 0x-based axis, Hover-Only) ----
+        // ---- chartValBand ----
         const bSvg = document.getElementById('chartValBand');
         bSvg.innerHTML = '';
         const BW = 1120, BH = 260, bml = 82, bmr = 30, bmt = 16, bmb = 38;
         const bpw = BW - bml - bmr, bph = BH - bmt - bmb;
         let maxPB = 10;
-        results.forEach((r) => { maxPB = Math.max(maxPB, r.histMax, r.c.spotPB, r.ols.fairPB, r.pooled.fairPB, r.gordon.fairPB); });
+        results.forEach((r) => { maxPB = Math.max(maxPB, r.histMax, r.spotPBDisp, r.ols.fairPB, r.pooled.fairPB, r.gordon.fairPB); });
         const bMaxX = Math.ceil((maxPB + 1) / 2) * 2;
         const bxS = (v) => bml + (Math.max(0, v) / bMaxX) * bpw;
 
@@ -2010,9 +2228,9 @@
 
           const showRow = (e) => tip.show(e,
             `<strong style="color:${r.c.color};">${r.c.name} (${r.c.t})</strong><br>` +
-            `Active Window: <b>${isAnn ? 'FY16–25' : "Q1'16–Q3'26"}${r.c.t === 'AMZN' && isPost22 ? " (Post-'22)" : ''}</b><br>` +
+            `Mode: <b>${isEx ? 'Excess ROE' : 'Raw ROE'} &middot; ${isSotp ? 'Ex-Stakes SOTP' : 'GAAP'} &middot; ${useLease ? 'ASC 842 On' : 'Pre-Lease'}</b><br>` +
             `Hist. Min–Max P/B: <b>${r.histMin.toFixed(2)}x – ${r.histMax.toFixed(2)}x</b><br>` +
-            `Current P/B (Dec '26): <b>${r.c.spotPB.toFixed(2)}x</b><br>` +
+            `Spot ${isSotp ? 'Op. ' : ''}P/B: <b>${r.spotPBDisp.toFixed(2)}x</b><br>` +
             `Co. OLS: <b>${r.ols.fairPB.toFixed(2)}x</b> (${r.ols.upside >= 0 ? '+' : ''}${r.ols.upside.toFixed(1)}% / ${r.ols.cagr >= 0 ? '+' : ''}${r.ols.cagr.toFixed(1)}%/yr)<br>` +
             `${state.est === 'fe' ? 'FE Panel' : 'True Pooled'}: <b>${r.pooled.fairPB.toFixed(2)}x</b> (${r.pooled.upside >= 0 ? '+' : ''}${r.pooled.upside.toFixed(1)}%)<br>` +
             `Gordon Floor: <b>${r.gordon.fairPB.toFixed(2)}x</b> (${r.gordon.upside >= 0 ? '+' : ''}${r.gordon.upside.toFixed(1)}%)`
@@ -2025,7 +2243,7 @@
             bSvg.appendChild(bar);
           }
           if (state.bandVis.spot) {
-            const mk = marker('diamond', bxS(r.c.spotPB), cy, 6, '#22d3ee', '#f8fafc', 1.6);
+            const mk = marker('diamond', bxS(r.spotPBDisp), cy, 6, '#22d3ee', '#f8fafc', 1.6);
             mk.style.cursor = 'pointer'; mk.addEventListener('mousemove', showRow); mk.addEventListener('mouseleave', () => tip.hide());
             bSvg.appendChild(mk);
           }
@@ -2049,22 +2267,21 @@
         // ---- Consolidated 8-Column End-of-2029 Valuation Matrix ----
         const mCell = (m) => `<td>
           <div style="font-weight:700;color:${m.upside >= 0 ? 'var(--emerald)' : 'var(--rose)'};">${m.upside >= 0 ? '+' : ''}${m.upside.toFixed(1)}% (${m.cagr >= 0 ? '+' : ''}${m.cagr.toFixed(1)}%/yr)</div>
-          <div style="font-size:10px;color:#94a3b8;">Fair ${m.fairPB.toFixed(2)}x &middot; ${m.rerate >= 0 ? '+' : ''}${m.rerate.toFixed(1)}%</div>
+          <div style="font-size:10px;color:#94a3b8;">Fair ${m.fairPB.toFixed(2)}x${isSotp ? ' op.' : ''} &middot; ${m.rerate >= 0 ? '+' : ''}${m.rerate.toFixed(1)}%</div>
         </td>`;
 
         document.getElementById('sec3-matrix-body').innerHTML = results.map((r) => `
           <tr>
             <td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${r.c.color};margin-right:7px;"></span><strong>${r.c.name}</strong> <span style="color:#94a3b8;">(${r.c.t} &middot; $${r.c.mktCap.toLocaleString()}B)</span>${r.c.note ? `<div style="font-size:10px;color:#64748b;">${r.c.note}</div>` : ''}</td>
-            <td><strong>${r.c.spotPB.toFixed(2)}x</strong><div style="font-size:10px;color:#94a3b8;">Eq $${r.c.eq26.toFixed(1)}B${r.impRoe !== null ? ' &middot; Impl ' + r.impRoe.toFixed(1) + '%' : ''}</div></td>
-            <td>$${Math.round(r.capex4)}B<div style="font-size:10px;color:${r.debtAdd > 1 ? 'var(--rose)' : 'var(--emerald)'};">${r.debtAdd > 1 ? '+$' + Math.round(r.debtAdd) + 'B Debt' : 'Self-Funded'}</div></td>
+            <td><strong>${r.spotPBDisp.toFixed(2)}x</strong>${isSotp && r.c.netStakes > 0 ? ' <span style="font-size:9.5px;color:var(--emerald);">op</span>' : ''}<div style="font-size:10px;color:#94a3b8;">${isSotp ? 'OpEq' : 'Eq'} $${r.eq0.toFixed(1)}B${r.impRoe !== null ? ' &middot; Impl ' + r.impRoe.toFixed(1) + '%' : ''}</div></td>
+            <td>$${Math.round(r.capex4)}B<div style="font-size:10px;color:${useLease ? 'var(--amber)' : (r.debtAdd > 1 ? 'var(--rose)' : 'var(--emerald)')};">${useLease ? 'LseDrag −$' + Math.abs(r.fy29LeaseDrag).toFixed(1) + 'B/yr' : (r.debtAdd > 1 ? '+$' + Math.round(r.debtAdd) + 'B Debt' : 'Self-Funded')}</div></td>
             <td style="font-weight:700;color:${r.bvpsGrowthPct >= 0 ? 'var(--emerald)' : 'var(--rose)'};">${r.bvpsGrowthPct >= 0 ? '+' : ''}${r.bvpsGrowthPct.toFixed(1)}%</td>
-            <td>${r.c.ttmROE.toFixed(1)}% &rarr; <strong>${r.roe29.toFixed(1)}%</strong> <span class="${r.dRoe >= 0 ? 'pos' : 'neg'}">(${r.dRoe >= 0 ? '+' : ''}${r.dRoe.toFixed(1)})</span></td>
+            <td>${r.spotROEPlot.toFixed(1)}% &rarr; <strong>${r.roe29.toFixed(1)}%</strong> <span class="${r.dRoe >= 0 ? 'pos' : 'neg'}">(${r.dRoe >= 0 ? '+' : ''}${r.dRoe.toFixed(1)})</span></td>
             ${mCell(r.ols)}
             ${mCell(r.pooled)}
             ${mCell(r.gordon)}
           </tr>`).join('');
 
-        // Big 4 Market-Cap-Weighted Footer
         const totM = results.reduce((s, r) => s + r.c.mktCap, 0);
         const w = (fn) => results.reduce((s, r) => s + fn(r) * (r.c.mktCap / totM), 0);
         const cagr3 = (u) => (Math.pow(Math.max(0.01, 1 + u / 100), 1 / 3) - 1) * 100;
@@ -2072,12 +2289,52 @@
         const fCell = (u) => `<td style="color:${u >= 0 ? 'var(--emerald)' : 'var(--rose)'};">${u >= 0 ? '+' : ''}${u.toFixed(1)}% (${cagr3(u) >= 0 ? '+' : ''}${cagr3(u).toFixed(1)}%/yr)</td>`;
         document.getElementById('sec3-matrix-foot').innerHTML = `<tr>
           <td>Big 4 Mkt-Cap-Weighted ($${totM.toLocaleString()}B)</td>
-          <td>${w((r) => r.c.spotPB).toFixed(2)}x</td>
+          <td>${w((r) => r.spotPBDisp).toFixed(2)}x</td>
           <td>$${Math.round(results.reduce((s, r) => s + r.capex4, 0)).toLocaleString()}B</td>
           <td>+${w((r) => r.bvpsGrowthPct).toFixed(1)}%</td>
-          <td>${w((r) => r.c.ttmROE).toFixed(1)}% &rarr; ${w((r) => r.roe29).toFixed(1)}%</td>
+          <td>${w((r) => r.spotROEPlot).toFixed(1)}% &rarr; ${w((r) => r.roe29).toFixed(1)}%</td>
           ${fCell(wO)}${fCell(wP)}${fCell(wG)}
         </tr>`;
+
+        // ---- ASC 842 Credit & Leverage Table ----
+        const lBody = document.getElementById('sec3-lease-body');
+        const lFoot = document.getElementById('sec3-lease-foot');
+        if (lBody && lFoot) {
+          let tDebt = 0, tOn = 0, tUnNom = 0, tUnPV = 0, tRvg = 0, tAll = 0, tDrag = 0;
+          lBody.innerHTML = results.map((r) => {
+            const c = r.c;
+            const repDE = c.debt26 / c.eq26;
+            const adjDE = r.totPvObl / r.opEq0;
+            const adjOcf = r.totPvObl / (c.ttmOcf || 150);
+            const fy29Drag = -(r.unstartedPV * 0.75 * ibr * (1 - 0.21));
+            const erpNow = Math.max(2.0, state.ke - state.rf);
+            const dKeBp = erpNow * (1 - 0.21) * ((r.unstartedPV * 0.75 + (c.jvRvg || 0)) / c.mktCap) * 100;
+            tDebt += c.debt26; tOn += (c.onBsLeases || 0); tUnNom += (c.unstartedLeases || 0);
+            tUnPV += r.unstartedPV; tRvg += (c.jvRvg || 0); tAll += r.totPvObl; tDrag += fy29Drag;
+            return `<tr>
+              <td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${c.color};margin-right:7px;"></span><strong>${c.name}</strong> (${c.t})</td>
+              <td>$${c.debt26.toFixed(1)}B</td>
+              <td>$${(c.onBsLeases || 0).toFixed(1)}B</td>
+              <td>$${(c.unstartedLeases || 0).toFixed(1)}B &rarr; <strong>$${r.unstartedPV.toFixed(1)}B</strong></td>
+              <td class="${(c.jvRvg || 0) > 0 ? 'warn-txt' : ''}">${(c.jvRvg || 0) > 0 ? '$' + c.jvRvg.toFixed(1) + 'B' : '—'}</td>
+              <td><strong>$${r.totPvObl.toFixed(1)}B</strong></td>
+              <td>${repDE.toFixed(2)}x &rarr; <strong class="${adjDE >= 1.0 ? 'neg' : (adjDE >= 0.75 ? 'warn-txt' : 'pos')}">${adjDE.toFixed(2)}x</strong></td>
+              <td class="${adjOcf >= 2.5 ? 'neg' : (adjOcf >= 1.8 ? 'warn-txt' : 'pos')}"><strong>${adjOcf.toFixed(2)}x</strong></td>
+              <td class="neg">−$${Math.abs(fy29Drag).toFixed(1)}B/yr <span style="color:#94a3b8;">(+${Math.round(dKeBp)}bp Ke)</span></td>
+            </tr>`;
+          }).join('');
+          lFoot.innerHTML = `<tr>
+            <td>Big 4 Total (Excl. Oracle $288B Unstarted)</td>
+            <td>$${tDebt.toFixed(1)}B</td>
+            <td>$${tOn.toFixed(1)}B</td>
+            <td>$${tUnNom.toFixed(1)}B &rarr; $${tUnPV.toFixed(1)}B</td>
+            <td>$${tRvg.toFixed(1)}B</td>
+            <td>$${tAll.toFixed(1)}B ($${(tAll / 1000).toFixed(2)}T)</td>
+            <td>${(tAll / results.reduce((s, r) => s + r.opEq0, 0)).toFixed(2)}x OpEq</td>
+            <td>${(tAll / results.reduce((s, r) => s + (r.c.ttmOcf || 150), 0)).toFixed(2)}x OCF</td>
+            <td class="neg">−$${Math.abs(tDrag).toFixed(1)}B/yr FY29E</td>
+          </tr>`;
+        }
       }
 
       // Bindings
@@ -2089,6 +2346,35 @@
       bindPair('sec3-freq-ann', 'sec3-freq-qtr', (v) => { state.freq = v ? 'annual' : 'quarterly'; });
       bindPair('sec3-est-fe', 'sec3-est-pooled', (v) => { state.est = v ? 'fe' : 'pooled'; });
       bindPair('sec3-amzn-post', 'sec3-amzn-full', (v) => { state.amznMode = v ? 'post22' : 'full10'; });
+      bindPair('sec3-reg-ex', 'sec3-reg-raw', (v) => { state.regMode = v ? 'excess' : 'raw'; });
+      bindPair('sec3-lse-on', 'sec3-lse-off', (v) => { state.leaseMode = v ? 'on' : 'off'; });
+
+      const bsBtns = [
+        [document.getElementById('sec3-bs-sotp'), 'sotp'],
+        [document.getElementById('sec3-bs-sotphc'), 'sotp30'],
+        [document.getElementById('sec3-bs-gaap'), 'gaap']
+      ];
+      bsBtns.forEach(([btn, mode]) => {
+        btn.addEventListener('click', () => {
+          state.bsMode = mode;
+          bsBtns.forEach(([b]) => b.classList.toggle('is-active', b === btn));
+          render();
+        });
+      });
+
+      function applyModePreset(inst) {
+        state.regMode = inst ? 'excess' : 'raw';
+        state.bsMode = inst ? 'sotp' : 'gaap';
+        state.leaseMode = inst ? 'on' : 'off';
+        document.getElementById('sec3-reg-ex').classList.toggle('is-active', inst);
+        document.getElementById('sec3-reg-raw').classList.toggle('is-active', !inst);
+        bsBtns.forEach(([b, m]) => b.classList.toggle('is-active', m === state.bsMode));
+        document.getElementById('sec3-lse-on').classList.toggle('is-active', inst);
+        document.getElementById('sec3-lse-off').classList.toggle('is-active', !inst);
+        render();
+      }
+      document.getElementById('sec3-mode-inst').addEventListener('click', () => applyModePreset(true));
+      document.getElementById('sec3-mode-classic').addEventListener('click', () => applyModePreset(false));
 
       document.querySelectorAll('#sec3-co-pills .pill').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2132,7 +2418,8 @@
         ['sec3-s-sbc', 'sec3-v-sbc', 'sbc', '%', 1],
         ['sec3-s-debt', 'sec3-v-debt', 'debt', '%', 2],
         ['sec3-s-ke', 'sec3-v-ke', 'ke', '%', 2],
-        ['sec3-s-g', 'sec3-v-g', 'g', '%', 2]
+        ['sec3-s-g', 'sec3-v-g', 'g', '%', 2],
+        ['sec3-s-rf', 'sec3-v-rf', 'rf', '%', 2]
       ].forEach(([sid, vid, key, suf, dec]) => {
         document.getElementById(sid).addEventListener('input', (e) => {
           state[key] = parseFloat(e.target.value);
@@ -2153,6 +2440,7 @@
         document.getElementById('sec3-s-debt').value = DEFAULTS.debt; document.getElementById('sec3-v-debt').textContent = '5.25%';
         document.getElementById('sec3-s-ke').value = DEFAULTS.ke; document.getElementById('sec3-v-ke').textContent = '9.50%';
         document.getElementById('sec3-s-g').value = DEFAULTS.g; document.getElementById('sec3-v-g').textContent = '4.00%';
+        document.getElementById('sec3-s-rf').value = DEFAULTS.rf; document.getElementById('sec3-v-rf').textContent = '5.04%';
         document.getElementById('sec3-freq-ann').classList.add('is-active');
         document.getElementById('sec3-freq-qtr').classList.remove('is-active');
         document.getElementById('sec3-est-fe').classList.add('is-active');
@@ -2161,7 +2449,7 @@
         document.getElementById('sec3-amzn-full').classList.remove('is-active');
         document.querySelectorAll('#sec3-co-pills .pill').forEach((x) => x.classList.remove('is-off'));
         document.querySelectorAll('#sec3-layer-pills .pill').forEach((x) => { x.classList.add('is-active'); x.classList.remove('is-off'); });
-        render();
+        applyModePreset(true);
       });
 
       window.addEventListener('sec2-macro-update', (e) => {
@@ -2187,7 +2475,18 @@
               if (typeof live.coreNI === 'number') c.coreNI = live.coreNI;
               if (typeof live.capexShare === 'number') c.capexShare = live.capexShare;
               if (typeof live.divRate === 'number') c.divRate = live.divRate;
+              if (typeof live.netStakes === 'number') c.netStakes = live.netStakes;
+              if (typeof live.onBsLeases === 'number') c.onBsLeases = live.onBsLeases;
+              if (typeof live.unstartedLeases === 'number') c.unstartedLeases = live.unstartedLeases;
+              if (typeof live.jvRvg === 'number') c.jvRvg = live.jvRvg;
             });
+            if (ledger.macro && typeof ledger.macro.ust_10y_pct === 'number') {
+              state.rf = ledger.macro.ust_10y_pct;
+              const rfS = document.getElementById('sec3-s-rf');
+              const rfV = document.getElementById('sec3-v-rf');
+              if (rfS) rfS.value = state.rf.toFixed(2);
+              if (rfV) rfV.textContent = state.rf.toFixed(2) + '%';
+            }
             render();
             const badge = document.getElementById('sec3-sync-badge');
             if (badge) {
