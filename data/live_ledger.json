@@ -1,7 +1,10 @@
 {
-  "updated_utc": "2026-12-31 02:37 UTC",
+  "updated_utc": "2026-12-31 13:23 UTC",
   "overrides_as_of": "2026-09-30",
   "new_filing_alerts": [],
+  "macro": {
+    "ust_10y_pct": 5.06
+  },
   "companies": {
     "MSFT": {
       "mktCap": 3432.2,
@@ -15,10 +18,13 @@
       "coreEndROE": 28.7,
       "ttmCapex": 135.9,
       "divRate": 0.2,
+      "netStakes": 0.0,
+      "onBsLeases": 98.5,
       "unstartedLeases": 364.6,
+      "jvRvg": 0.0,
       "filingEnd": "2026-09-30",
       "needsOverrideReview": false,
-      "adjustmentNote": "Excl. +$7.58B after-tax Q2 FY26 OpenAI recapitalization gain",
+      "adjustmentNote": "Excl. +$7.58B after-tax Q2 FY26 OpenAI recapitalization gain; equity-method OpenAI off FV book",
       "capexShare": 0.3335
     },
     "GOOGL": {
@@ -33,10 +39,13 @@
       "coreEndROE": 19.3,
       "ttmCapex": 159.8,
       "divRate": 0.08,
+      "netStakes": 185.3,
+      "onBsLeases": 16.8,
       "unstartedLeases": 130.5,
+      "jvRvg": 0.0,
       "filingEnd": "2026-09-30",
       "needsOverrideReview": false,
-      "adjustmentNote": "TTM EBIT x (1 - 18.2% ETR) + net interest; strips SpaceX/PE markups",
+      "adjustmentNote": "TTM EBIT x (1 - 18.2% ETR) + $2.5B net int; $185.3B net-of-DTL stakes ($225.6B gross)",
       "capexShare": 0.3921
     },
     "AMZN": {
@@ -51,10 +60,13 @@
       "coreEndROE": 13.9,
       "ttmCapex": 7.4,
       "divRate": 0.0,
+      "netStakes": 242.3,
+      "onBsLeases": 98.8,
       "unstartedLeases": 164.9,
+      "jvRvg": 0.0,
       "filingEnd": "2026-09-30",
       "needsOverrideReview": false,
-      "adjustmentNote": "TTM EBIT x (1 - 18.5% ETR); strips Anthropic fair-value markups",
+      "adjustmentNote": "TTM EBIT x (1 - 18.5% ETR); $242.3B net-of-DTL stakes ($238.7B Anthropic + $50.0B OpenAI gross)",
       "capexShare": 0.0182
     },
     "META": {
@@ -69,10 +81,13 @@
       "coreEndROE": 31.0,
       "ttmCapex": 104.4,
       "divRate": 0.07,
+      "netStakes": 0.0,
+      "onBsLeases": 31.2,
       "unstartedLeases": 355.7,
+      "jvRvg": 41.5,
       "filingEnd": "2026-09-30",
       "needsOverrideReview": false,
-      "adjustmentNote": "Adds back -$9.17B after-tax ($9.89B pre-tax) Q3 2026 AG litigation settlement",
+      "adjustmentNote": "Adds back -$9.17B after-tax Q3 2026 AG litigation settlement; $41.5B Hyperion/TX JV residual value guarantees",
       "capexShare": 0.2562
     }
   },
