@@ -1,17 +1,17 @@
 {
-  "updated_utc": "2026-12-31 13:23 UTC",
+  "updated_utc": "2027-01-01 02:42 UTC",
   "overrides_as_of": "2026-09-30",
   "new_filing_alerts": [],
   "macro": {
-    "ust_10y_pct": 5.06
+    "ust_10y_pct": 5.2
   },
   "companies": {
     "MSFT": {
-      "mktCap": 3432.2,
-      "spotPrice": 462.17,
+      "mktCap": 3396.1,
+      "spotPrice": 457.31,
       "eq26": 470.5,
       "debt26": 31.1,
-      "spotPB": 7.29,
+      "spotPB": 7.22,
       "gaapNI": 142.6,
       "coreNI": 135.1,
       "ttmROE": 34.2,
@@ -28,11 +28,11 @@
       "capexShare": 0.3335
     },
     "GOOGL": {
-      "mktCap": 3467.5,
-      "spotPrice": 282.05,
+      "mktCap": 3457.7,
+      "spotPrice": 281.25,
       "eq26": 677.5,
       "debt26": 125.1,
-      "spotPB": 5.12,
+      "spotPB": 5.1,
       "gaapNI": 235.7,
       "coreNI": 130.9,
       "ttmROE": 44.3,
@@ -49,11 +49,11 @@
       "capexShare": 0.3921
     },
     "AMZN": {
-      "mktCap": 2939.4,
-      "spotPrice": 271.84,
+      "mktCap": 2919.8,
+      "spotPrice": 270.02,
       "eq26": 613.6,
       "debt26": 173.1,
-      "spotPB": 4.79,
+      "spotPB": 4.76,
       "gaapNI": 134.8,
       "coreNI": 85.1,
       "ttmROE": 27.4,
@@ -70,11 +70,11 @@
       "capexShare": 0.0182
     },
     "META": {
-      "mktCap": 1802.6,
-      "spotPrice": 705.19,
+      "mktCap": 1797.4,
+      "spotPrice": 703.13,
       "eq26": 272.4,
       "debt26": 80.9,
-      "spotPB": 6.62,
+      "spotPB": 6.6,
       "gaapNI": 75.2,
       "coreNI": 84.4,
       "ttmROE": 32.3,
